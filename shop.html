@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaka's Store - Vend9ja</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+  header{background:#b8f0c8;padding:16px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:24px;font-weight:800}.logo span{color:#ff7a00}
+  .cartBtn{background:#0f3d2e;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700}
+  .shopCard{background:#fff;margin:14px;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
+  .avatar{width:56px;height:56px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .shopCard h2{margin:0;font-size:18px}.shopCard p{margin:2px 0 0;color:#666;font-size:13px}
+  .badge{background:#e6f9ee;color:#0f7a4a;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+  .prod{background:#fff;border-radius:16px;overflow:hidden}
+  .prod img{width:100%;height:130px;object-fit:cover;background:#eee;display:block}
+  .prodInfo{padding:10px}
+  .prodInfo b{font-size:14px;display:block}
+  .prodInfo small{color:#888}
+  .price{color:#0f3d2e;font-weight:800;margin:6px 0}
+  .add{width:100%;background:#0f3d2e;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:700}
+  .checkout{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:14px;border-top:1px solid #eee}
+  .checkout button{width:100%;background:#ff7a00;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:16px}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);padding:20px}
+  .modalBox{background:#fff;border-radius:18px;padding:18px;margin-top:40px}
+  input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:11px}
+  label{font-size:13px;font-weight:700;margin-top:12px;display:block}
+  .payRow{display:flex;gap:10px;margin-top:10px}
+  .payOpt{flex:1;border:2px solid #eee;border-radius:12px;padding:12px;text-align:center;font-weight:700;cursor:pointer}
+  .payOpt.active{border-color:#0f3d2e;background:#e6f9ee}
+  .close{float:right;border:0;background:#eee;padding:6px 10px;border-radius:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">Vend<span>9ja</span></div>
+    <button class="cartBtn" onclick="openCheckout()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<div class="shopCard">
+  <div class="avatar">🛍️</div>
+  <div>
+    <h2>Amaka's Store</h2>
+    <p>Ibadan, Nigeria • ⭐ 4.9 • 120+ Orders</p>
+    <span class="badge">✅ Verified Vendor</span>
+  </div>
+</div>
+
+<h3 style="padding:0 14px">Products</h3>
+<div class="grid" id="products"></div>
+
+<div style="height:90px"></div>
+
+<div class="checkout">
+  <button onclick="openCheckout()">View Cart & Checkout →</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modalBox">
+    <button class="close" onclick="closeCheckout()">X</button>
+    <h2>Checkout</h2>
+    <p id="cartItems" style="color:#666;font-size:14px">Your cart is empty</p>
+    <p><b>Total: <span id="cartTotal">₦0</span></b></p>
+
+    <label>Your Name</label>
+    <input placeholder="e.g. Chidi Okafor">
+
+    <label>WhatsApp Number</label>
+    <input placeholder="0803 123 4567" type="tel">
+    <div style="font-size:12px;color:#888;margin-top:4px">We go send OTP to confirm your order.</div>
+
+    <label>Delivery Address</label>
+    <input placeholder="House No, Street, Area, City">
+    <button style="background:#e6f9ee;color:#0f3d2e;margin-top:8px;padding:10px" onclick="alert('Map Pin: Using My Current Location - Ibadan')">📍 Use My Current Location</button>
+    <button style="background:#fff;border:1px solid #ddd;color:#333;margin-top:8px;padding:10px" onclick="alert('Map Pin: Drop pin on map to choose exact delivery point')">📌 Drop Pin on Map</button>
+
+    <label>Payment Method</label>
+    <div class="payRow">
+      <div class="payOpt active" id="pod" onclick="setPay('pod')">💵 Pay on Delivery</div>
+      <div class="payOpt" id="paystack" onclick="setPay('paystack')">💳 Paystack Only</div>
+    </div>
+
+    <button onclick="placeOrder()">Place Order →</button>
+  </div>
+</div>
+
+<script>
+  const products = [
+    {name:"Amaka Hair Oil", price:8500, img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400"},
+    {name:"Amaka Body Cream", price:6500, img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"},
+    {name:"Amaka Lip Gloss", price:3500, img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400"},
+    {name:"Amaka Perfume", price:12000, img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"},
+  ];
+  let cart = [];
+  let payMethod = 'pod';
+  const grid = document.getElementById('products');
+  products.forEach((p,i)=>{
+    grid.innerHTML += `<div class="prod"><img src="${p.img}"><div class="prodInfo"><b>${p.name}</b><small>Amaka's Store</small><div class="price">₦${p.price.toLocaleString()}</div><button class="add" onclick="addToCart(${i})">Add to Cart</button></div></div>`;
+  });
+  function addToCart(i){
+    cart.push(products[i]);
+    document.getElementById('cartCount').innerText = cart.length;
+    alert(products[i].name + ' added to cart!');
+    updateCart();
+  }
+  function updateCart(){
+    let total = 0; let names = '';
+    cart.forEach(c=>{ total += c.price; names += '• ' + c.name + ' - ₦' + c.price.toLocaleString() + '<br>'; });
+    document.getElementById('cartItems').innerHTML = cart.length ? names : 'Your cart is empty';
+    document.getElementById('cartTotal').innerText = '₦' + total.toLocaleString();
+  }
+  function openCheckout(){ updateCart(); document.getElementById('checkoutModal').style.display='block'; }
+  function closeCheckout(){ document.getElementById('checkoutModal').style.display='none'; }
+  function setPay(m){
+    payMethod = m;
+    document.getElementById('pod').classList.toggle('active', m==='pod');
+    document.getElementById('paystack').classList.toggle('active', m==='paystack');
+  }
+  function placeOrder(){
+    if(cart.length===0){ alert('Add product first!'); return; }
+    alert('Order Received! Amaka go see am now. Vendor go get WhatsApp. You go get OTP to confirm. Payment: ' + (payMethod==='pod' ? 'Pay on Delivery' : 'Paystack'));
+    cart = []; document.getElementById('cartCount').innerText='0'; closeCheckout();
+  }
+</script>
+
+</body>
+</html>
