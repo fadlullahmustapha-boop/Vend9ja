@@ -3,105 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vend9ja - Vendor Sign Up</title>
+<title>Vend9ja - Shop From Verified Vendors</title>
 <style>
   *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#111}
-  header{background:#b8f0c8;padding:22px 18px 18px}
-  .logo{font-size:28px;font-weight:800;letter-spacing:-0.5px}
-  .logo span{color:#ff7a00}
-  .logo small{font-size:14px;font-weight:600;color:#333;display:block;margin-top:4px}
-  .wrap{padding:16px}
-  .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
-  .card h2{margin:0 0 4px;font-size:20px}
-  .card p{margin:0 0 14px;color:#666;font-size:14px}
-  label{font-size:13px;font-weight:700;margin-top:12px;display:block}
-  input,select{width:100%;padding:13px;margin-top:6px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff}
-  .row{display:flex;gap:10px}
-  .row > div{flex:1}
-  .hint{font-size:12px;color:#888;margin-top:4px}
-  button{width:100%;background:#0f3d2e;color:#fff;border:0;padding:15px;border-radius:13px;font-size:16px;font-weight:800;margin-top:18px;cursor:pointer}
-  .free{text-align:center;font-size:13px;color:#0f7a4a;font-weight:700;margin-top:10px}
-  .footer{text-align:center;font-size:12px;color:#999;margin:14px 0}
-  .divider{display:flex;align-items:center;gap:10px;margin:16px 0 2px;color:#999;font-size:12px}
-  .divider:before,.divider:after{content:"";flex:1;height:1px;background:#eee}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+  header{background:#0f3d2e;color:#fff;padding:16px;padding-bottom:20px;border-radius:0 0 20px 20px}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:24px;font-weight:800}.logo span{color:#ff7a00}
+  .loc{font-size:13px;opacity:.9;margin-top:6px}
+  .search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:12px;font-size:15px}
+  .wrap{padding:14px}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .cat{background:#fff;border:1px solid #eee;border-radius:20px;padding:8px 14px;white-space:nowrap;font-weight:700;font-size:13px;cursor:pointer}
+  .cat.active{background:#0f3d2e;color:#fff}
+  .vendor{background:#fff;border-radius:16px;padding:14px;margin-top:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
+  .avatar{width:56px;height:56px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+  .vendor h3{margin:0;font-size:16px}
+  .vendor p{margin:4px 0 0;color:#666;font-size:13px}
+  .badge{background:#e6f9ee;color:#0f7a4a;padding:3px 7px;border-radius:20px;font-size:11px;font-weight:700}
+  .arrow{margin-left:auto;font-size:20px;color:#999}
+  .btns{display:flex;gap:8px;margin-top:12px}
+  .btns button{flex:1;border:0;padding:11px;border-radius:11px;font-weight:700;cursor:pointer}
+  .track{background:#ff7a00;color:#fff}
+  .vend{background:#fff;border:1px solid #ddd}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">Vend<span>9ja</span></div>
-  <small>Hello, Vendor — Create Your Shop</small>
+  <div class="top">
+    <div class="logo">Vend<span>9ja</span></div>
+    <div style="background:#fff;color:#0f3d2e;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800">🛒 Cart (0)</div>
+  </div>
+  <div class="loc">📍 Ibadan, Nigeria ▼</div>
+  <input class="search" placeholder="🔍 Search for food, beauty, fashion...">
 </header>
 
 <div class="wrap">
-  <div class="card">
-    <h2>Vendor Sign Up</h2>
-    <p>Free first month. No wahala, set up in 2 minutes.</p>
-
-    <label>Shop Name</label>
-    <input id="shopName" placeholder="e.g. Amaka's Store">
-
-    <label>Your Name</label>
-    <input id="ownerName" placeholder="e.g. Amaka Obi">
-
-    <label>WhatsApp Number</label>
-    <input id="whatsapp" placeholder="e.g. 0803 123 4567" type="tel">
-    <div class="hint">We go send OTP to this WhatsApp to confirm you.</div>
-
-    <label>Shop Link</label>
-    <div class="row">
-      <div><input id="shopLink" placeholder="amaka"></div>
-      <div><input value=".vend9ja.com" disabled></div>
-    </div>
-
-    <div class="divider">PAYSTACK</div>
-
-    <label>Do you have Paystack?</label>
-    <select id="paystack">
-      <option value="yes">Yes — I get Paystack (Email only)</option>
-      <option value="no">No — Register via referral link</option>
-    </select>
-
-    <div id="paystackEmailBox">
-      <label>Paystack Email</label>
-      <input id="paystackEmail" placeholder="your@email.com" type="email">
-    </div>
-
-    <div class="divider">BANK DETAILS - For Transfer if Paystack Pending</div>
-
-    <label>Bank Name</label>
-    <input id="bankName" placeholder="e.g. OPAY / Moniepoint / GTBank">
-
-    <label>Account Number</label>
-    <input id="acctNum" placeholder="10-digit account number" type="tel">
-
-    <label>Account Name</label>
-    <input id="acctName" placeholder="Name on account">
-
-    <div class="divider">SHOP LOGO</div>
-    <label>Profile Pic / Logo</label>
-    <select>
-      <option>Upload my logo</option>
-      <option>Generate Logo with AI - Free</option>
-    </select>
-    <input type="file" accept="image/*">
-
-    <button onclick="createShop()">Create My Shop — Free First Month</button>
-    <div class="free">✅ No payment today • First month free</div>
+  <div class="cats">
+    <div class="cat active">All</div>
+    <div class="cat">🍔 Food</div>
+    <div class="cat">💄 Beauty</div>
+    <div class="cat">👗 Fashion</div>
+    <div class="cat">📱 Electronics</div>
+    <div class="cat">🛒 Grocery</div>
   </div>
-  <div class="footer">vend9ja.vercel.app • Vend9ja © 2026</div>
+
+  <h3>Verified Vendors Near You</h3>
+
+  <div class="vendor" onclick="window.location.href='shop.html'">
+    <div class="avatar">🛍️</div>
+    <div>
+      <h3>Amaka's Store</h3>
+      <p>⭐ 4.9 • 120+ Orders • 25-35 mins</p>
+      <span class="badge">✅ Verified</span>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="vendor" onclick="alert('Tunde Foods Shop - Coming Soon, use Amaka demo for now')">
+    <div class="avatar">🍔</div>
+    <div>
+      <h3>Tunde Foods</h3>
+      <p>⭐ 4.8 • 89 Orders • 20-30 mins</p>
+      <span class="badge">✅ Verified</span>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="vendor" onclick="alert('Zainab Fashion - Coming Soon')">
+    <div class="avatar">👗</div>
+    <div>
+      <h3>Zainab Fashion</h3>
+      <p>⭐ 4.7 • 65 Orders • 30-40 mins</p>
+      <span class="badge">✅ Verified</span>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="vendor" onclick="alert('Emeka Electronics - Coming Soon')">
+    <div class="avatar">📱</div>
+    <div>
+      <h3>Emeka Electronics</h3>
+      <p>⭐ 4.9 • 210 Orders • 15-25 mins</p>
+      <span class="badge">✅ Verified</span>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="btns">
+    <button class="track" onclick="window.location.href='tracking.html'">📦 Track My Order</button>
+    <button class="vend" onclick="window.location.href='vendor.html'">🏪 Vendor Dashboard</button>
+  </div>
+
+  <p style="text-align:center;color:#888;font-size:12px;margin-top:16px">Vend9ja • Pay on Delivery • Paystack • OTP Verified</p>
 </div>
-
-<script>
-  document.getElementById('paystack').addEventListener('change', function(){
-    document.getElementById('paystackEmailBox').style.display = this.value === 'yes' ? 'block' : 'none';
-  });
-  function createShop(){
-    const shop = document.getElementById('shopName').value || 'Your Shop';
-    alert('Welcome to Vend9ja, ' + shop + '! Next: WhatsApp OTP + Choose Subscription (Starter ₦3k / Growth ₦6k / Pro ₦12k)');
-  }
-</script>
-
 </body>
 </html>
