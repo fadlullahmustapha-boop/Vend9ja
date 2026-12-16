@@ -32,7 +32,7 @@ input:focus{border-color:#16a34a}
 </style>
 </head>
 <body>
-<div class="header"><b>Vend9ja</b><span>Become a Vendor</span></div>
+<div class="header"><b>Vend9ja</b></div>
 <div class="wrap"><div class="card">
 <h1>Create Your Shop</h1><div class="sub">Free for first month</div>
 
@@ -163,8 +163,12 @@ document.getElementById('signupForm').addEventListener('submit',async function(e
   // 1. Create user with Gmail + Password
   // 2. Create Paystack Subaccount with bank details -> returns subaccount_code
   // 3. Create shop with shopLink
-  alert('Success! Your shop '+document.getElementById('shopName').value+' is created!\nShop Link: '+document.getElementById('shopLink').textContent);
-});
-</script>
-</body>
-</html>
+  localStorage.setItem('vend9ja_vendor', JSON.stringify({
+  shopName: document.getElementById('shopName').value,
+  yourName: document.getElementById('yourName').value,
+  whatsapp: document.getElementById('whatsapp').value,
+  shopLink: document.getElementById('shopLink').textContent.replace('Your shop link: ',''),
+  useDomain: domainOn,
+  domain: document.getElementById('domainInput').value
+}));
+window.location.href = 'success.html';
