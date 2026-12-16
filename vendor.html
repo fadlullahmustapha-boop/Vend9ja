@@ -8,27 +8,22 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#fff}
 .wrap{max-width:480px;margin:0 auto;padding:16px}
-/* PROFILE CARD */
 .profileCard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
 .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#ddd}
 .shopName{font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px}
 .sub{color:#4b5563;font-size:13px;margin-top:5px}
 .link{color:#4C1D95;font-size:13px;margin-top:6px;text-decoration:underline;font-weight:600}
-/* TWO BOXES */
 .boxes{display:flex;gap:12px;margin-bottom:18px}
 .box{flex:1;background:#fff;border-radius:16px;padding:18px 10px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:pointer}
 .icon{width:52px;height:52px;background:#EDE9FE;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#4C1D95;margin:0 auto 10px;font-weight:800}
 .box b{color:#2E1065;font-size:17px;display:block}
 .box p{color:#111;font-size:12px;margin-top:6px;line-height:1.4}
-/* TABS */
 .tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
 .tab{padding:9px 14px;border-radius:12px;background:#E5E7EB;border:0;font-size:14px;font-weight:600;cursor:pointer;color:#374151;white-space:nowrap}
 .tab.active{background:#4C1D95;color:#fff}
 .ordersTitle{font-size:19px;font-weight:800;margin-bottom:12px}
-/* ORDER CARD */
 .order{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .order-left{flex:1}
-.order-top{display:flex;justify-content:space-between;align-items:center}
 .order-top b{font-size:18px}
 .badge{font-size:13px;padding:5px 11px;border-radius:20px;font-weight:600}
 .badgeNew{background:#EDE9FE;color:#4C1D95}
@@ -40,20 +35,21 @@ body{background:#fff}
 <body>
 <div class="wrap">
 
-<!-- PROFILE - EXACT LIKE PIC -->
+<!-- PROFILE -->
 <div class="profileCard">
 <img class="avatar" src="https://i.pravatar.cc/150?img=47" alt="Profile">
 <div>
 <div class="shopName">
 <span id="shopName">Bislad Collection</span>
-<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#22C55E"/><path fill="#fff" d="M17.5 8.2 L11.2 14.5 L8 11.3 L9.4 9.9 L11.2 11.7 L16.1 6.8 Z"/></svg>
+<!-- REAL VERIFIED BADGE - GREEN SEAL -->
+<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#22C55E" d="M12 1.5l1.8 1.4 2.2-.4 1 2 2 1 0 2.2 1.4 1.8-1.4 1.8 0 2.2-2 1-1 2-2.2-.4-1.8 1.4-1.8-1.4-2.2.4-1-2-2-1 0-2.2L3.6 10.5 5 8.7 5 6.5 7 5.5 8 3.5 10.2 3.9z"/><path fill="#fff" d="M17.5 8.5 L11.2 14.8 L8 11.6 L9.4 10.2 L11.2 12 L16.1 7.1 Z"/></svg>
 </div>
 <div class="sub">Verified Vendor &nbsp;•&nbsp; Lagos &nbsp;•&nbsp; ⭐ 4.8 (120 reviews)</div>
 <div class="link" id="shopLink">bisladcollection.vend9ja.com</div>
 </div>
 </div>
 
-<!-- TWO BOXES - EXACT LIKE PIC -->
+<!-- TWO BOXES -->
 <div class="boxes">
 <div class="box" onclick="window.location.href='add-product.html'">
 <div class="icon">+</div>
@@ -67,7 +63,7 @@ body{background:#fff}
 </div>
 </div>
 
-<!-- TABS - EXACT LIKE PIC -->
+<!-- TABS -->
 <div class="tabs">
 <button class="tab active" onclick="filterOrders('Received',this)">Received</button>
 <button class="tab" onclick="filterOrders('Packed',this)">Packed</button>
@@ -92,7 +88,6 @@ let orders = [
   {id:'VJ-10220', customer:'Fatima A.', items:'1 items', price:'₦12,000', date:'Yesterday • 9:00 AM', status:'Packed', badge:'Packed', cls:'badgeProc'},
   {id:'VJ-10215', customer:'Emeka O.', items:'3 items', price:'₦32,000', date:'2 days ago', status:'Delivered', badge:'Delivered', cls:'badgeProc'},
 ];
-
 function renderOrders(filter){
   let list = orders.filter(o=>o.status===filter);
   document.getElementById('orderCount').textContent = list.length + ' received';
