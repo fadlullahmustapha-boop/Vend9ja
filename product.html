@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vend9ja - Add Product</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F3E8FF}
+.header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.header b{font-size:19px}
+.header b span{color:#4C1D95}
+.back{font-size:20px;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:24px}
+label{font-size:14px;font-weight:700;margin:16px 0 8px;display:block;color:#111}
+small{color:#6b7280;font-weight:400;font-size:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#4C1D95}
+.photos{display:flex;gap:10px}
+.mainPhoto{width:150px;height:150px;border-radius:12px;object-fit:cover;background:#eee}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbRow{display:flex;gap:8px}
+.thumb{width:68px;height:68px;border-radius:10px;object-fit:cover;background:#eee}
+.addMore{width:68px;height:68px;border:2px dashed #C4B5FD;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#4C1D95;background:#fff;cursor:pointer}
+.priceRow{display:flex;gap:10px}
+.currency{width:110px;flex-shrink:0;background:#fff}
+.currency select{padding:13px 8px;font-weight:700}
+.btn{width:100%;background:#4C1D95;color:#fff;border:0;padding:16px;border-radius:12px;font-size:16px;font-weight:800;margin-top:22px;cursor:pointer}
+.hint{font-size:12px;color:#6b7280;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="header"><span class="back" onclick="window.location.href='vendor.html'">←</span><b>Vend9ja <span>Add Product</span></b><span style="font-size:20px">ⓘ</span></div>
+<div class="wrap">
+
+<label>Product Photos <small>Up to 5 photos · First photo is main</small></label>
+<div class="photos">
+<img id="mainPhoto" class="mainPhoto" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Main">
+<div class="thumbs">
+<div class="thumbRow">
+<img class="thumb" src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=200" onclick="setMain(this.src)">
+<img class="thumb" src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200" onclick="setMain(this.src)">
+</div>
+<div class="thumbRow">
+<img class="thumb" src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200" onclick="setMain(this.src)">
+<div class="addMore" onclick="document.getElementById('photoInput').click()">+</div>
+<input type="file" id="photoInput" accept="image/*" multiple hidden onchange="addPhotos(this)">
+</div>
+</div>
+</div>
+
+<label>Product Name</label>
+<input id="pName" placeholder="Wireless Headphones">
+
+<label>Price</label>
+<div class="priceRow">
+<div class="currency"><select id="currency" onchange="changeCurrency()">
+<option value="₦">₦ NGN</option>
+<option value="$" selected>$ USD</option>
+<option value="GH₵">GH₵ GHS</option>
+<option value="KSh">KSh KES</option>
+<option value="£">£ GBP</option>
+<option value="€">€ EUR</option>
+</select></div>
+<input id="price" type="number" placeholder="79.99">
+</div>
+<div class="hint">Currency: <b id="currShow">USD ($)</b> - Tap to change</div>
+
+<label>Category</label>
+<select id="category">
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Beauty</option>
+<option>Food</option>
+<option>Grocery</option>
+<option>Home</option>
+<option>Other</option>
+</select>
+
+<label>Description</label>
+<textarea id="desc" rows="3" placeholder="High-quality wireless headphones with noise cancellation and 20-hour battery life."></textarea>
+
+<label>Stock</label>
+<input id="stock" type="number" placeholder="25">
+
+<button class="btn" onclick="saveProduct()">Add Product</button>
+</div>
+
+<script>
+function setMain(src){ document.getElementById('mainPhoto').src = src.replace('w=200','w=400'); }
+function changeCurrency(){
+  let c = document.getElementById('currency');
+  let map = {'₦':'NGN (₦)',' $':'USD ($)','$':'USD ($)','GH₵':'GHS (GH₵)','KSh':'KES (KSh)','£':'GBP (£)','€':'EUR (€)'};
+  document.getElementById('currShow').textContent = map[c.value] || c.value;
+}
+function addPhotos(input){
+  if(!input.files[0]) return;
+  let url = URL.createObjectURL(input.files[0]);
+  setMain(url);
+  alert('Photo added! Total photos: Up to 5 allowed.');
+}
+function saveProduct(){
+  let name = document.getElementById('pName').value || 'Wireless Headphones';
+  let price = document.getElementById('price').value || '79.99';
+  let curr = document.getElementById('currency').value;
+  let products = JSON.parse(localStorage.getItem('vend9ja_products') || '[]');
+  products.push({name, price: curr + price, currency: curr, category: document.getElementById('category').value, stock: document.getElementById('stock').value});
+  localStorage.setItem('vend9ja_products', JSON.stringify(products));
+  alert('✅ Product Added!\n' + name + ' - ' + curr + price);
+  window.location.href = 'vendor.html';
+}
+</script>
+</body>
+</html>
