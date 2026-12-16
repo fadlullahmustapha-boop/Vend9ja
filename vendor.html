@@ -3,23 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vendor Dashboard - Vend9ja</title>
+<title>Bislad Collection - Dashboard</title>
 <style>
   *{box-sizing:border-box}
   body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
-  header{background:#0f3d2e;color:#fff;padding:16px}
-  .logo{font-size:22px;font-weight:800}.logo span{color:#ff7a00}
-  .wrap{padding:14px}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .card{background:#fff;border-radius:14px;padding:14px;text-align:center}
-  .card b{font-size:20px;display:block}
-  .card small{color:#888}
+  .wrap{padding:14px;max-width:480px;margin:0 auto}
+  .profile{background:#fff;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+  .pic{width:64px;height:64px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+  .profile h2{margin:0;font-size:18px}
+  .profile p{margin:4px 0 0;color:#666;font-size:13px}
+  .link{font-size:12px;color:#0f7a4a;font-weight:700}
+  .verified{color:#16a34a;font-size:13px}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  .btns button{flex:1;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}
+  .add{background:#0f3d2e;color:#fff}
+  .see{background:#fff;border:1px solid #ddd}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .stat{background:#fff;border-radius:12px;padding:12px 6px;text-align:center}
+  .stat b{font-size:18px;display:block}
+  .stat small{color:#888;font-size:11px}
   .order{background:#fff;border-radius:16px;padding:14px;margin-top:12px}
   .order h3{margin:0 0 4px}
   .order p{margin:4px 0;color:#555;font-size:14px}
   .badge{background:#fff3cd;color:#856404;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
   .badge.new{background:#ffe8d0;color:#ff7a00}
-  button{border:0;padding:10px 12px;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer}
+  button.act{border:0;padding:10px 12px;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer}
   .accept{background:#0f3d2e;color:#fff}
   .reject{background:#eee}
   .wa{background:#25D366;color:#fff;width:100%}
@@ -27,51 +35,65 @@
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">Vend<span>9ja</span> - Vendor</div>
-  <div style="font-size:13px;opacity:.8;margin-top:4px">Amaka's Store • Ibadan</div>
-</header>
-
 <div class="wrap">
-  <div class="stats">
-    <div class="card"><b>₦30,500</b><small>Today Sales</small></div>
-    <div class="card"><b>3</b><small>New Orders</small></div>
-    <div class="card"><b>120+</b><small>Total Orders</small></div>
+
+  <!-- PROFILE CARD ALONE FOR TOP - NO VEND9JA HEADER -->
+  <div class="profile">
+    <div class="pic">🛍️</div>
+    <div>
+      <h2>Bislad Collection <span class="verified">✅</span></h2>
+      <p>Verified Vendor • Lagos • 4.8★ (120 reviews)</p>
+      <div class="link">bisladcollection.vend9ja.com</div>
+    </div>
   </div>
 
-  <h3>New Orders</h3>
+  <div class="btns">
+    <button class="add" onclick="alert('Add Product - Add new product for Bislad Collection')">+ Add Product</button>
+    <button class="see" onclick="alert('See My Products - 12 Products')">See My Products</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><small>Received</small></div>
+    <div class="stat"><b>2</b><small>Packed</small></div>
+    <div class="stat"><b>1</b><small>On The Way</small></div>
+    <div class="stat"><b>118</b><small>Delivered</small></div>
+  </div>
+
+  <h3>Orders</h3>
 
   <div class="order">
-    <span class="badge new">● NEW ORDER</span>
+    <span class="badge new">● RECEIVED</span>
     <h3>Order #1023 - Chidi Okafor</h3>
     <p>📞 0803 123 4567</p>
-    <p>📍 No 12, Ring Road, Ibadan - Pin: Ibadan</p>
-    <p>🛍️ Amaka Hair Oil x1 - ₦8,500<br>🛍️ Amaka Lip Gloss x1 - ₦3,500</p>
+    <p>📍 12 Adeola Odeku St, Victoria Island, Lagos</p>
+    <p>🛍️ Hair Oil x1 - ₦8,500<br>🛍️ Lip Gloss x1 - ₦3,500</p>
     <p><b>Total: ₦12,000 • Pay on Delivery</b></p>
-    <button class="accept" onclick="alert('Order Accepted! Customer go get WhatsApp')">✅ Accept Order</button>
-    <button class="reject" onclick="alert('Order Rejected')">Reject</button>
-    <button class="wa" onclick="alert('Opening WhatsApp to Chidi...')">💬 WhatsApp Customer</button>
+    <button class="act accept" onclick="alert('Order Accepted! Customer go get WhatsApp')">✅ Accept Order</button>
+    <button class="act reject" onclick="alert('Order Rejected')">Reject</button>
+    <button class="act wa" onclick="alert('Opening WhatsApp to Chidi...')">💬 WhatsApp Customer</button>
   </div>
 
   <div class="order">
-    <span class="badge">● PREPARING</span>
+    <span class="badge">● PACKED</span>
     <h3>Order #1022 - Fatima Bello</h3>
     <p>📞 0805 987 6543</p>
-    <p>📍 Bodija, Ibadan</p>
-    <p>🛍️ Amaka Body Cream x1 - ₦6,500</p>
+    <p>📍 Victoria Island, Lagos</p>
+    <p>🛍️ Body Cream x1 - ₦6,500</p>
     <p><b>Total: ₦6,500 • Paystack - Paid ✅</b></p>
-    <button class="delivered" onclick="alert('Marked as Delivered!')">📦 Mark as Delivered</button>
+    <button class="act delivered" onclick="alert('Marked as On The Way - Rider Chinedu assigned')">🛵 Mark as On The Way</button>
   </div>
 
   <div class="order">
-    <span class="badge">● PREPARING</span>
+    <span class="badge">● ON THE WAY</span>
     <h3>Order #1021 - Emeka Nwosu</h3>
     <p>📞 0812 456 7890</p>
-    <p>📍 Challenge, Ibadan</p>
-    <p>🛍️ Amaka Perfume x1 - ₦12,000</p>
+    <p>📍 Lekki, Lagos</p>
+    <p>🛍️ Perfume x1 - ₦12,000</p>
     <p><b>Total: ₦12,000 • Pay on Delivery</b></p>
-    <button class="delivered" onclick="alert('Marked as Delivered!')">📦 Mark as Delivered</button>
+    <p>🛵 Rider: Chinedu Okeke - ETA 25 mins</p>
+    <button class="act delivered" onclick="alert('Marked as Delivered!')">📦 Mark as Delivered</button>
   </div>
+
 </div>
 </body>
 </html>
