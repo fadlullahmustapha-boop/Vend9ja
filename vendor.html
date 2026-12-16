@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Dashboard - Vend9ja</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+  header{background:#0f3d2e;color:#fff;padding:16px}
+  .logo{font-size:22px;font-weight:800}.logo span{color:#ff7a00}
+  .wrap{padding:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .card{background:#fff;border-radius:14px;padding:14px;text-align:center}
+  .card b{font-size:20px;display:block}
+  .card small{color:#888}
+  .order{background:#fff;border-radius:16px;padding:14px;margin-top:12px}
+  .order h3{margin:0 0 4px}
+  .order p{margin:4px 0;color:#555;font-size:14px}
+  .badge{background:#fff3cd;color:#856404;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
+  .badge.new{background:#ffe8d0;color:#ff7a00}
+  button{border:0;padding:10px 12px;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer}
+  .accept{background:#0f3d2e;color:#fff}
+  .reject{background:#eee}
+  .wa{background:#25D366;color:#fff;width:100%}
+  .delivered{background:#e6f9ee;color:#0f7a4a;width:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Vend<span>9ja</span> - Vendor</div>
+  <div style="font-size:13px;opacity:.8;margin-top:4px">Amaka's Store • Ibadan</div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="card"><b>₦30,500</b><small>Today Sales</small></div>
+    <div class="card"><b>3</b><small>New Orders</small></div>
+    <div class="card"><b>120+</b><small>Total Orders</small></div>
+  </div>
+
+  <h3>New Orders</h3>
+
+  <div class="order">
+    <span class="badge new">● NEW ORDER</span>
+    <h3>Order #1023 - Chidi Okafor</h3>
+    <p>📞 0803 123 4567</p>
+    <p>📍 No 12, Ring Road, Ibadan - Pin: Ibadan</p>
+    <p>🛍️ Amaka Hair Oil x1 - ₦8,500<br>🛍️ Amaka Lip Gloss x1 - ₦3,500</p>
+    <p><b>Total: ₦12,000 • Pay on Delivery</b></p>
+    <button class="accept" onclick="alert('Order Accepted! Customer go get WhatsApp')">✅ Accept Order</button>
+    <button class="reject" onclick="alert('Order Rejected')">Reject</button>
+    <button class="wa" onclick="alert('Opening WhatsApp to Chidi...')">💬 WhatsApp Customer</button>
+  </div>
+
+  <div class="order">
+    <span class="badge">● PREPARING</span>
+    <h3>Order #1022 - Fatima Bello</h3>
+    <p>📞 0805 987 6543</p>
+    <p>📍 Bodija, Ibadan</p>
+    <p>🛍️ Amaka Body Cream x1 - ₦6,500</p>
+    <p><b>Total: ₦6,500 • Paystack - Paid ✅</b></p>
+    <button class="delivered" onclick="alert('Marked as Delivered!')">📦 Mark as Delivered</button>
+  </div>
+
+  <div class="order">
+    <span class="badge">● PREPARING</span>
+    <h3>Order #1021 - Emeka Nwosu</h3>
+    <p>📞 0812 456 7890</p>
+    <p>📍 Challenge, Ibadan</p>
+    <p>🛍️ Amaka Perfume x1 - ₦12,000</p>
+    <p><b>Total: ₦12,000 • Pay on Delivery</b></p>
+    <button class="delivered" onclick="alert('Marked as Delivered!')">📦 Mark as Delivered</button>
+  </div>
+</div>
+</body>
+</html>
