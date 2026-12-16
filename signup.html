@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a Vendor - Vend9ja</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+  header{background:#0f3d2e;color:#fff;padding:16px}
+  .logo{font-size:22px;font-weight:800}.logo span{color:#ff7a00}
+  .wrap{padding:14px;max-width:480px;margin:0 auto}
+  .card{background:#fff;border-radius:16px;padding:16px;margin-top:12px}
+  label{font-size:13px;font-weight:700;margin-top:12px;display:block}
+  input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #ddd;border-radius:11px;font-size:15px}
+  .row{display:flex;gap:8px;align-items:flex-end}
+  .row input{flex:1}
+  .smallBtn{background:#0f3d2e;color:#fff;border:0;padding:12px 14px;border-radius:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+  .toggle{display:flex;justify-content:space-between;align-items:center;background:#f6f7f9;padding:12px;border-radius:11px;margin-top:10px;font-size:14px;font-weight:700}
+  .payBox{border:2px solid #eee;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer}
+  .payBox.active{border-color:#0f3d2e;background:#e6f9ee}
+  .aiBtn{background:#7c3aed;color:#fff;border:0;padding:11px;border-radius:11px;font-weight:700;width:100%;margin-top:8px;cursor:pointer}
+  .create{background:#ff7a00;color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:16px;width:100%;margin-top:16px;cursor:pointer}
+  .note{font-size:12px;color:#888;margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="logo">Vend<span>9ja</span> - Become a Vendor</div></header>
+<div class="wrap">
+  <h2 style="margin:8px 0 0">Create Your Shop</h2>
+  <p style="color:#666;font-size:14px;margin:4px 0">Free for first month • No API key needed</p>
+
+  <div class="card">
+    <label>Shop Name</label>
+    <input value="Bislad Collection" placeholder="Bislad Collection">
+    <label>Your Name</label>
+    <input placeholder="Enter full name">
+    <label>WhatsApp Number</label>
+    <div class="row">
+      <input value="+234 801 234 5678" placeholder="+234 801 234 5678">
+      <button class="smallBtn" onclick="alert('OTP sent to +234 801 234 5678 - Enter 1234 to verify')">Verify with OTP</button>
+    </div>
+
+    <label>Shop Link</label>
+    <input value="bisladcollection.vend9ja.com" readonly>
+    <div class="toggle">
+      <span>Use My Own Domain</span>
+      <span>bisladcollection.com <input type="checkbox" onclick="alert('Use My Own Domain: Enter your domain - bisladcollection.com')"></span>
+    </div>
+
+    <label>Profile Picture</label>
+    <input type="file" accept="image/*">
+    <button class="aiBtn" onclick="alert('AI Logo Generator - Free: AI go generate logo for Bislad Collection')">✨ Generate Logo with AI • Free</button>
+    <div class="note">Upload your picture or logo, or let AI generate one free.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0">Payment - Do you have Paystack?</h3>
+    <div class="payBox active" id="yesBox" onclick="setPay(true)">
+      <b>✅ Yes - Connect with Paystack</b><br>
+      <small>Paystack Email only, No API key needed</small>
+      <input placeholder="Paystack Email - e.g. bislad@gmail.com" style="margin-top:8px" onclick="event.stopPropagation()">
+    </div>
+    <div class="payBox" id="noBox" onclick="setPay(false)">
+      <b>❌ No - Register for Paystack via referral link</b><br>
+      <small>Vendor registers by himself with OTP and BVN - you collect cashback</small><br>
+      <button class="smallBtn" style="margin-top:8px;background:#ff7a00" onclick="event.stopPropagation();alert('Opening Paystack Referral Link - Register with OTP + BVN')">Open Referral Link →</button>
+    </div>
+    <div class="note">If Paystack na Pending 🟡 → Bank Transfer go show for checkout. Once Live ✅ → Card ONLY go show automatically.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0">Bank Details for Transfer</h3>
+    <p style="font-size:13px;color:#666;margin:6px 0">For when Paystack never Live yet</p>
+    <label>Bank Name</label>
+    <input placeholder="e.g. GTBank / Opay / Moniepoint">
+    <label>Account Number</label>
+    <input placeholder="10-digit Account Number">
+    <label>Account Name</label>
+    <input placeholder="Bislad Collection">
+  </div>
+
+  <button class="create" onclick="alert('Shop Created! Bislad Collection is Live - bisladcollection.vend9ja.com - Free for first month')">Create My Shop → Free for first month</button>
+  <p style="text-align:center;color:#888;font-size:12px">Already have shop? <a href="vendor.html">Go to Dashboard</a></p>
+</div>
+<script>
+  function setPay(has){
+    document.getElementById('yesBox').classList.toggle('active', has);
+    document.getElementById('noBox').classList.toggle('active', !has);
+  }
+</script>
+</body>
+</html>
