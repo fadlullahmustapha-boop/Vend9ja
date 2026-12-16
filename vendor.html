@@ -6,95 +6,97 @@
 <title>Vend9ja - My Dashboard</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f5}
-.header{background:#16a34a;color:#fff;padding:16px}
+body{background:#f3f4f6}
+.header{background:#16a34a;color:#fff;padding:16px 16px}
 .header b{font-size:20px}
-.wrap{max-width:480px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.wrap{max-width:480px;margin:0 auto;padding:16px;padding-bottom:90px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px}
+.profileCard{background:#f0fdf4;border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #dcfce7}
 .profile{display:flex;gap:12px;align-items:flex-start}
-.avatar{width:56px;height:56px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
-.profile h2{font-size:18px}
-.verified{color:#16a34a;font-size:13px}
-.meta{color:#666;font-size:13px;margin-top:4px}
-.link{color:#16a34a;font-size:13px;margin-top:6px;word-break:break-all}
-.actions{display:flex;gap:10px;margin-top:14px}
-.btn{flex:1;padding:13px;border:0;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer}
-.green{background:#16a34a;color:#fff}
-.white{background:#fff;border:1px solid #ddd}
+.avatar{width:56px;height:56px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.shopName{font-size:19px;font-weight:800;display:flex;align-items:center;gap:6px}
+.sub{color:#4b5563;font-size:13px;margin-top:5px}
+.link{color:#16a34a;font-size:13px;margin-top:6px;font-weight:600}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.btnGreen{background:#22c55e;color:#fff}
+.btnWhite{background:#fff;border:1.5px solid #e5e7eb;color:#111}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.row h3{font-size:16px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tab{padding:8px 12px;border-radius:20px;background:#eee;border:0;font-size:13px;font-weight:600;cursor:pointer}
-.tab.active{background:#16a34a;color:#fff}
-.order{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}
-.order-top{display:flex;justify-content:space-between}
-.order b{font-size:14px}
-.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:700}
-.new{background:#fef3c7;color:#92400e}
-.proc{background:#dbeafe;color:#1e40af}
-.order p{font-size:13px;color:#555;margin:6px 0}
+.row h3{font-size:17px}
+.received{color:#16a34a;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:9px 13px;border-radius:20px;background:#f3f4f6;border:0;font-size:13px;font-weight:600;cursor:pointer;color:#374151}
+.tab.active{background:#22c55e;color:#fff}
+.order{border:1px solid #e5e7eb;border-radius:12px;padding:13px;margin-bottom:10px;background:#fff}
+.order-top{display:flex;justify-content:space-between;align-items:center}
+.order-top b{font-size:14px}
+.badge{font-size:11px;padding:5px 9px;border-radius:20px;font-weight:700}
+.badgeNew{background:#fef3c7;color:#92400e}
+.badgeProc{background:#dbeafe;color:#1e40af}
+.order p{font-size:13px;color:#6b7280;margin:7px 0}
 .price{font-weight:800;color:#111;font-size:15px}
-.small{font-size:12px;color:#888}
-.detail{width:100%;padding:10px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;padding:10px;max-width:480px;margin:0 auto}
-.bottom button{flex:1;border:0;background:none;font-size:13px;font-weight:700;cursor:pointer;padding:8px}
+.detail{width:100%;padding:11px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:700;margin-top:9px;cursor:pointer;font-size:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;padding:10px 0;max-width:480px;margin:0 auto}
+.bottom button{flex:1;border:0;background:none;font-size:13px;font-weight:600;cursor:pointer;color:#6b7280;padding:8px}
 .bottom button.active{color:#16a34a}
 </style>
 </head>
 <body>
 <div class="header"><b>Vend9ja</b></div>
-<div class="wrap" style="padding-bottom:80px">
-<!-- PROFILE -->
-<div class="card">
+<div class="wrap">
+
+<!-- PROFILE - EXACT LIKE PIC -->
+<div class="profileCard">
 <div class="profile">
 <div class="avatar">🏪</div>
 <div>
-<h2 id="shopName">Bislad Collection</h2>
-<div class="verified">✅ Verified Vendor</div>
-<div class="meta">📍 Lagos • ⭐ 4.8 (120 reviews)</div>
+<div class="shopName">
+<span id="shopName">Bislad Collection</span>
+<!-- GREEN VERIFIED BADGE - EXACT -->
+<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#22c55e"/><path fill="#fff" d="M17.5 8.2 L11.2 14.5 L8 11.3 L9.4 9.9 L11.2 11.7 L16.1 6.8 Z"/></svg>
+</div>
+<div class="sub">Verified Vendor &nbsp;•&nbsp; Lagos &nbsp;•&nbsp; ⭐ 4.8 (120 reviews)</div>
 <div class="link" id="shopLink">bisladcollection.vend9ja.com</div>
 </div>
 </div>
 <div class="actions">
-<button class="btn green" onclick="window.location.href='add-product.html'">+ Add Product</button>
-<button class="btn white" onclick="window.location.href='my-products.html'">📋 See My Products</button>
+<button class="btn btnGreen" onclick="window.location.href='add-product.html'">+ Add Product</button>
+<button class="btn btnWhite" onclick="window.location.href='my-products.html'">📋 See My Products</button>
 </div>
 </div>
 
-<!-- ORDERS -->
+<!-- ORDERS - EXACT LIKE PIC -->
 <div class="card">
-<div class="row"><h3>Orders</h3><span style="color:#16a34a;font-size:13px;font-weight:bold">3 received</span></div>
+<div class="row"><h3>Orders</h3><span class="received">3 received</span></div>
 <div class="tabs">
 <button class="tab active" onclick="filterOrders('Received',this)">Received</button>
 <button class="tab" onclick="filterOrders('Packed',this)">Packed</button>
 <button class="tab" onclick="filterOrders('On The Way',this)">On The Way</button>
 <button class="tab" onclick="filterOrders('Delivered',this)">Delivered</button>
 </div>
-
 <div id="ordersList"></div>
 </div>
+
 </div>
 
 <div class="bottom">
 <button class="active">🏠 Home</button>
 <button onclick="window.location.href='add-product.html'">➕ Add</button>
 <button onclick="window.location.href='shop.html'">🛍️ My Shop</button>
-<button onclick="alert('Settings coming soon')">👤 Profile</button>
+<button>👤 Profile</button>
 </div>
 
 <script>
-// Load vendor from signup
 let vendor = JSON.parse(localStorage.getItem('vend9ja_vendor') || '{}');
 if(vendor.shopName) document.getElementById('shopName').textContent = vendor.shopName;
 if(vendor.shopLink) document.getElementById('shopLink').textContent = vendor.shopLink;
 
-// Demo orders - later from Supabase
 let orders = [
-  {id:'VJ-10234', name:'Adebayor T.', items:'1 items', price:'₦24,500', date:'Today', status:'Received', badge:'New', badgeClass:'new'},
-  {id:'VJ-10231', name:'Nneka L.', items:'', price:'₦8,200', date:'', status:'Received', badge:'Processing', badgeClass:'proc'},
-  {id:'VJ-10228', name:'Chukwu M.', items:'2 items', price:'₦15,400', date:'', status:'Received', badge:'Processing', badgeClass:'proc'},
-  {id:'VJ-10220', name:'Fatima A.', items:'1 items', price:'₦12,000', date:'Yesterday', status:'Packed', badge:'Packed', badgeClass:'proc'},
-  {id:'VJ-10215', name:'Emeka O.', items:'3 items', price:'₦32,000', date:'Yesterday', status:'Delivered', badge:'Delivered', badgeClass:'proc'},
+  {id:'VJ-10234', name:'Adebayor T.', items:'1 items', price:'₦24,500', date:'Today', status:'Received', badge:'New', cls:'badgeNew'},
+  {id:'VJ-10231', name:'Nneka L.', items:'', price:'₦8,200', date:'', status:'Received', badge:'Processing', cls:'badgeProc'},
+  {id:'VJ-10228', name:'Chukwu M.', items:'2 items', price:'₦15,400', date:'', status:'Received', badge:'Processing', cls:'badgeProc'},
+  {id:'VJ-10220', name:'Fatima A.', items:'1 items', price:'₦12,000', date:'Yesterday', status:'Packed', badge:'Packed', cls:'badgeProc'},
+  {id:'VJ-10215', name:'Emeka O.', items:'3 items', price:'₦32,000', date:'Yesterday', status:'Delivered', badge:'Delivered', cls:'badgeProc'},
 ];
 
 function renderOrders(filter){
@@ -103,10 +105,10 @@ function renderOrders(filter){
   if(list.length===0) html = '<p style="text-align:center;color:#888;padding:16px">No orders in '+filter+' yet</p>';
   list.forEach(o=>{
     html += `<div class="order">
-      <div class="order-top"><b>Order #${o.id}</b><span class="badge ${o.badgeClass}">${o.badge}</span></div>
+      <div class="order-top"><b>Order #${o.id}</b><span class="badge ${o.cls}">${o.badge}</span></div>
       <p>${o.name} ${o.items ? '• '+o.items : ''} ${o.date ? '• '+o.date : ''}</p>
       <div class="price">${o.price}</div>
-      <button class="detail" onclick="alert('Order #${o.id} - ${o.name} - ${o.price}\\n\\nNext: Mark as ${filter==='Received'?'Packed':filter==='Packed'?'On The Way':filter==='On The Way'?'Delivered':'Done'}')">View Details</button>
+      <button class="detail" onclick="alert('Order #${o.id} - ${o.name} - ${o.price}')">View Details</button>
     </div>`;
   });
   document.getElementById('ordersList').innerHTML = html;
