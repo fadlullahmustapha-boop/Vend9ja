@@ -24,7 +24,6 @@ body{background:#fff}
 .orange{background:#ffedd5;color:#9a3412}
 .blue{background:#dbeafe;color:#1e40af}
 .green{background:#dcfce7;color:#166534}
-/* Details */
 .details{display:none}
 .details img.main{width:100%;height:220px;border-radius:14px;object-fit:cover}
 .flow{display:flex;gap:4px;margin:14px 0;font-size:11px;font-weight:700;text-align:center}
@@ -33,14 +32,15 @@ body{background:#fff}
 .btn{width:100%;background:#4C1D95;color:#fff;border:0;padding:14px;border-radius:12px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
 .btn2{width:100%;background:#fff;color:#4C1D95;border:1px solid #4C1D95;padding:14px;border-radius:12px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
 label{font-weight:700;font-size:14px;margin:14px 0 6px;display:block}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#4C1D95;color:#fff;padding:12px 20px;border-radius:20px;font-weight:700;z-index:999;display:none;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap}
 </style>
 </head>
 <body>
+<div id="toast"></div>
 <div class="header"><span onclick="back()">←</span><b id="title">Orders</b></div>
 <div class="sub" id="subtitle">8 Orders</div>
 <div class="wrap">
 
-<!-- LIST -->
 <div id="list">
 <div class="tabs">
 <span class="tab active" onclick="filter('all',this)">All</span>
@@ -50,28 +50,27 @@ label{font-weight:700;font-size:14px;margin:14px 0 6px;display:block}
 <span class="tab" onclick="filter('Delivered',this)">Delivered</span>
 </div>
 
-<div class="card" data-status="Received" onclick="openOrder('1024','Wireless Headphones','₦99,500','Ada','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400','High-quality wireless headphones with noise cancellation and 20-hour battery.','Received')">
+<div class="card" id="card-1024" data-status="Received" onclick="openOrder('1024','Wireless Headphones','₦99,500','Ada','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400','High-quality wireless headphones with noise cancellation and 20-hour battery.','Received')">
 <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200">
 <div><b>Order #1024 - Ada</b><p>Wireless Headphones • Qty: 1</p><span class="price">₦99,500</span> <span class="badge yellow">● Received</span></div>
 </div>
 
-<div class="card" data-status="Packed" onclick="openOrder('1023','Ankara Dress','₦45,000','Tunde','https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400','Beautiful Ankara dress, handmade with premium fabric.','Packed')">
+<div class="card" id="card-1023" data-status="Packed" onclick="openOrder('1023','Ankara Dress','₦45,000','Tunde','https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400','Beautiful Ankara dress, handmade with premium fabric.','Packed')">
 <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200">
 <div><b>Order #1023 - Tunde</b><p>Ankara Dress • Qty: 1</p><span class="price">₦45,000</span> <span class="badge orange">● Packed</span></div>
 </div>
 
-<div class="card" data-status="Shipped" onclick="openOrder('1022','Organic Shea Butter','₦12,000','Chiamaka','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400','100% natural shea butter for skin and hair.','Shipped')">
+<div class="card" id="card-1022" data-status="Shipped" onclick="openOrder('1022','Organic Shea Butter','₦12,000','Chiamaka','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400','100% natural shea butter for skin and hair.','Shipped')">
 <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=200">
 <div><b>Order #1022 - Chiamaka</b><p>Shea Butter • Qty: 2</p><span class="price">₦12,000</span> <span class="badge blue">● Shipped</span></div>
 </div>
 
-<div class="card" data-status="Delivered" onclick="openOrder('1021','Smart Watch','₦75,000','Musa','https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400','Smart watch with fitness tracking and long battery.','Delivered')">
+<div class="card" id="card-1021" data-status="Delivered" onclick="openOrder('1021','Smart Watch','₦75,000','Musa','https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400','Smart watch with fitness tracking and long battery.','Delivered')">
 <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200">
 <div><b>Order #1021 - Musa</b><p>Smart Watch • Qty: 1</p><span class="price">₦75,000</span> <span class="badge green">● Delivered</span></div>
 </div>
 </div>
 
-<!-- DETAILS -->
 <div id="details" class="details">
 <img id="dImg" class="main" src="">
 <b id="dName" style="font-size:18px;display:block;margin-top:12px">Wireless Headphones</b>
@@ -87,13 +86,19 @@ label{font-weight:700;font-size:14px;margin:14px 0 6px;display:block}
 <div data-s="Shipped">Shipped</div>
 <div data-s="Delivered">Delivered</div>
 </div>
-<button class="btn" onclick="nextStatus()">Mark as Next →</button>
-<button class="btn2" onclick="alert('Calling customer...')">Contact Customer</button>
+<button class="btn" id="nextBtn" onclick="nextStatus()">Mark as Next →</button>
+<button class="btn2" onclick="showToast('Calling customer...')">Contact Customer</button>
 </div>
 
 </div>
 <script>
 let curStatus='';
+let curId='';
+function showToast(msg){
+  let t=document.getElementById('toast');
+  t.textContent=msg; t.style.display='block';
+  setTimeout(()=>{ t.style.display='none'; },1500);
+}
 function filter(s,el){
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
  el.classList.add('active');
@@ -102,6 +107,7 @@ function filter(s,el){
  });
 }
 function openOrder(id,name,price,cust,img,desc,status){
+ curId=id; curStatus=status;
  document.getElementById('list').style.display='none';
  document.getElementById('details').style.display='block';
  document.getElementById('title').textContent='Order #'+id;
@@ -111,7 +117,8 @@ function openOrder(id,name,price,cust,img,desc,status){
  document.getElementById('dPrice').textContent=price;
  document.getElementById('dDesc').textContent=desc;
  document.getElementById('dCust').innerHTML=cust+' • +234 801 234 5678<br>12 Adeola Odeku St, Victoria Island, Lagos';
- curStatus=status; updateFlow();
+ document.getElementById('nextBtn').textContent = status==='Delivered' ? 'Already Delivered ✅' : 'Mark as Next →';
+ updateFlow();
  window.scrollTo(0,0);
 }
 function updateFlow(){
@@ -123,8 +130,24 @@ function updateFlow(){
 function nextStatus(){
  let order=['Received','Packed','Shipped','Delivered'];
  let i=order.indexOf(curStatus);
- if(i<3){ curStatus=order[i+1]; updateFlow(); document.getElementById('subtitle').textContent+=''; alert('✅ Status changed to '+curStatus); }
- else alert('✅ Already Delivered');
+ if(i>=3){ showToast('✅ Already Delivered'); return; }
+ let newStatus=order[i+1];
+ curStatus=newStatus;
+ updateFlow();
+ // Update the card for list so e disappear from old tab
+ let card=document.getElementById('card-'+curId);
+ if(card){
+   card.dataset.status=newStatus;
+   let badge=card.querySelector('.badge');
+   badge.textContent='● '+newStatus;
+   badge.className='badge '+(newStatus==='Packed'?'orange':newStatus==='Shipped'?'blue':newStatus==='Delivered'?'green':'yellow');
+   // Update onclick with new status so next time e open correct
+   let oldOnclick=card.getAttribute('onclick');
+   card.setAttribute('onclick', oldOnclick.replace(/,'[^']*'\)$/, ",'"+newStatus+"')"));
+ }
+ // Show notice, then go back to list by itself - no another face
+ showToast('✅ Order moved to '+newStatus);
+ setTimeout(()=>{ back(); },1500);
 }
 function back(){
  if(document.getElementById('details').style.display==='block'){
