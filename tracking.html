@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order - Vend9ja</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
+  header{background:#0f3d2e;color:#fff;padding:16px}
+  .logo{font-size:22px;font-weight:800}.logo span{color:#ff7a00}
+  .wrap{padding:14px}
+  .card{background:#fff;border-radius:16px;padding:16px}
+  .card h2{margin:0}
+  .card p{color:#666;font-size:14px;margin:6px 0}
+  .steps{margin-top:18px}
+  .step{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+  .dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .done{background:#0f3d2e;color:#fff}
+  .active{background:#ff7a00;color:#fff}
+  .todo{background:#eee;color:#999}
+  .step b{display:block}
+  .step small{color:#888}
+  .rider{background:#fff;border-radius:16px;padding:14px;margin-top:12px;display:flex;gap:12px;align-items:center}
+  .avatar{width:50px;height:50px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:24px}
+  button{width:100%;border:0;padding:13px;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer}
+  .wa{background:#25D366;color:#fff}
+  .call{background:#0f3d2e;color:#fff}
+  .home{background:#eee}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Vend<span>9ja</span> - Track Order</div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Order #1023</h2>
+    <p>Amaka's Store • Ibadan</p>
+    <p>🛍️ Hair Oil + Lip Gloss • <b>₦12,000 • Pay on Delivery</b></p>
+    <p>📍 Deliver to: No 12, Ring Road, Ibadan</p>
+    <p>⏱️ Estimated: 35 - 45 mins</p>
+  </div>
+
+  <div class="card steps" style="margin-top:12px">
+    <div class="step">
+      <div class="dot done">✓</div>
+      <div><b>Order Received</b><small>10:15 AM - We don get your order</small></div>
+    </div>
+    <div class="step">
+      <div class="dot done">✓</div>
+      <div><b>Accepted by Amaka</b><small>10:18 AM - Amaka don accept</small></div>
+    </div>
+    <div class="step">
+      <div class="dot active">🛵</div>
+      <div><b>On The Way</b><small>Now - Rider dey come your side</small></div>
+    </div>
+    <div class="step">
+      <div class="dot todo">○</div>
+      <div><b>Delivered</b><small>Soon - You go confirm when e reach</small></div>
+    </div>
+  </div>
+
+  <div class="rider">
+    <div class="avatar">🛵</div>
+    <div>
+      <b>Musa - Rider</b><br>
+      <small>⭐ 4.8 • 2 mins away • Ibadan</small>
+    </div>
+  </div>
+
+  <button class="wa" onclick="alert('Opening WhatsApp to Musa Rider...')">💬 WhatsApp Rider</button>
+  <button class="call" onclick="alert('Calling Musa...')">📞 Call Rider</button>
+  <button class="home" onclick="window.location.href='index.html'">← Back to Home</button>
+</div>
+</body>
+</html>
