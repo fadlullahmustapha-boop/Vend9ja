@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vend9ja - Your Shop is Ready!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5}
+.header{background:#16a34a;color:#fff;padding:16px}
+.header b{font-size:20px}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.check{width:70px;height:70px;background:#16a34a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px}
+h1{font-size:22px} p{color:#666;font-size:14px;margin:8px 0 16px;line-height:1.5}
+.linkBox{background:#f0fdf4;border:1px dashed #16a34a;padding:14px;border-radius:12px;margin:16px 0}
+.linkBox small{color:#666;font-size:12px}
+.linkBox b{color:#16a34a;font-size:16px;word-break:break-all;display:block;margin-top:4px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+.green{background:#16a34a;color:#fff}
+.white{background:#fff;border:1px solid #ddd}
+.orange{background:#25D366;color:#fff}
+.shopInfo{background:#f9fafb;padding:12px;border-radius:10px;text-align:left;font-size:14px;margin-top:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="header"><b>Vend9ja</b></div>
+<div class="wrap"><div class="card">
+<div class="check">✓</div>
+<h1>Congratulations! 🎉</h1>
+<p>Your shop is ready!<br>Free for first month. After that ₦3,000/month + ₦20 per order.</p>
+
+<div class="shopInfo" id="shopInfo">
+<b id="shopNameShow">Bislad Collection</b><br>
+Owner: <span id="ownerShow">—</span><br>
+WhatsApp: <span id="whatsappShow">—</span>
+</div>
+
+<div class="linkBox">
+<small>🔗 YOUR WEBSITE LINK</small>
+<b id="shopLinkShow">bislad.vend9ja.com</b>
+</div>
+
+<button class="btn green" onclick="copyLink()">📋 Copy My Website Link</button>
+<button class="btn orange" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+<button class="btn white" onclick="window.location.href='shop.html'">👀 View My Shop</button>
+<button class="btn green" onclick="window.location.href='vendor.html'">🏪 Go to My Dashboard →</button>
+
+<p style="font-size:12px;margin-top:14px">Next: Go to Dashboard, Add your first product, Share your link to customers!</p>
+</div></div>
+
+<script>
+let vendor = JSON.parse(localStorage.getItem('vend9ja_vendor') || '{}');
+let shopName = vendor.shopName || 'Bislad Collection';
+let shopLink = vendor.shopLink || 'bislad.vend9ja.com';
+if(vendor.useDomain && vendor.domain) shopLink = vendor.domain;
+document.getElementById('shopNameShow').textContent = shopName;
+document.getElementById('ownerShow').textContent = vendor.yourName || '—';
+document.getElementById('whatsappShow').textContent = vendor.whatsapp || '—';
+document.getElementById('shopLinkShow').textContent = 'https://' + shopLink;
+function copyLink(){
+  navigator.clipboard.writeText('https://' + shopLink);
+  alert('Copied! https://' + shopLink);
+}
+function shareWhatsApp(){
+  let text = `Hello! Check my new shop ${shopName} 👉 https://${shopLink} - Pay on Delivery, Fast Delivery!`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+</body>
+</html>
