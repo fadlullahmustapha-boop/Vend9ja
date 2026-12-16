@@ -13,20 +13,21 @@
   .card{background:#fff;border-radius:16px;padding:16px}
   .card h2{margin:0}
   .card p{color:#666;font-size:14px;margin:6px 0}
-  .steps{margin-top:18px}
+  .steps{margin-top:12px}
   .step{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
   .dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
   .done{background:#0f3d2e;color:#fff}
-  .active{background:#ff7a00;color:#fff}
+  .active{background:#7c3aed;color:#fff}
   .todo{background:#eee;color:#999}
   .step b{display:block}
   .step small{color:#888}
   .rider{background:#fff;border-radius:16px;padding:14px;margin-top:12px;display:flex;gap:12px;align-items:center}
-  .avatar{width:50px;height:50px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .avatar{width:56px;height:56px;border-radius:50%;background:#e9d5ff;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .eta{background:#7c3aed;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
   button{width:100%;border:0;padding:13px;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer}
-  .wa{background:#25D366;color:#fff}
-  .call{background:#0f3d2e;color:#fff}
-  .home{background:#eee}
+  .support{background:#fff;border:1px solid #ddd}
+  .live{background:#0f3d2e;color:#fff}
+  .call{background:#25D366;color:#fff}
 </style>
 </head>
 <body>
@@ -37,24 +38,24 @@
 <div class="wrap">
   <div class="card">
     <h2>Order #1023</h2>
-    <p>Amaka's Store • Ibadan</p>
+    <p>Amaka's Store • Victoria Island, Lagos</p>
     <p>🛍️ Hair Oil + Lip Gloss • <b>₦12,000 • Pay on Delivery</b></p>
-    <p>📍 Deliver to: No 12, Ring Road, Ibadan</p>
-    <p>⏱️ Estimated: 35 - 45 mins</p>
+    <p>📍 Delivery Address: 12 Adeola Odeku St, Victoria Island, Lagos</p>
+    <p>⏱️ Estimated Arrival: <span class="eta">25 mins</span></p>
   </div>
 
-  <div class="card steps" style="margin-top:12px">
+  <div class="card steps">
     <div class="step">
       <div class="dot done">✓</div>
-      <div><b>Order Received</b><small>10:15 AM - We don get your order</small></div>
+      <div><b>Received</b><small>Order received - We don get am</small></div>
     </div>
     <div class="step">
       <div class="dot done">✓</div>
-      <div><b>Accepted by Amaka</b><small>10:18 AM - Amaka don accept</small></div>
+      <div><b>Packed</b><small>Vendor don pack your order</small></div>
     </div>
     <div class="step">
       <div class="dot active">🛵</div>
-      <div><b>On The Way</b><small>Now - Rider dey come your side</small></div>
+      <div><b>On The Way</b><small>Chinedu dey come your side now</small></div>
     </div>
     <div class="step">
       <div class="dot todo">○</div>
@@ -63,16 +64,23 @@
   </div>
 
   <div class="rider">
-    <div class="avatar">🛵</div>
-    <div>
-      <b>Musa - Rider</b><br>
-      <small>⭐ 4.8 • 2 mins away • Ibadan</small>
+    <div class="avatar">🏍️</div>
+    <div style="flex:1">
+      <b>Chinedu Okeke</b><br>
+      <small>Rider • Bike Delivery</small><br>
+      <small>📞 +234 803 456 7890</small>
     </div>
+    <button style="width:auto;padding:8px 12px;background:#0f3d2e;color:#fff" onclick="alert('Calling Chinedu +234 803 456 7890...')">Call</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+    <span style="font-size:13px;color:#666">Estimated Arrival</span>
+    <span class="eta">25 mins</span>
   </div>
 
-  <button class="wa" onclick="alert('Opening WhatsApp to Musa Rider...')">💬 WhatsApp Rider</button>
-  <button class="call" onclick="alert('Calling Musa...')">📞 Call Rider</button>
-  <button class="home" onclick="window.location.href='index.html'">← Back to Home</button>
+  <button class="call" onclick="alert('Calling Chinedu Okeke +234 803 456 7890...')">📞 Call Rider</button>
+  <button class="live" onclick="alert('Opening Live Location Map - Chinedu dey Victoria Island now...')">📍 View Live Location</button>
+  <button class="support" onclick="alert('Contact Support - Vend9ja Help...')">💬 Contact Support</button>
+  <button class="support" onclick="window.location.href='index.html'">← Back to Home</button>
 </div>
 </body>
 </html>
