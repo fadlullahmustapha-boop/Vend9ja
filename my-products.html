@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Products</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff}
+.header{padding:14px 16px;display:flex;align-items:center;gap:12px;background:#fff}
+.header b{font-size:20px}
+.header span{font-size:20px;cursor:pointer}
+.sub{color:#6b7280;font-size:13px;padding:0 16px}
+.wrap{max-width:480px;margin:0 auto;padding:12px 16px 90px}
+.search{width:100%;padding:13px 14px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;outline:none;margin:14px 0;background:#f9fafb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid #f3f4f6;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.card img{width:100%;height:140px;object-fit:cover}
+.info{padding:10px}
+.info b{font-size:14px;display:block;line-height:1.3}
+.price{color:#4C1D95;font-weight:800;font-size:15px;margin:6px 0}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px;display:inline-block}
+.green{background:#dcfce7;color:#166534}
+.orange{background:#ffedd5;color:#9a3412}
+.red{background:#fee2e2;color:#991b1b}
+.edit{float:right;font-size:16px;cursor:pointer}
+.addBtn{position:fixed;bottom:20px;right:16px;left:16px;background:#4C1D95;color:#fff;border:0;padding:15px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;max-width:448px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="header"><span onclick="window.location.href='vendor.html'">←</span><b>My Products</b></div>
+<div class="sub">12 Products</div>
+<div class="wrap">
+<input class="search" id="search" placeholder="Search products..." onkeyup="filterProducts()">
+
+<div class="grid" id="grid">
+<!-- 1 -->
+<div class="card" data-name="headphones">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Wireless Headphones')">✏️</span><b>Wireless Headphones</b><div class="price">₦99,500</div><span class="badge green">● In Stock</span></div>
+</div>
+<!-- 2 -->
+<div class="card" data-name="shea butter">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Organic Shea Butter')">✏️</span><b>Organic Shea Butter</b><div class="price">₦12,000</div><span class="badge orange">● Low Stock</span></div>
+</div>
+<!-- 3 -->
+<div class="card" data-name="ankara dress">
+<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Ankara Dress')">✏️</span><b>Ankara Dress</b><div class="price">₦45,000</div><span class="badge green">● In Stock</span></div>
+</div>
+<!-- 4 -->
+<div class="card" data-name="sneakers">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Sneakers')">✏️</span><b>Sneakers</b><div class="price">₦68,000</div><span class="badge red">● Out of Stock</span></div>
+</div>
+<!-- 5 -->
+<div class="card" data-name="smart watch">
+<img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Smart Watch')">✏️</span><b>Smart Watch</b><div class="price">₦75,000</div><span class="badge green">● In Stock</span></div>
+</div>
+<!-- 6 -->
+<div class="card" data-name="handbag">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400">
+<div class="info"><span class="edit" onclick="editProduct('Handbag')">✏️</span><b>Handbag</b><div class="price">₦28,500</div><span class="badge green">● In Stock</span></div>
+</div>
+</div>
+</div>
+
+<button class="addBtn" onclick="window.location.href='add-product.html'">+ Add Product</button>
+
+<script>
+function filterProducts(){
+  let q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = c.dataset.name.includes(q) ? 'block' : 'none';
+  });
+}
+function editProduct(name){
+  if(confirm('Edit ' + name + ' ?')){
+    window.location.href = 'add-product.html';
+  }
+}
+</script>
+</body>
+</html>
