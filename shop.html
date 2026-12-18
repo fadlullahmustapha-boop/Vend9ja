@@ -3,133 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amaka's Store - Vend9ja</title>
+<title>Shop - Vend9ja</title>
 <style>
-  *{box-sizing:border-box}
-  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}
-  header{background:#b8f0c8;padding:16px}
-  .top{display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:24px;font-weight:800}.logo span{color:#ff7a00}
-  .cartBtn{background:#0f3d2e;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:700}
-  .shopCard{background:#fff;margin:14px;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
-  .avatar{width:56px;height:56px;border-radius:50%;background:#ffe8d0;display:flex;align-items:center;justify-content:center;font-size:26px}
-  .shopCard h2{margin:0;font-size:18px}.shopCard p{margin:2px 0 0;color:#666;font-size:13px}
-  .badge{background:#e6f9ee;color:#0f7a4a;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
-  .prod{background:#fff;border-radius:16px;overflow:hidden}
-  .prod img{width:100%;height:130px;object-fit:cover;background:#eee;display:block}
-  .prodInfo{padding:10px}
-  .prodInfo b{font-size:14px;display:block}
-  .prodInfo small{color:#888}
-  .price{color:#0f3d2e;font-weight:800;margin:6px 0}
-  .add{width:100%;background:#0f3d2e;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:700}
-  .checkout{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:14px;border-top:1px solid #eee}
-  .checkout button{width:100%;background:#ff7a00;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:16px}
-  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);padding:20px}
-  .modalBox{background:#fff;border-radius:18px;padding:18px;margin-top:40px}
-  input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:11px}
-  label{font-size:13px;font-weight:700;margin-top:12px;display:block}
-  .payRow{display:flex;gap:10px;margin-top:10px}
-  .payOpt{flex:1;border:2px solid #eee;border-radius:12px;padding:12px;text-align:center;font-weight:700;cursor:pointer}
-  .payOpt.active{border-color:#0f3d2e;background:#e6f9ee}
-  .close{float:right;border:0;background:#eee;padding:6px 10px;border-radius:20px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+  body{background:#f6f8f7;padding-bottom:85px}
+  .wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;position:sticky;top:0;z-index:10}
+  .top-left{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
+  .top-left b{font-size:22px;letter-spacing:-0.5px}.top-left b span{color:#16a34a}
+  .top-right{display:flex;align-items:center;gap:10px}
+  .iconBtn{width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;position:relative}
+  .iconBtn svg{width:20px;height:20px}
+  .cartBadge{position:absolute;top:-2px;right:-2px;background:#16a34a;color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .search{padding:0 15px 10px}
+  .search-box{background:#f2f2f2;border-radius:10px;display:flex;align-items:center;gap:8px;padding:11px 12px}
+  .search-box svg{width:18px;height:18px;flex-shrink:0}
+  .search-box input{border:0;background:transparent;outline:none;width:100%;font-size:13px}
+  .banner{margin:5px 15px;background:#16a34a;border-radius:16px;padding:16px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+  .banner small{font-size:11px;opacity:0.9;letter-spacing:1px}
+  .banner h2{font-size:20px;margin:5px 0 3px}
+  .banner p{font-size:12px;opacity:0.9}
+  .banner .meta{font-size:12px;margin-top:8px;display:flex;gap:10px;align-items:center}
+  .banner .visit{position:absolute;right:14px;top:14px;background:#fff;color:#16a34a;border:0;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+  .banner .loc{font-size:11px;margin-top:10px;display:flex;gap:4px;align-items:center;opacity:0.95}
+  .banner .ship{font-size:11px;margin-top:3px;opacity:0.9}
+  .cats{padding:12px 15px;display:flex;gap:8px;overflow:auto}
+  .cat{border:0;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;background:#f2f2f2;color:#555}
+  .cat.active{background:#16a34a;color:#fff}
+  .head{padding:5px 15px 10px;display:flex;justify-content:space-between;align-items:center}
+  .head h3{font-size:15px}
+  .head button{border:0;background:none;color:#16a34a;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:3px}
+  .grid{padding:0 15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border:1px solid #f0f0f0;border-radius:16px;overflow:hidden;cursor:pointer}
+  .card:active{transform:scale(0.98)}
+  .thumb{position:relative}
+  .thumb img{width:100%;height:140px;object-fit:cover;display:block}
+  .discount{position:absolute;top:8px;left:8px;background:#16a34a;color:#fff;font-size:11px;font-weight:700;padding:4px 7px;border-radius:6px}
+  .heart{position:absolute;top:8px;right:8px;width:30px;height:30px;background:#fff;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .heart svg{width:16px;height:16px}
+  .heart.active svg{fill:#ef4444;stroke:#ef4444}
+  .info{padding:10px}
+  .info b{font-size:13px;display:block;line-height:1.3;min-height:34px}
+  .rating{font-size:11px;color:#888;margin:5px 0}
+  .rating span{color:#111;font-weight:700}
+  .price{font-size:14px;font-weight:800}
+  .price s{font-size:11px;color:#999;font-weight:400;margin-left:4px}
+  .add{margin-top:8px;width:100%;background:#16a34a;color:#fff;border:0;padding:9px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+  .add.added{background:#e8f8ee;color:#16a34a}
+  .empty{display:none;text-align:center;padding:30px;color:#888;font-size:13px;grid-column:1/-1}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;max-width:480px;margin:0 auto;z-index:20}
+  .nav button{background:none;border:0;text-align:center;font-size:11px;color:#666;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
+  .nav button.active{color:#16a34a;font-weight:700}
+  .nav svg{width:22px;height:22px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+  .sheet h3{font-size:18px;margin-bottom:8px}
+  .sheet p{font-size:13px;color:#555;line-height:1.6}
+  .btn{width:100%;background:#16a34a;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:700;margin-top:10px;cursor:pointer}
+  .btn2{width:100%;background:#f1f1f1;color:#111;border:0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}
+  .cartRow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}
+  .cartRow img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+  .cartRow b{font-size:13px}.cartRow p{font-size:12px;color:#777}
 </style>
 </head>
 <body>
-
-<header>
+<div class="wrap">
   <div class="top">
-    <div class="logo">Vend<span>9ja</span></div>
-    <button class="cartBtn" onclick="openCheckout()">🛒 Cart (<span id="cartCount">0</span>)</button>
-  </div>
-</header>
-
-<div class="shopCard">
-  <div class="avatar">🛍️</div>
-  <div>
-    <h2>Amaka's Store</h2>
-    <p>Ibadan, Nigeria • ⭐ 4.9 • 120+ Orders</p>
-    <span class="badge">✅ Verified Vendor</span>
-  </div>
-</div>
-
-<h3 style="padding:0 14px">Products</h3>
-<div class="grid" id="products"></div>
-
-<div style="height:90px"></div>
-
-<div class="checkout">
-  <button onclick="openCheckout()">View Cart & Checkout →</button>
-</div>
-
-<!-- CHECKOUT MODAL -->
-<div class="modal" id="checkoutModal">
-  <div class="modalBox">
-    <button class="close" onclick="closeCheckout()">X</button>
-    <h2>Checkout</h2>
-    <p id="cartItems" style="color:#666;font-size:14px">Your cart is empty</p>
-    <p><b>Total: <span id="cartTotal">₦0</span></b></p>
-
-    <label>Your Name</label>
-    <input placeholder="e.g. Chidi Okafor">
-
-    <label>WhatsApp Number</label>
-    <input placeholder="0803 123 4567" type="tel">
-    <div style="font-size:12px;color:#888;margin-top:4px">We go send OTP to confirm your order.</div>
-
-    <label>Delivery Address</label>
-    <input placeholder="House No, Street, Area, City">
-    <button style="background:#e6f9ee;color:#0f3d2e;margin-top:8px;padding:10px" onclick="alert('Map Pin: Using My Current Location - Ibadan')">📍 Use My Current Location</button>
-    <button style="background:#fff;border:1px solid #ddd;color:#333;margin-top:8px;padding:10px" onclick="alert('Map Pin: Drop pin on map to choose exact delivery point')">📌 Drop Pin on Map</button>
-
-    <label>Payment Method</label>
-    <div class="payRow">
-      <div class="payOpt active" id="pod" onclick="setPay('pod')">💵 Pay on Delivery</div>
-      <div class="payOpt" id="paystack" onclick="setPay('paystack')">💳 Paystack Only</div>
+    <div class="top-left" onclick="window.location.href='dashboard.html'"><img src="logo.jpg"><b>Vend<span>9</span>ja<sup style="font-size:9px;color:#666">®</sup></b></div>
+    <div class="top-right">
+      <button class="iconBtn" onclick="document.getElementById('searchInput').focus()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="iconBtn" onclick="openSheet('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div class="cartBadge" id="cartCount">2</div></button>
     </div>
-
-    <button onclick="placeOrder()">Place Order →</button>
   </div>
+
+  <div class="search">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" oninput="doSearch()" placeholder="Search products, brands and stores...">
+    </div>
+  </div>
+
+  <div class="banner" onclick="openSheet('store')">
+    <small>Lagos Fashion Hub</small>
+    <h2>Lagos Fashion Hub</h2>
+    <p>Fashion & Accessories • Lagos</p>
+    <div class="meta"><span>★ 4.8 (1.2k)</span><span>•</span><span>2.3k followers</span></div>
+    <button class="visit" onclick="event.stopPropagation();openSheet('store')">Visit Store</button>
+    <div class="loc"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Surul/block 12, Lekki Phase 1</div>
+    <div class="ship">Typically ships in 24hrs</div>
+  </div>
+
+  <div class="cats">
+    <button class="cat active" onclick="setCat('All',this)">All</button>
+    <button class="cat" onclick="setCat('Dresses',this)">Dresses</button>
+    <button class="cat" onclick="setCat('Shoes',this)">Shoes</button>
+    <button class="cat" onclick="setCat('Bags',this)">Bags</button>
+    <button class="cat" onclick="setCat('Accessories',this)">Accessories</button>
+    <button class="cat" onclick="setCat('Beauty',this)">Beauty</button>
+  </div>
+
+  <div class="head"><h3>Products — 24 items</h3><button onclick="openSheet('sort')">Sort: Popular ▾</button></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No products found.<br><button class="btn" style="max-width:200px;margin:12px auto" onclick="resetAll()">Show All</button></div>
 </div>
+
+<div class="nav">
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-8h6v8"/></svg>Shop</button>
+  <button onclick="window.location.href='orders.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Orders</button>
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target==this) closeSheet()"><div class="sheet" id="sheetContent"></div></div>
 
 <script>
-  const products = [
-    {name:"Amaka Hair Oil", price:8500, img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400"},
-    {name:"Amaka Body Cream", price:6500, img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"},
-    {name:"Amaka Lip Gloss", price:3500, img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400"},
-    {name:"Amaka Perfume", price:12000, img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=400"},
-  ];
-  let cart = [];
-  let payMethod = 'pod';
-  const grid = document.getElementById('products');
-  products.forEach((p,i)=>{
-    grid.innerHTML += `<div class="prod"><img src="${p.img}"><div class="prodInfo"><b>${p.name}</b><small>Amaka's Store</small><div class="price">₦${p.price.toLocaleString()}</div><button class="add" onclick="addToCart(${i})">Add to Cart</button></div></div>`;
+let products=[
+ {name:"Nike Air Force 1 '07",cat:"Shoes",price:45000,old:60000,disc:"-25%",rating:"4.8 (324)",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"},
+ {name:"Ladies Leather Handbag",cat:"Bags",price:28500,old:33500,disc:"-15%",rating:"4.7 (189)",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400"},
+ {name:"JBL Flip 6 Speaker",cat:"Accessories",price:62000,old:78000,disc:"-20%",rating:"4.9 (512)",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400"},
+ {name:"Satin Wrap Midi Dress",cat:"Dresses",price:18500,old:26000,disc:"-30%",rating:"4.6 (98)",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"},
+ {name:"Women's Block Heel Sandals",cat:"Shoes",price:14000,old:null,disc:null,rating:"4.5 (76)",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400"},
+ {name:"Gold Minimal Watch",cat:"Accessories",price:22000,old:null,disc:null,rating:"4.7 (64)",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"},
+];
+let currentCat='All';
+let cart=['Nike Air Force 1 \'07','Ladies Leather Handbag'];
+let favs=new Set();
+function render(){
+  let q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let filtered=products.filter(p=>{
+    let catOk=currentCat=='All'||p.cat==currentCat;
+    let qOk=p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q);
+    return catOk&&qOk;
   });
-  function addToCart(i){
-    cart.push(products[i]);
-    document.getElementById('cartCount').innerText = cart.length;
-    alert(products[i].name + ' added to cart!');
-    updateCart();
+  let grid=document.getElementById('grid');
+  let empty=document.getElementById('empty');
+  if(filtered.length==0){ grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML=filtered.map(p=>{
+    let idx=products.indexOf(p);
+    let inCart=cart.includes(p.name);
+    let isFav=favs.has(p.name);
+    return `<div class="card" onclick="openProduct(${idx})">
+      <div class="thumb"><img src="${p.img}">${p.disc?`<span class="discount">${p.disc}</span>`:''}
+      <button class="heart ${isFav?'active':''}" onclick="event.stopPropagation();toggleFav('${p.name}',this)"><svg viewBox="0 0 24 24" fill="${isFav?'#ef4444':'none'}" stroke="${isFav?'#ef4444':'#111'}" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg></button></div>
+      <div class="info"><b>${p.name}</b><div class="rating">★ <span>${p.rating.split(' ')[0]}</span> ${p.rating.split(' ')[1]}</div>
+      <div class="price">₦${p.price.toLocaleString()} ${p.old?`<s>₦${p.old.toLocaleString()}</s>`:''}</div>
+      <button class="add ${inCart?'added':''}" onclick="event.stopPropagation();addToCart('${p.name}',this)">${inCart?'✓ Added to Cart':'Add to Cart'}</button></div>
+    </div>`;
+  }).join('');
+  document.getElementById('cartCount').textContent=cart.length;
+}
+function setCat(c,btn){
+  currentCat=c;
+  document.querySelectorAll('.cat').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function doSearch(){ render(); }
+function resetAll(){
+  currentCat='All'; document.getElementById('searchInput').value='';
+  document.querySelectorAll('.cat').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.cat')[0].classList.add('active');
+  render();
+}
+function toggleFav(name,btn){
+  if(favs.has(name)) favs.delete(name); else favs.add(name);
+  render();
+}
+function addToCart(name,btn){
+  if(!cart.includes(name)) cart.push(name);
+  render(); openSheet('cart');
+}
+function openProduct(i){
+  let p=products[i];
+  let c=document.getElementById('sheetContent');
+  c.innerHTML=`<img src="${p.img}" style="width:100%;height:200px;object-fit:cover;border-radius:12px"><h3 style="margin-top:10px">${p.name}</h3><p>★ ${p.rating} • ${p.cat}<br><b style="font-size:18px;color:#111">₦${p.price.toLocaleString()}</b> ${p.old?`<s>₦${p.old.toLocaleString()}</s>`:''}<br>Free delivery in Lagos • Ships in 24hrs<br>Sold by Lagos Fashion Hub</p><button class="btn" onclick="addToCart('${p.name}');closeSheet()">Add to Cart</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  document.getElementById('overlay').classList.add('show');
+}
+function openSheet(type){
+  let c=document.getElementById('sheetContent');
+  if(type=='store') c.innerHTML=`<h3>Lagos Fashion Hub</h3><p>★ 4.8 (1.2k) • 2.3k followers<br>Fashion & Accessories • Lagos<br>Surul/block 12, Lekki Phase 1<br>Typically ships in 24hrs<br><br>24 products • 98% positive seller ratings</p><button class="btn" onclick="closeSheet()">Follow Store</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='sort') c.innerHTML=`<h3>Sort By</h3><button class="btn" onclick="closeSheet()">Popular</button><button class="btn2" onclick="sortPriceLow()">Price: Low to High</button><button class="btn2" onclick="sortPriceHigh()">Price: High to Low</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='cart'){
+    let rows=cart.map(n=>{
+      let p=products.find(x=>x.name==n)||{name:n,price:0,img:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=200"};
+      return `<div class="cartRow"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><p>₦${p.price.toLocaleString()}</p></div><button onclick="removeFromCart('${n}')" style="border:0;background:none;color:red;cursor:pointer">Remove</button></div>`;
+    }).join('');
+    let total=cart.reduce((s,n)=>{let p=products.find(x=>x.name==n);return s+(p?p.price:0)},0);
+    c.innerHTML=`<h3>Cart (${cart.length})</h3>${rows||'<p>Cart empty</p>'}<p style="margin-top:10px"><b>Total: ₦${total.toLocaleString()}</b></p><button class="btn" onclick="alert('Checkout - WhatsApp order coming soon')">Checkout on WhatsApp</button><button class="btn2" onclick="closeSheet()">Continue Shopping</button>`;
   }
-  function updateCart(){
-    let total = 0; let names = '';
-    cart.forEach(c=>{ total += c.price; names += '• ' + c.name + ' - ₦' + c.price.toLocaleString() + '<br>'; });
-    document.getElementById('cartItems').innerHTML = cart.length ? names : 'Your cart is empty';
-    document.getElementById('cartTotal').innerText = '₦' + total.toLocaleString();
-  }
-  function openCheckout(){ updateCart(); document.getElementById('checkoutModal').style.display='block'; }
-  function closeCheckout(){ document.getElementById('checkoutModal').style.display='none'; }
-  function setPay(m){
-    payMethod = m;
-    document.getElementById('pod').classList.toggle('active', m==='pod');
-    document.getElementById('paystack').classList.toggle('active', m==='paystack');
-  }
-  function placeOrder(){
-    if(cart.length===0){ alert('Add product first!'); return; }
-    alert('Order Received! Amaka go see am now. Vendor go get WhatsApp. You go get OTP to confirm. Payment: ' + (payMethod==='pod' ? 'Pay on Delivery' : 'Paystack'));
-    cart = []; document.getElementById('cartCount').innerText='0'; closeCheckout();
-  }
+  document.getElementById('overlay').classList.add('show');
+}
+function removeFromCart(n){ cart=cart.filter(x=>x!==n); render(); openSheet('cart'); }
+function sortPriceLow(){ products.sort((a,b)=>a.price-b.price); closeSheet(); render(); }
+function sortPriceHigh(){ products.sort((a,b)=>b.price-a.price); closeSheet(); render(); }
+function closeSheet(){ document.getElementById('overlay').classList.remove('show'); }
+render();
 </script>
-
 </body>
 </html>
