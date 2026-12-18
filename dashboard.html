@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Vend9ja</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f6f6f6;padding-bottom:80px}
+  .wrap{max-width:480px;margin:0 auto;background:#f6f6f6;min-height:100vh}
+  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px}
+  .top-left{display:flex;align-items:center;gap:8px}
+  .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
+  .top-left b{font-size:18px}.top-left b span{color:#16a34a}
+  .top-left small{display:block;font-size:8px;letter-spacing:1px;color:#666}
+  .top-right{font-size:11px;text-align:center;line-height:1.3}
+  .menu{font-size:22px}
+  .welcome{padding:15px}
+  .welcome h1{font-size:22px}
+  .welcome p{font-size:13px;color:#666;margin-top:4px}
+  .store-card{margin:0 15px;background:#fff;border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+  .store-card b{font-size:15px}
+  .store-card p{font-size:12px;color:#666;margin-top:3px}
+  .open{background:#e8f8ee;color:#16a34a;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+  .sales{margin:15px;background:#16a34a;color:#fff;border-radius:14px;padding:18px}
+  .sales small{font-size:12px;opacity:0.9}
+  .sales h2{font-size:32px;margin:6px 0 4px}
+  .sales p{font-size:12px}
+  .sales p span{background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:10px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 15px}
+  .stat{background:#fff;border-radius:12px;padding:12px;text-align:center}
+  .stat b{font-size:18px;display:block}
+  .stat small{font-size:11px;color:#666}
+  .stat span{font-size:20px}
+  .head{padding:15px;display:flex;justify-content:space-between;align-items:center}
+  .head h2{font-size:16px}
+  .head a{font-size:13px;color:#16a34a;text-decoration:none}
+  .orders{padding:0 15px;display:flex;flex-direction:column;gap:10px}
+  .order{background:#fff;border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+  .order img{width:50px;height:50px;object-fit:cover;border-radius:10px}
+  .order div{flex:1}
+  .order b{font-size:13px}
+  .order p{font-size:12px;color:#666}
+  .price{font-weight:bold;font-size:13px;color:#16a34a;text-align:right}
+  .price small{display:block;color:#fff;padding:3px 8px;border-radius:10px;font-size:10px;margin-top:4px}
+  .delivered{background:#16a34a}
+  .pending{background:#f59e0b}
+  .add{margin:15px;background:#16a34a;color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:bold;font-size:15px;text-decoration:none;display:block}
+  .memo{margin:0 15px;background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:13px}
+  .memo b{font-size:13px}
+  .memo p{font-size:12px;color:#666;margin-top:4px;line-height:1.5}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:480px;margin:0 auto}
+  .nav div{text-align:center;font-size:11px;color:#666}
+  .nav div.active{color:#16a34a;font-weight:bold}
+  .nav span{font-size:20px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="top-left">
+      <img src="logo.jpg" alt="Vend9ja">
+      <div><b>Vend<span>9</span>ja 🇳🇬</b><small>YOUR OWN ONLINE STORE</small></div>
+    </div>
+    <div class="top-right">💬 WhatsApp ➡️ 🌐 Website<br><b>From WhatsApp to Website</b></div>
+    <div class="menu">☰</div>
+  </div>
+
+  <div class="welcome">
+    <h1>Welcome back, Adaeze 👋</h1>
+    <p>Here's what's happening with your store today.</p>
+  </div>
+
+  <div class="store-card">
+    <div><b>🏪 Lagos Fashion Hub</b><p>ven9ja.github.io/lagos-fashion</p></div>
+    <div class="open">● Open</div>
+  </div>
+
+  <div class="sales">
+    <small>Total Sales</small>
+    <h2>₦185,000</h2>
+    <p><span>↗ +12.5%</span> &nbsp; vs last week</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>📦</span><b>24</b><small>Orders</small></div>
+    <div class="stat"><span>🛍️</span><b>32</b><small>Products</small></div>
+    <div class="stat"><span>👁️</span><b>1.2k</b><small>Visitors</small></div>
+  </div>
+
+  <div class="memo">
+    <b>📝 Memo from Vend9ja</b>
+    <p>Reminder: Update your store banner before Friday. New buyers see your banner first. Keep your WhatsApp number active for fast orders.</p>
+  </div>
+
+  <div class="head"><h2>Recent Orders</h2><a href="#">View All →</a></div>
+
+  <div class="orders">
+    <div class="order">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200">
+      <div><b>Ankara Dress</b><p>Order #2483 • Chiamaka O.</p></div>
+      <div class="price">₦25,000<small class="delivered">Delivered</small></div>
+    </div>
+    <div class="order">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200">
+      <div><b>Handbag</b><p>Order #2484 • Tunde A.</p></div>
+      <div class="price">₦18,500<small class="pending">Pending</small></div>
+    </div>
+    <div class="order">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200">
+      <div><b>Sneakers</b><p>Order #2485 • Funke M.</p></div>
+      <div class="price">₦32,000<small class="delivered">Delivered</small></div>
+    </div>
+    <div class="order">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200">
+      <div><b>Necklace</b><p>Order #2486 • Ibrahim S.</p></div>
+      <div class="price">₦12,000<small class="pending">Pending</small></div>
+    </div>
+  </div>
+
+  <a class="add" href="#">+ Add Product</a>
+
+  <div class="nav">
+    <div class="active"><span>🏠</span>Home</div>
+    <div><span>🛍️</span>Shop</div>
+    <div><span>📦</span>Orders</div>
+    <div><span>☰</span>Menu</div>
+  </div>
+
+</div>
+</body>
+</html>
