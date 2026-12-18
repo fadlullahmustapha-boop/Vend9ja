@@ -17,7 +17,6 @@
   .bell svg{width:20px;height:20px}
   .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#16a34a;border-radius:50%;border:2px solid #fff}
   .avatarTop{width:38px;height:38px;border-radius:50%;object-fit:cover;cursor:pointer}
-  /* PHOTO BANNER PROFILE CARD - NOT SOLID GREEN */
   .profileBanner{position:relative;height:180px;background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?w=800');background-size:cover;background-position:center;cursor:pointer}
   .profileBanner::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.1),rgba(0,0,0,0.55))}
   .profileCard{background:#fff;margin:-45px 15px 0;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;position:relative;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,0.08);cursor:pointer}
@@ -69,7 +68,6 @@
   </div>
   <div style="padding:4px 15px 0;background:#fff"><small style="font-size:11px;letter-spacing:1px;color:#888">SELLER APP</small></div>
 
-  <!-- PHOTO BANNER -->
   <div class="profileBanner" onclick="openSheet('changeCover')"></div>
   <div class="profileCard" onclick="openSheet('profile')">
     <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200">
@@ -83,7 +81,8 @@
     <div class="item" onclick="openSheet('store')"><div class="icon" style="background:#e8f8ee"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-8h6v8"/></svg></div><div><b>My Store</b><p>Store profile & settings</p></div><span class="go">›</span></div>
     <div class="item" onclick="window.location.href='my-products.html'"><div class="icon" style="background:#f3efff"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div><b>My Products</b><p>Manage your listings</p></div><span class="go">›</span></div>
     <div class="item" onclick="window.location.href='orders.html'"><div class="icon" style="background:#ffedd5"><svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h6"/></svg></div><div><b>Orders</b><p>12 new orders</p></div><span class="badgeRed">12</span><span class="go">›</span></div>
-    <div class="item" onclick="openSheet('wallet')"><div class="icon" style="background:#fef9c3"><svg viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div><div><b>Wallet</b><p>Earnings & payouts</p></div><span class="go">›</span></div>
+    <!-- SALES & PAYMENTS - NO WALLET, PAYSTACK DIRECT TO BANK -->
+    <div class="item" onclick="window.location.href='sales.html'"><div class="icon" style="background:#fef9c3"><svg viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b>Sales & Payments</b><p>₦185,000 this month • Paid to your bank</p></div><span class="go">›</span></div>
     <div class="item" onclick="openSheet('settings')"><div class="icon" style="background:#dbeafe"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div><b>Settings</b><p>Account & preferences</p></div><span class="go">›</span></div>
     <div class="item" onclick="openSheet('help')"><div class="icon" style="background:#f1f1f1"><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div><div><b>Help</b><p>Support & FAQs</p></div><span class="go">›</span></div>
   </div>
@@ -108,9 +107,8 @@ function openSheet(type){
   if(type=='profile') c.innerHTML=`<h3>My Profile</h3><p><b>Adaeze Okonkwo</b><br>Lagos Fashion Hub<br>adaeze@gmail.com<br>0803 123 4567<br><span style="color:#16a34a">✓ Verified Seller</span></p><button class="btn" onclick="closeSheet()">Edit Profile</button>`;
   if(type=='changeCover') c.innerHTML=`<h3>Change Cover Photo</h3><p>Tap to upload your store cover photo. This photo go show for top of your Menu and Shop banner.</p><button class="btn" onclick="alert('Upload cover photo - coming in real app')">Upload Cover Photo</button><button class="btn2" onclick="closeSheet()">Cancel</button>`;
   if(type=='store') c.innerHTML=`<h3>My Store</h3><p><b>Lagos Fashion Hub</b><br>ven9ja.github.io/lagos-fashion<br>Status: Open • 2.3k followers</p><label>Store Name</label><input value="Lagos Fashion Hub"><button class="btn" onclick="closeSheet();alert('Store saved!')">Save</button>`;
-  if(type=='wallet') c.innerHTML=`<h3>Wallet</h3><p style="font-size:28px"><b>₦248,500.00</b></p><p>Available: ₦248,500<br>Pending: ₦32,000<br>Last payout: ₦120,000 - 10 Dec</p><button class="btn" onclick="alert('Withdraw request sent!')">Withdraw Money</button><button class="btn2" onclick="closeSheet()">Close</button>`;
   if(type=='settings') c.innerHTML=`<h3>Settings</h3><p>• Notifications: On<br>• Language: English<br>• Currency: Naira (₦)<br>• Privacy & Security</p><button class="btn2" onclick="closeSheet()">Close</button>`;
-  if(type=='help') c.innerHTML=`<h3>Help</h3><p>• How to add product?<br>• How to withdraw money?<br>• Contact support: help@vend9ja.com</p><button class="btn" onclick="alert('Opening WhatsApp support...')">Chat Support on WhatsApp</button>`;
+  if(type=='help') c.innerHTML=`<h3>Help</h3><p>• How to add product?<br>• How to check my payments?<br>• Contact support: help@vend9ja.com</p><button class="btn" onclick="alert('Opening WhatsApp support...')">Chat Support on WhatsApp</button>`;
   if(type=='logout') c.innerHTML=`<h3>Logout?</h3><p>Are you sure you want to logout from Lagos Fashion Hub?</p><button class="btnDanger" onclick="window.location.href='login.html'">Yes, Logout</button><button class="btn2" onclick="closeSheet()">Cancel</button>`;
   document.getElementById('overlay').classList.add('show');
 }
