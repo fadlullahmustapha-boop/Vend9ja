@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Lagos Fashion Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f6f7f6;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f6f7f6;min-height:100vh;padding-bottom:140px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff}
+.top-logo{width:52px;height:38px;object-fit:contain}
+.top-center{font-size:17px;font-weight:700;color:#111}
+.secure-top{display:flex;align-items:center;gap:5px;font-size:12px;color:#16a34a;background:#f0fdf4;border:1px solid #bbf7d0;padding:5px 9px;border-radius:20px;font-weight:600}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 16px 0;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #f1f5f9}
+.card-head{display:flex;justify-content:space-between;align-items:center}
+.card-head b{font-size:16px;color:#111}
+.card-head a{font-size:13px;color:#16a34a;text-decoration:none;font-weight:700}
+.paystack-pill{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;padding:5px 8px;border-radius:20px;font-weight:600}
+.paystack-pill strong{color:#011c33;font-weight:800}
+.row{display:flex;gap:12px;margin-top:16px;align-items:flex-start}
+.row-icon{width:34px;height:34px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.row-icon svg{width:18px;height:18px}
+.row label{font-size:12px;color:#6b7280}
+.row p{font-size:14px;color:#111;font-weight:600;margin-top:2px;display:flex;align-items:center;gap:5px}
+.row p span{font-size:12px;color:#6b7280;font-weight:400}
+.row-arrow{margin-left:auto;color:#9ca3af;margin-top:4px}
+.pay-opt{display:flex;gap:12px;align-items:center;padding:13px 12px;margin-top:10px;border:1.5px solid #e5e7eb;border-radius:12px;cursor:pointer;background:#fff}
+.pay-opt.selected{border-color:#16a34a;background:#f0fdf4}
+.pay-opt:first-of-type{margin-top:14px}
+.pay-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:12px}
+.pay-icon.blue{background:#eff6ff;color:#1d4ed8}
+.pay-icon.green{background:#f0fdf4;color:#15803d}
+.pay-icon.opay{background:#e8f5e9;color:#1b8c2e}
+.pay-icon.purple{background:#f5f3ff;color:#6d28d9}
+.pay-info{flex:1}
+.pay-info b{font-size:14px;color:#111}
+.pay-info p{font-size:12px;color:#6b7280;margin-top:2px}
+.radio{width:20px;height:20px;border:2px solid #d1d5db;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.radio-inner{width:10px;height:10px;background:#16a34a;border-radius:50%;display:none}
+.pay-opt.selected .radio{border-color:#16a34a}
+.pay-opt.selected .radio-inner{display:block}
+.note{display:flex;gap:8px;align-items:center;background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12px;color:#475569}
+.note svg{flex-shrink:0}
+.sum-item{display:flex;gap:12px;margin-top:14px;align-items:center}
+.sum-item img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#f8f8f8;flex-shrink:0}
+.sum-item-info{flex:1}
+.sum-item-info b{font-size:14px;color:#111}
+.sum-item-info p{font-size:12px;color:#6b7280;margin-top:2px}
+.qty-pill{font-size:11px;background:#f1f5f9;padding:3px 8px;border-radius:12px;display:inline-block;margin-top:5px;color:#334155}
+.sum-price{font-weight:800;font-size:15px;color:#111}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;color:#111;margin-top:12px}
+.sum-row span:last-child{font-weight:600}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f1f1}
+.total-row b{font-size:15px}
+.total-price{font-size:19px;font-weight:800}
+.place{width:100%;height:50px;background:#16a34a;color:#fff;border:0;border-radius:25px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.secure-bot{text-align:center;font-size:12px;color:#6b7280;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:10}
+.nav a{text-decoration:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.nav a.active{color:#16a34a}
+.nav svg{width:22px;height:22px}
+.nav-badge{position:absolute;top:-7px;right:2px;background:#16a34a;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+input{width:100%;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:14px;outline:0;margin-top:6px}
+input:focus{border-color:#16a34a}
+.edit-box{display:none;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <img src="logo.jpg" alt="Logo" class="top-logo">
+    <div class="top-center">Checkout</div>
+    <div class="secure-top"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg> Secure</div>
+  </div>
+
+  <!-- DELIVERY DETAILS - SAME ICONS AS PIC -->
+  <div class="card">
+    <div class="card-head"><b>Delivery Details</b><a href="#" onclick="toggleEdit();return false" id="editLink">Edit</a></div>
+    <div class="row">
+      <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg></div>
+      <div><label>Full Name</label><p id="nameText">Adaeze Okonkwo</p></div>
+    </div>
+    <div class="row">
+      <div class="row-icon"><svg viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.2.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.7-.1 1.2z"/></svg></div>
+      <div><label>WhatsApp Number</label><p>+234 803 555 0192 <svg width="14" height="14" viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 14.3a.7.7 0 0 1-.5.2c-.3 0-.7-.2-1.2-.5l-.5-.3c-.2-.1-.4 0-.6.2l-.7.8c-.2.2-.5.2-.7 0l-2-2c-.2-.2-.2-.5 0-.7l.8-.7c.2-.2.3-.4.2-.6l-.3-.5c-.3-.5-.5-.9-.5-1.2 0-.2.1-.4.2-.5l.5-.5c.2-.2.5-.2.7 0l1 1c.2.2.2.5 0 .7l-.3.3c-.1.1-.1.3 0 .4l1.2 1.2c.1.1.3.1.4 0l.3-.3c.2-.2.5-.2.7 0l1 1c.2.2.2.5 0 .7l-.5.5z"/></svg></p></div>
+    </div>
+    <div class="row">
+      <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div><label>Delivery Address</label><p>14 Adeola Odeku Street, Victoria Island, Lagos</p><p><span>Near Eko Hotel • House 14, Flat 3B</span></p></div>
+      <span class="row-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="edit-box" id="editBox">
+      <input id="editName" value="Adaeze Okonkwo" placeholder="Full Name">
+      <input id="editAddr" value="14 Adeola Odeku Street, Victoria Island, Lagos" placeholder="Delivery Address">
+      <button class="place" style="height:44px;font-size:14px" onclick="saveEdit()">Save Details</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHOD - PAYSTACK ALONE - SAME ICONS AS PIC -->
+  <div class="card">
+    <div class="card-head"><b>Payment Method</b><span class="paystack-pill">Pay with <strong>Paystack</strong></span></div>
+
+    <div class="pay-opt selected" onclick="selectPay(this,'Card')">
+      <div class="pay-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+      <div class="pay-info"><b>Card</b><p>Visa, Mastercard, Verve</p></div>
+      <div class="radio"><div class="radio-inner"></div></div>
+    </div>
+
+    <div class="pay-opt" onclick="selectPay(this,'Bank Transfer')">
+      <div class="pay-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M12 8v2"/></svg></div>
+      <div class="pay-info"><b>Bank Transfer</b><p>Pay via bank app or alert</p></div>
+      <div class="radio"><div class="radio-inner"></div></div>
+    </div>
+
+    <div class="pay-opt" onclick="selectPay(this,'Opay')">
+      <div class="pay-icon opay">Opay</div>
+      <div class="pay-info"><b>Opay</b><p>Pay with your Opay wallet</p></div>
+      <div class="radio"><div class="radio-inner"></div></div>
+    </div>
+
+    <div class="pay-opt" onclick="selectPay(this,'USSD')">
+      <div class="pay-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <div class="pay-info"><b>USSD</b><p>Pay with USSD code</p></div>
+      <div class="radio"><div class="radio-inner"></div></div>
+    </div>
+
+    <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v4h1"/></svg> Pay on Delivery is not available for this order.</div>
+  </div>
+
+  <!-- ORDER SUMMARY - SAME ICONS / LAYOUT -->
+  <div class="card">
+    <b style="font-size:16px">Order Summary</b>
+    <div id="summaryItems"></div>
+    <div class="sum-row" style="border-top:1px solid #f1f1f1;padding-top:12px"><span>Subtotal</span><span id="subtotal">₦120,000</span></div>
+    <div class="sum-row"><span>Delivery Fee (Lagos)</span><span id="deliveryFee">₦3,500</span></div>
+    <div class="total-row"><b>Total</b><span class="total-price" id="total">₦123,500</span></div>
+    <button class="place" onclick="placeOrder()">Place Order <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="secure-bot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg> You'll be redirected to Paystack to complete payment securely.</div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
+  <a href="customer-cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge">3</span></a>
+  <a href="customer-orders.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>Orders</a>
+  <a href="customer-account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Account</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+let selectedPay='Card';
+let cart=[
+ {name:"Amara Ankara Wrap Dress",variant:"Burnt Orange Print / Size M",qty:1,price:38500,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200&q=80"},
+ {name:"Milano Structured Tote Bag",variant:"Cream / One Size",qty:1,price:52000,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200&q=80"},
+ {name:"Elena Satin Heel Sandals",variant:"Nude / Size 39",qty:1,price:29500,img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=200&q=80"},
+];
+// Try load real cart from Cart page if e dey
+try{
+  let saved=JSON.parse(localStorage.getItem('vend9ja_cart')||'null');
+  if(saved && saved.length){ cart=saved.map(c=>({name:c.name,variant:c.variant,qty:c.qty,price:c.price,img:c.img})); }
+}catch(e){}
+function render(){
+  document.getElementById('summaryItems').innerHTML=cart.map(c=>`
+  <div class="sum-item"><img src="${c.img}"><div class="sum-item-info"><b>${c.name}</b><p>${c.variant}</p><span class="qty-pill">Qty ${c.qty}</span></div><span class="sum-price">₦${(c.price*c.qty).toLocaleString()}</span></div>`).join('');
+  let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  let del=3500;
+  document.getElementById('subtotal').textContent='₦'+sub.toLocaleString();
+  document.getElementById('deliveryFee').textContent='₦'+del.toLocaleString();
+  document.getElementById('total').textContent='₦'+(sub+del).toLocaleString();
+}
+function selectPay(el,method){
+  selectedPay=method;
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  showToast(method+' selected - Paystack');
+}
+function toggleEdit(){
+  let b=document.getElementById('editBox');
+  b.style.display=b.style.display==='block'?'none':'block';
+  document.getElementById('editLink').textContent=b.style.display==='block'?'Close':'Edit';
+}
+function saveEdit(){
+  let n=document.getElementById('editName').value.trim();
+  if(n) document.getElementById('nameText').textContent=n;
+  showToast('Delivery details saved');
+  toggleEdit();
+}
+function placeOrder(){
+  // In live version, this will redirect to Paystack with selectedPay + total
+  // Paystack will show Card / Transfer / Opay / USSD based on vendor Paystack settings
+  showToast('Redirecting to Paystack - '+selectedPay+'...');
+  localStorage.setItem('vend9ja_last_pay',selectedPay);
+  setTimeout(()=>{ location.href='customer-orders.html'; }, 900);
+}
+function showToast(m){let e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200);}
+render();
+</script>
+</body>
+</html>
