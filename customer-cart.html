@@ -6,8 +6,8 @@
 <title>My Cart - Lagos Fashion Hub</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-body{background:#fff;display:flex;justify-content:center}
-.phone{width:100%;max-width:430px;background:#fff;min-height:100vh;padding-bottom:88px}
+body{background:#f6f7f6;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f6f7f6;min-height:100vh;padding-bottom:140px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff}
 .top-logo{width:52px;height:38px;object-fit:contain}
 .top-center{text-align:center}
@@ -15,12 +15,12 @@ body{background:#fff;display:flex;justify-content:center}
 .top-center span{display:block;font-size:11.5px;color:#6b7280;margin-top:1px}
 .icon-btn{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .icon-btn svg{width:20px;height:20px}
-.vendor{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #f1f1f1;border-bottom:1px solid #f1f1f1;cursor:pointer}
+.vendor{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 16px 0;background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #f1f5f9;cursor:pointer}
 .vendor-pic{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#111}
 .vendor-name{display:flex;align-items:center;gap:5px;font-weight:700;font-size:14.5px;color:#111}
 .vendor-sub{font-size:12px;color:#6b7280;margin-top:2px}
 .vendor-arrow{margin-left:auto;color:#9ca3af}
-.item{padding:16px;border-bottom:1px solid #f1f1f1}
+.item{background:#fff;border-radius:14px;padding:14px;margin:12px 16px 0;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #f1f5f9}
 .item-inner{display:flex;gap:12px}
 .item img{width:86px;height:96px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#f8f8f8}
 .item-info{flex:1;min-width:0}
@@ -38,7 +38,7 @@ body{background:#fff;display:flex;justify-content:center}
 .actions{display:flex;gap:16px;font-size:12.5px;color:#111}
 .actions button{border:0;background:none;font-size:12.5px;cursor:pointer;color:#111}
 .actions button.remove{color:#dc2626}
-.section{padding:16px;border-bottom:1px solid #f1f1f1}
+.section{background:#fff;border-radius:14px;padding:16px;margin:12px 16px 0;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #f1f5f9}
 .section-head{display:flex;justify-content:space-between;align-items:center}
 .section-head b{font-size:14.5px;color:#111}
 .section-head a{font-size:13px;color:#16a34a;text-decoration:none;font-weight:700}
@@ -56,7 +56,7 @@ body{background:#fff;display:flex;justify-content:center}
 .tax{font-size:11px;color:#9ca3af;text-align:right;margin-top:2px}
 .checkout{width:100%;height:50px;background:#16a34a;color:#fff;border:0;border-radius:25px;font-size:15px;font-weight:700;margin-top:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .secure{text-align:center;font-size:12px;color:#6b7280;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px}
-.trust{display:flex;justify-content:space-between;padding:14px 8px 0;font-size:11px;color:#4b5563;text-align:center}
+.trust{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:11px;color:#4b5563;text-align:center}
 .trust div{display:flex;flex-direction:column;align-items:center;gap:5px}
 .trust svg{width:18px;height:18px}
 .empty{text-align:center;padding:50px 20px;color:#6b7280;display:none}
@@ -102,7 +102,7 @@ body{background:#fff;display:flex;justify-content:center}
     </div>
   </div>
 
-  <div class="section" style="border-bottom:0">
+  <div class="section">
     <b style="font-size:15px">Order Summary</b>
     <div class="summary-row"><span>Subtotal ( <span id="countText">3 items</span> )</span><span id="subtotal">₦120,000</span></div>
     <div class="summary-row"><span>Delivery Fee</span><span id="deliveryFee">₦3,500</span></div>
@@ -121,7 +121,6 @@ body{background:#fff;display:flex;justify-content:center}
   <div class="empty" id="empty"><b>Your cart is empty</b><br><br><button class="checkout" onclick="location.href='customer-shop.html'">Go to Shop</button></div>
 </div>
 
-<!-- BOTTOM NAV - SAME ORDER AS BEFORE: Shop -> Cart -> Orders -> Account -->
 <nav class="nav">
   <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
   <a href="customer-cart.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge" id="navCartCount">3</span></a>
