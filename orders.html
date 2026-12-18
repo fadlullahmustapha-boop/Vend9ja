@@ -3,160 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orders</title>
+<title>Orders - Vend9ja</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff}
-.header{padding:14px 16px;display:flex;align-items:center;gap:10px}
-.header b{font-size:19px}
-.sub{color:#6b7280;font-size:13px;padding:0 16px}
-.wrap{max-width:480px;margin:0 auto;padding:12px 16px 90px}
-.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
-.tab{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid #e5e7eb;background:#f9fafb;cursor:pointer}
-.tab.active{background:#4C1D95;color:#fff;border-color:#4C1D95}
-.card{border:1px solid #f3f4f6;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;gap:12px;cursor:pointer;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.04)}
-.card img{width:64px;height:64px;border-radius:10px;object-fit:cover}
-.card b{font-size:14px}
-.card p{font-size:12px;color:#6b7280;margin:3px 0}
-.price{color:#4C1D95;font-weight:800;font-size:14px}
-.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
-.yellow{background:#fef9c3;color:#854d0e}
-.orange{background:#ffedd5;color:#9a3412}
-.blue{background:#dbeafe;color:#1e40af}
-.green{background:#dcfce7;color:#166534}
-.details{display:none}
-.details img.main{width:100%;height:220px;border-radius:14px;object-fit:cover}
-.flow{display:flex;gap:4px;margin:14px 0;font-size:11px;font-weight:700;text-align:center}
-.flow div{flex:1;padding:8px 2px;border-radius:8px;background:#f3f4f6;color:#6b7280}
-.flow div.active{background:#4C1D95;color:#fff}
-.btn{width:100%;background:#4C1D95;color:#fff;border:0;padding:14px;border-radius:12px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
-.btn2{width:100%;background:#fff;color:#4C1D95;border:1px solid #4C1D95;padding:14px;border-radius:12px;font-size:15px;font-weight:800;margin-top:10px;cursor:pointer}
-label{font-weight:700;font-size:14px;margin:14px 0 6px;display:block}
-#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#4C1D95;color:#fff;padding:12px 20px;border-radius:20px;font-weight:700;z-index:999;display:none;box-shadow:0 4px 10px rgba(0,0,0,.2);white-space:nowrap}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+  body{background:#f6f8f7;padding-bottom:85px}
+  .wrap{max-width:480px;margin:0 auto;background:#f6f8f7;min-height:100vh}
+  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;position:sticky;top:0;z-index:10}
+  .top-left{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
+  .top-left b{font-size:22px;letter-spacing:-0.5px}.top-left b span{color:#16a34a}
+  .top-right{display:flex;align-items:center;gap:14px}
+  .bell{position:relative;width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+  .bell svg{width:20px;height:20px}
+  .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:2px solid #fff}
+  .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;cursor:pointer}
+  .head{padding:15px 15px 10px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .head h1{font-size:23px;letter-spacing:-0.5px}
+  .head p{font-size:13px;color:#777;margin-top:3px}
+  .filterBtn{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e5e5e5;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+  .filterBtn svg{width:16px;height:16px}
+  .search{padding:10px 15px;background:#fff}
+  .search-box{background:#f2f2f2;border-radius:10px;display:flex;align-items:center;gap:8px;padding:11px 12px}
+  .search-box svg{width:18px;height:18px;flex-shrink:0}
+  .search-box input{border:0;background:transparent;outline:none;width:100%;font-size:13px}
+  .tabs{padding:12px 15px;display:flex;gap:8px;overflow:auto}
+  .tab{border:0;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;background:#fff;color:#555;border:1px solid #eee}
+  .tab.active{background:#16a34a;color:#fff;border-color:#16a34a}
+  .list{padding:0 15px;display:flex;flex-direction:column;gap:12px}
+  .card{background:#fff;border-radius:16px;padding:14px;cursor:pointer}
+  .card:active{transform:scale(0.99)}
+  .card-top{display:flex;gap:12px}
+  .card-top img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+  .card-top div{flex:1}
+  .card-top b{font-size:14px;display:block;line-height:1.3}
+  .card-top p{font-size:12px;color:#888;margin-top:4px}
+  .price{font-weight:800;font-size:15px;text-align:right}
+  .price small{display:block;font-size:10px;padding:5px 9px;border-radius:8px;margin-top:6px;font-weight:700}
+  .delivered{background:#d9f2e3;color:#166534 !important}
+  .processing{background:#ffedd5;color:#9a3412 !important}
+  .shipped{background:#dbeafe;color:#1e40af !important}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0}
+  .meta p{font-size:12px;color:#888}
+  .meta button{border:0;background:none;color:#16a34a;font-weight:700;font-size:13px;cursor:pointer}
+  .empty{display:none;text-align:center;padding:40px 20px;color:#888;font-size:13px}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;max-width:480px;margin:0 auto;z-index:20}
+  .nav button{background:none;border:0;text-align:center;font-size:11px;color:#666;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
+  .nav button.active{color:#16a34a;font-weight:700}
+  .nav svg{width:22px;height:22px}
+  .badge{position:absolute;top:-4px;right:18px;background:#16a34a;color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+  .sheet h3{font-size:18px;margin-bottom:8px}
+  .sheet p{font-size:13px;color:#555;line-height:1.6}
+  .btn{width:100%;background:#16a34a;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:700;margin-top:10px;cursor:pointer}
+  .btn2{width:100%;background:#f1f1f1;color:#111;border:0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}
+  .noti{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+  .noti b{font-size:13px}.noti p{font-size:12px;color:#777}
+  .filterRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .filterRow button{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:12px;cursor:pointer}
+  .filterRow button.active{background:#16a34a;color:#fff;border-color:#16a34a}
 </style>
 </head>
 <body>
-<div id="toast"></div>
-<div class="header"><span onclick="back()">←</span><b id="title">Orders</b></div>
-<div class="sub" id="subtitle">8 Orders</div>
 <div class="wrap">
+  <div class="top">
+    <div class="top-left" onclick="window.location.href='dashboard.html'"><img src="logo.jpg"><b>Vend<span>9</span>ja<sup style="font-size:9px;color:#666">®</sup></b></div>
+    <div class="top-right">
+      <button class="bell" onclick="openSheet('noti')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><div class="dot"></div></button>
+      <img class="avatar" onclick="openSheet('profile')" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200">
+    </div>
+  </div>
 
-<div id="list">
-<div class="tabs">
-<span class="tab active" onclick="filter('all',this)">All</span>
-<span class="tab" onclick="filter('Received',this)">Received</span>
-<span class="tab" onclick="filter('Packed',this)">Packed</span>
-<span class="tab" onclick="filter('Shipped',this)">Shipped</span>
-<span class="tab" onclick="filter('Delivered',this)">Delivered</span>
-</div>
+  <div class="head">
+    <div><h1>Orders</h1><p>Manage and track customer orders.</p></div>
+    <button class="filterBtn" onclick="openSheet('filter')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter</button>
+  </div>
 
-<div class="card" id="card-1024" data-status="Received" onclick="openOrder('1024','Wireless Headphones','₦99,500','Ada','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400','High-quality wireless headphones with noise cancellation and 20-hour battery.','Received')">
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200">
-<div><b>Order #1024 - Ada</b><p>Wireless Headphones • Qty: 1</p><span class="price">₦99,500</span> <span class="badge yellow">● Received</span></div>
-</div>
+  <div class="search">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" oninput="doSearch()" placeholder="Search by order ID or customer">
+    </div>
+  </div>
 
-<div class="card" id="card-1023" data-status="Packed" onclick="openOrder('1023','Ankara Dress','₦45,000','Tunde','https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400','Beautiful Ankara dress, handmade with premium fabric.','Packed')">
-<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200">
-<div><b>Order #1023 - Tunde</b><p>Ankara Dress • Qty: 1</p><span class="price">₦45,000</span> <span class="badge orange">● Packed</span></div>
-</div>
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('All',this)">All <span id="cAll">24</span></button>
+    <button class="tab" onclick="setTab('Processing',this)">Pending <span>6</span></button>
+    <button class="tab" onclick="setTab('Shipped',this)">Shipped <span>8</span></button>
+    <button class="tab" onclick="setTab('Delivered',this)">Delivered <span>10</span></button>
+  </div>
 
-<div class="card" id="card-1022" data-status="Shipped" onclick="openOrder('1022','Organic Shea Butter','₦12,000','Chiamaka','https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400','100% natural shea butter for skin and hair.','Shipped')">
-<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=200">
-<div><b>Order #1022 - Chiamaka</b><p>Shea Butter • Qty: 2</p><span class="price">₦12,000</span> <span class="badge blue">● Shipped</span></div>
-</div>
-
-<div class="card" id="card-1021" data-status="Delivered" onclick="openOrder('1021','Smart Watch','₦75,000','Musa','https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400','Smart watch with fitness tracking and long battery.','Delivered')">
-<img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200">
-<div><b>Order #1021 - Musa</b><p>Smart Watch • Qty: 1</p><span class="price">₦75,000</span> <span class="badge green">● Delivered</span></div>
-</div>
-</div>
-
-<div id="details" class="details">
-<img id="dImg" class="main" src="">
-<b id="dName" style="font-size:18px;display:block;margin-top:12px">Wireless Headphones</b>
-<div id="dPrice" style="color:#4C1D95;font-weight:800;margin:6px 0">₦99,500</div>
-<label>Description - As you posted it</label>
-<p id="dDesc" style="font-size:14px;color:#374151;line-height:1.5"></p>
-<label>Customer</label>
-<p id="dCust" style="font-size:14px;color:#374151">Ada • +234 801 234 5678<br>12 Adeola Odeku St, Victoria Island, Lagos</p>
-<label>Status</label>
-<div class="flow" id="flow">
-<div data-s="Received">Received</div>
-<div data-s="Packed">Packed</div>
-<div data-s="Shipped">Shipped</div>
-<div data-s="Delivered">Delivered</div>
-</div>
-<button class="btn" id="nextBtn" onclick="nextStatus()">Mark as Next →</button>
-<button class="btn2" onclick="showToast('Calling customer...')">Contact Customer</button>
+  <div class="list" id="orderList"></div>
+  <div class="empty" id="empty">No orders found for this search / filter.<br><button class="btn" style="max-width:200px;margin:12px auto" onclick="resetAll()">Show All Orders</button></div>
 </div>
 
+<div class="nav">
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-8h6v8"/></svg>Shop</button>
+  <button class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Orders<div class="badge">3</div></button>
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 </div>
+
+<div class="overlay" id="overlay" onclick="if(event.target==this) closeSheet()"><div class="sheet" id="sheetContent"></div></div>
+
 <script>
-let curStatus='';
-let curId='';
-function showToast(msg){
-  let t=document.getElementById('toast');
-  t.textContent=msg; t.style.display='block';
-  setTimeout(()=>{ t.style.display='none'; },1500);
+let orders=[
+ {id:"VJ2408",name:"Men's White Sneakers",cust:"Adaeze Okafor",time:"2 mins ago",price:"₦18,500",status:"Delivered",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200",phone:"0803 123 4567"},
+ {id:"VJ2407",name:"Ladies Leather Handbag",cust:"Chinedu Eze",time:"1 hr ago",price:"₦32,000",status:"Processing",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200",phone:"0805 987 6543"},
+ {id:"VJ2406",name:"Oraimo FreePods 4",cust:"Fatima Bello",time:"3 hrs ago",price:"₦24,500",status:"Shipped",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200",phone:"0902 456 7890"},
+ {id:"VJ2405",name:"Ankara Maxi Dress",cust:"Tunde Adebayor",time:"Yesterday",price:"₦15,800",status:"Delivered",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200",phone:"0813 222 3344"},
+];
+let currentTab='All';
+function render(){
+  let q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let filtered=orders.filter(o=>{
+    let tabOk = currentTab=='All' || (currentTab=='Processing' ? o.status=='Processing' : o.status==currentTab);
+    let qOk = (o.id.toLowerCase().includes(q) || o.cust.toLowerCase().includes(q) || o.name.toLowerCase().includes(q));
+    return tabOk && qOk;
+  });
+  let list=document.getElementById('orderList');
+  let empty=document.getElementById('empty');
+  if(filtered.length==0){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML=filtered.map(o=>{
+    let cls=o.status.toLowerCase();
+    let idx=orders.indexOf(o);
+    return `<div class="card" onclick="openOrder(${idx})">
+      <div class="card-top"><img src="${o.img}"><div><b>${o.name}</b><p>${o.cust}</p></div><div class="price">${o.price}<small class="${cls}">${o.status}</small></div></div>
+      <div class="meta"><p>Order #${o.id} • ${o.time}</p><button onclick="event.stopPropagation();openOrder(${idx})">View Details →</button></div>
+    </div>`;
+  }).join('');
 }
-function filter(s,el){
- document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
- el.classList.add('active');
- document.querySelectorAll('.card').forEach(c=>{
-   c.style.display = (s==='all' || c.dataset.status===s) ? 'flex':'none';
- });
+function setTab(t,btn){
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active');
+  render();
 }
-function openOrder(id,name,price,cust,img,desc,status){
- curId=id; curStatus=status;
- document.getElementById('list').style.display='none';
- document.getElementById('details').style.display='block';
- document.getElementById('title').textContent='Order #'+id;
- document.getElementById('subtitle').textContent=cust+' • '+status;
- document.getElementById('dImg').src=img;
- document.getElementById('dName').textContent=name;
- document.getElementById('dPrice').textContent=price;
- document.getElementById('dDesc').textContent=desc;
- document.getElementById('dCust').innerHTML=cust+' • +234 801 234 5678<br>12 Adeola Odeku St, Victoria Island, Lagos';
- document.getElementById('nextBtn').textContent = status==='Delivered' ? 'Already Delivered ✅' : 'Mark as Next →';
- updateFlow();
- window.scrollTo(0,0);
+function doSearch(){ render(); }
+function resetAll(){
+  currentTab='All'; document.getElementById('searchInput').value='';
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab')[0].classList.add('active');
+  render();
 }
-function updateFlow(){
- let order=['Received','Packed','Shipped','Delivered'];
- document.querySelectorAll('#flow div').forEach(d=>{
-   d.classList.toggle('active', order.indexOf(d.dataset.s) <= order.indexOf(curStatus));
- });
+function openOrder(i){
+  let o=orders[i];
+  let c=document.getElementById('sheetContent');
+  c.innerHTML=`<h3>Order #${o.id}</h3><img src="${o.img}" style="width:100%;height:160px;object-fit:cover;border-radius:12px"><p style="margin-top:10px"><b>${o.name}</b><br>Customer: ${o.cust}<br>Phone: ${o.phone}<br>Price: ${o.price}<br>Status: ${o.status}<br>Time: ${o.time}</p>
+  <div class="filterRow"><button onclick="changeStatus(${i},'Processing')">Mark Processing</button><button onclick="changeStatus(${i},'Shipped')">Mark Shipped</button><button onclick="changeStatus(${i},'Delivered')">Mark Delivered</button></div>
+  <button class="btn" onclick="alert('Opening WhatsApp chat with ${o.cust}')">Chat Customer on WhatsApp</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  document.getElementById('overlay').classList.add('show');
 }
-function nextStatus(){
- let order=['Received','Packed','Shipped','Delivered'];
- let i=order.indexOf(curStatus);
- if(i>=3){ showToast('✅ Already Delivered'); return; }
- let newStatus=order[i+1];
- curStatus=newStatus;
- updateFlow();
- // Update the card for list so e disappear from old tab
- let card=document.getElementById('card-'+curId);
- if(card){
-   card.dataset.status=newStatus;
-   let badge=card.querySelector('.badge');
-   badge.textContent='● '+newStatus;
-   badge.className='badge '+(newStatus==='Packed'?'orange':newStatus==='Shipped'?'blue':newStatus==='Delivered'?'green':'yellow');
-   // Update onclick with new status so next time e open correct
-   let oldOnclick=card.getAttribute('onclick');
-   card.setAttribute('onclick', oldOnclick.replace(/,'[^']*'\)$/, ",'"+newStatus+"')"));
- }
- // Show notice, then go back to list by itself - no another face
- showToast('✅ Order moved to '+newStatus);
- setTimeout(()=>{ back(); },1500);
+function changeStatus(i,s){ orders[i].status=s; render(); closeSheet(); }
+function openSheet(type){
+  let c=document.getElementById('sheetContent');
+  if(type=='noti') c.innerHTML=`<h3>Notifications</h3><div class="noti"><div><b>New Order #VJ2408</b><p>Adaeze ordered Men's White Sneakers - ₦18,500</p></div></div><div class="noti"><div><b>Order Shipped #VJ2406</b><p>Oraimo FreePods 4 shipped to Fatima</p></div></div><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='profile') c.innerHTML=`<h3>My Profile</h3><p><b>Adaeze Okonkwo</b><br>adaeze@gmail.com<br>0803 123 4567</p><button class="btn" onclick="closeSheet()">Edit Profile</button>`;
+  if(type=='filter') c.innerHTML=`<h3>Filter Orders</h3><p>Filter by status</p><div class="filterRow"><button onclick="setTabFromSheet('All')">All</button><button onclick="setTabFromSheet('Processing')">Pending</button><button onclick="setTabFromSheet('Shipped')">Shipped</button><button onclick="setTabFromSheet('Delivered')">Delivered</button></div><button class="btn2" onclick="closeSheet()">Close</button>`;
+  document.getElementById('overlay').classList.add('show');
 }
-function back(){
- if(document.getElementById('details').style.display==='block'){
-   document.getElementById('details').style.display='none';
-   document.getElementById('list').style.display='block';
-   document.getElementById('title').textContent='Orders';
-   document.getElementById('subtitle').textContent='8 Orders';
- } else window.location.href='vendor.html';
+function setTabFromSheet(t){
+  currentTab=t; closeSheet();
+  document.querySelectorAll('.tab').forEach(e=>{
+    e.classList.toggle('active', e.textContent.includes(t=='Processing'?'Pending':t));
+  });
+  render();
 }
+function closeSheet(){ document.getElementById('overlay').classList.remove('show'); }
+render();
 </script>
 </body>
 </html>
