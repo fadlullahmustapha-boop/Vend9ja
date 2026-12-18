@@ -3,137 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Store - Vend9ja</title>
+<title>Sales & Payments - Vend9ja</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-  body{background:#f6f8f7}
-  .wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:90px}
-  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;position:sticky;top:0;z-index:10}
-  .top-left{display:flex;align-items:center;gap:10px}
-  .back{width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+  body{background:#f2f2f2}
+  .wrap{max-width:480px;margin:0 auto;background:#f2f2f2;min-height:100vh;padding-bottom:90px}
+  /* OPAY HEADER - GREEN */
+  .top{background:#00b386;display:flex;justify-content:space-between;align-items:center;padding:14px 15px}
+  .top-left{display:flex;align-items:center;gap:10px;color:#fff}
+  .back{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
   .back svg{width:18px;height:18px}
-  .top-left b{font-size:18px}
-  .top-right{display:flex;gap:10px}
-  .iconBtn{width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;position:relative}
+  .top-left b{font-size:18px;color:#fff}
+  .iconBtn{width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
   .iconBtn svg{width:18px;height:18px}
-  .cover{position:relative;height:180px;background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800');background-size:cover;background-position:center}
-  .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05),rgba(0,0,0,0.35))}
-  .editCover{position:absolute;right:12px;bottom:12px;background:#fff;border:0;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;z-index:2}
-  .editCover svg{width:14px;height:14px}
-  .profileRow{display:flex;gap:12px;padding:0 15px;margin-top:-28px;position:relative;z-index:2}
-  .logo{width:72px;height:72px;border-radius:16px;background:#e8f8ee;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#16a34a;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-  .storeInfo{flex:1;padding-top:30px}
-  .storeInfo h1{font-size:18px;display:flex;align-items:center;gap:5px}
-  .storeInfo p{font-size:12px;color:#777;margin-top:2px}
-  .stats{margin:14px 15px;background:#fff;border:1px solid #f0f0f0;border-radius:14px;display:flex}
-  .stat{flex:1;text-align:center;padding:14px 0;border-right:1px solid #f0f0f0}
-  .stat:last-child{border-right:0}
-  .stat b{font-size:17px;display:block}
-  .stat span{font-size:11px;color:#888}
-  .stat small{font-size:10px;color:#16a34a;font-weight:700}
-  .btns{display:flex;gap:10px;padding:0 15px}
-  .btnGreen{flex:1;background:#16a34a;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
-  .btnWhite{flex:1;background:#fff;border:1px solid #eee;padding:12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
-  .btnGreen svg,.btnWhite svg{width:16px;height:16px}
-  .section{padding:16px 15px 5px}
-  .section h3{font-size:16px}
-  .section p{font-size:12px;color:#888;margin-top:2px}
-  .payList{margin:10px 15px 20px;background:#fff;border:1px solid #f0f0f0;border-radius:14px;overflow:hidden}
-  .payRow{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid #f0f0f0}
-  .payRow:last-child{border-bottom:0}
-  /* EXACT ICONS YOU CIRCLED */
-  .payIcon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .payRow div{flex:1}
-  .payRow b{font-size:14px}
-  .payRow p{font-size:12px;color:#888;margin-top:2px}
-  .toggle{width:48px;height:26px;border-radius:20px;background:#e5e5e5;position:relative;cursor:pointer;flex-shrink:0;border:0;transition:0.2s}
-  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
-  .toggle.on{background:#16a34a}
-  .toggle.on::after{left:25px}
-  .note{margin:12px 15px;background:#e8f8ee;border-radius:12px;padding:13px;display:flex;gap:10px}
-  .note svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
-  .note p{font-size:12px;color:#166534;line-height:1.5}
-  .note b{color:#111}
+  /* OPAY TOTAL CARD - GREEN */
+  .total{background:#00b386;margin:0 15px 12px;border-radius:18px;padding:18px;color:#fff}
+  .total small{font-size:12px;opacity:0.9}
+  .total h1{font-size:34px;margin:6px 0 2px;letter-spacing:-0.5px}
+  .total p{font-size:12px;opacity:0.9}
+  .totalRow{display:flex;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.25)}
+  .totalRow div{flex:1}
+  .totalRow b{font-size:15px;display:block}
+  .totalRow span{font-size:11px;opacity:0.85}
+  /* TABS - OPAY PILLS */
+  .tabs{padding:12px 15px;display:flex;gap:8px}
+  .tab{border:0;background:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;color:#555}
+  .tab.active{background:#00b386;color:#fff}
+  .filterBtn{margin-left:auto;background:#fff;border:0;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px}
+  .list{padding:0 15px;display:flex;flex-direction:column;gap:10px}
+  .card{background:#fff;border-radius:14px;padding:14px;display:flex;gap:12px;cursor:pointer}
+  .card:active{background:#f9f9f9}
+  .payIcon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .info b{font-size:14px}
+  .info p{font-size:12px;color:#888;margin-top:2px}
+  .info small{font-size:11px;color:#999}
+  .right{text-align:right}
+  .right b{font-size:15px}
+  .right small{display:block;font-size:10px;padding:5px 8px;border-radius:20px;margin-top:6px;font-weight:700}
+  .paid{background:#e6f9f0;color:#00a06a}
+  .pending{background:#fff3e0;color:#e65100}
+  .empty{display:none;text-align:center;padding:30px;color:#888;font-size:13px}
+  .note{margin:14px 15px;background:#fff;border-radius:12px;padding:13px;display:flex;gap:10px}
+  .note p{font-size:12px;color:#555;line-height:1.5}
+  /* OPAY NAV - WHITE, GREEN ACTIVE */
   .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;max-width:480px;margin:0 auto;z-index:20}
-  .nav button{background:none;border:0;text-align:center;font-size:11px;color:#666;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
-  .nav button.active{color:#16a34a;font-weight:700}
+  .nav button{background:none;border:0;text-align:center;font-size:11px;color:#888;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
+  .nav button.active{color:#00b386;font-weight:700}
   .nav svg{width:22px;height:22px}
-  .badge{position:absolute;top:-4px;right:18px;background:#16a34a;color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+  .badge{position:absolute;top:-4px;right:18px;background:#00b386;color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
   .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:flex-end;justify-content:center}
   .overlay.show{display:flex}
   .sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
   .sheet h3{font-size:18px;margin-bottom:8px}
-  .sheet p{font-size:13px;color:#555;line-height:1.6}
-  .sheet input,.sheet textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:14px}
-  .btn{width:100%;background:#16a34a;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:700;margin-top:10px;cursor:pointer}
-  .btn2{width:100%;background:#f1f1f1;color:#111;border:0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}
+  .sheet p{font-size:13px;color:#555;line-height:1.7}
+  .btn{width:100%;background:#00b386;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer;font-size:15px}
+  .btn2{width:100%;background:#f2f2f2;color:#111;border:0;padding:12px;border-radius:12px;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="top-left"><button class="back" onclick="window.location.href='menu.html'"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><b>My Store</b></div>
-    <div class="top-right">
-      <button class="iconBtn" onclick="openSheet('noti')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
-      <button class="iconBtn" onclick="openSheet('more')"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+    <div class="top-left"><button class="back" onclick="window.location.href='menu.html'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><b>Sales & Payments</b></div>
+    <button class="iconBtn" onclick="openSheet('more')"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </div>
+
+  <div class="total">
+    <small>Total Sales</small>
+    <h1>₦185,000</h1>
+    <p>↑ +12.5% • This month</p>
+    <div class="totalRow">
+      <div><b>₦185,000</b><span>Received to bank</span></div>
+      <div><b>₦0</b><span>Pending</span></div>
+      <div><b>24</b><span>Orders</span></div>
     </div>
   </div>
 
-  <div class="cover">
-    <button class="editCover" onclick="openSheet('cover')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> Edit Cover</button>
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('All',this)">All</button>
+    <button class="tab" onclick="setTab('Paid',this)">Paid</button>
+    <button class="tab" onclick="setTab('Pending',this)">Pending</button>
+    <button class="filterBtn" onclick="openSheet('filter')">Filter</button>
   </div>
 
-  <div class="profileRow">
-    <div class="logo">LFH</div>
-    <div class="storeInfo"><h1>Lagos Fashion Hub <svg width="18" height="18" viewBox="0 0 24 24" fill="#3b82f6"><path d="M12 1.8 14.5 4l3.2-.3 1 3 2.8 1.6-1 3 1 3-2.8 1.6-1 3-3.2-.3L12 22.2 9.5 20l-3.2.3-1-3L2.5 15.7l1-3-1-3 2.8-1.6 1-3 3.2.3z"/><path d="M10.5 14.5 8 12l-1.2 1.2 3.7 3.7 7-7L16.3 8.8z" fill="#fff"/></svg></h1><p>Lekki Phase 1, Lagos • Boutique • Fashion & Wears • Joined Mar 2024</p></div>
-  </div>
+  <div class="list" id="payList"></div>
+  <div class="empty" id="empty">No payments for this filter.<br><button class="btn" style="max-width:200px;margin:12px auto" onclick="resetAll()">Show All</button></div>
 
-  <div class="stats">
-    <div class="stat"><b>128</b><span>Products</span><br><small>↑ 12%</small></div>
-    <div class="stat"><b>1.4k</b><span>Followers</span><br><small>↑ 18%</small></div>
-    <div class="stat"><b>312</b><span>Sales</span><br><small>↑ 24%</small></div>
-  </div>
-
-  <div class="btns">
-    <button class="btnGreen" onclick="openSheet('edit')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> Edit Store</button>
-    <button class="btnWhite" onclick="openSheet('share')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share Store</button>
-    <button class="btnWhite" onclick="window.location.href='shop.html'"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview Store</button>
-  </div>
-
-  <div class="section"><h3>Payment Methods</h3><p>How customers pay you</p></div>
-
-  <div class="payList">
-    <!-- 1. PAY WITH CARD - BLUE CARD ICON LIKE PIC -->
-    <div class="payRow">
-      <div class="payIcon" style="background:#e0f0ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><rect x="2" y="9" width="20" height="3" fill="#1d4ed8"/><circle cx="7" cy="16" r="1.2" fill="#fff"/><circle cx="11" cy="16" r="1.2" fill="#fff"/></svg></div>
-      <div><b>Pay with Card</b><p>Visa, Mastercard, Verve</p></div>
-      <button class="toggle on" onclick="this.classList.toggle('on')"></button>
-    </div>
-    <!-- 2. PAY WITH USSD - PURPLE # ICON LIKE PIC -->
-    <div class="payRow">
-      <div class="payIcon" style="background:#eef2ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#6366f1"/><path d="M9 8l-1.5 8M15 8l-1.5 8M7 12h10M7.5 16h9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-      <div><b>Pay with USSD</b><p>All Nigerian banks</p></div>
-      <button class="toggle on" onclick="this.classList.toggle('on')"></button>
-    </div>
-    <!-- 3. PAY WITH BANK TRANSFER - GREEN BANK BUILDING LIKE PIC -->
-    <div class="payRow">
-      <div class="payIcon" style="background:#e8f8ee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7h18L12 3z" fill="#16a34a"/><rect x="5" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><rect x="10.7" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><rect x="16.5" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><path d="M4 17h16v2H4z" fill="#16a34a"/><path d="M7 20v1M12 20v1M17 20v1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <div><b>Pay with Bank Transfer</b><p>Instant confirmation</p></div>
-      <button class="toggle on" onclick="this.classList.toggle('on')"></button>
-    </div>
-    <!-- 4. PAY WITH OPAY - OPAY LOGO LIKE PIC -->
-    <div class="payRow">
-      <div class="payIcon" style="background:#fff7e6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M7 15.5 12 8l5 7.5H7z" fill="#1fc155"/><circle cx="12" cy="12" r="9" stroke="#f5c518" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg></div>
-      <div><b>Pay with OPay</b><p>Wallet payments</p></div>
-      <button class="toggle" onclick="this.classList.toggle('on')"></button>
-    </div>
-  </div>
-
-  <div class="note">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-    <p><b>Customers pay with Paystack</b><br>Secure payments powered by Paystack. Payouts go directly to your bank account.</p>
-  </div>
-  <div style="height:20px"></div>
+  <div class="note"><p><b>Paystack only.</b> Customers pay with Card, USSD or Bank Transfer via Paystack. Money goes directly to your bank account. No wallet in this app.</p></div>
 </div>
 
 <div class="nav">
@@ -146,16 +102,58 @@
 <div class="overlay" id="overlay" onclick="if(event.target==this) closeSheet()"><div class="sheet" id="sheetContent"></div></div>
 
 <script>
+let pays=[
+ {id:"#VJ2408",cust:"Chiamaka O.",amount:"₦18,500",method:"Card",ref:"PST_8f3k2m9x7q",status:"Paid",date:"2 mins ago",icon:"card"},
+ {id:"#VJ2407",cust:"Tunde A.",amount:"₦25,000",method:"USSD",ref:"PST_2a7b5d1e8r",status:"Paid",date:"1 hr ago",icon:"ussd"},
+ {id:"#VJ2406",cust:"Funke M.",amount:"₦22,000",method:"Bank Transfer",ref:"PST_9c4e6f2a3k",status:"Paid",date:"3 hrs ago",icon:"bank"},
+ {id:"#VJ2405",cust:"Ibrahim S.",amount:"₦12,500",method:"Card",ref:"PST_5m8n1p4q6t",status:"Paid",date:"Yesterday",icon:"card"},
+ {id:"#VJ2404",cust:"Adaeze O.",amount:"₦32,000",method:"USSD",ref:"PST_7t3r9w2y5u",status:"Pending",date:"Yesterday",icon:"ussd"},
+];
+let cur='All';
+function iconHTML(t){
+  if(t=='card') return `<div class="payIcon" style="background:#e0f0ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><rect x="2" y="9" width="20" height="3" fill="#1d4ed8"/></svg></div>`;
+  if(t=='ussd') return `<div class="payIcon" style="background:#eef2ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#6366f1"/><path d="M9 8l-1.5 8M15 8l-1.5 8M7 12h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>`;
+  return `<div class="payIcon" style="background:#e6f9f0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7h18L12 3z" fill="#00b386"/><rect x="5" y="9" width="2.5" height="5" rx="1" fill="#00b386"/><rect x="10.7" y="9" width="2.5" height="5" rx="1" fill="#00b386"/><rect x="16.5" y="9" width="2.5" height="5" rx="1" fill="#00b386"/><path d="M4 17h16v2H4z" fill="#00b386"/></svg></div>`;
+}
+function render(){
+  let f=pays.filter(p=> cur=='All' || (cur=='Paid'?p.status=='Paid':p.status=='Pending'));
+  let list=document.getElementById('payList');
+  let empty=document.getElementById('empty');
+  if(f.length==0){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML=f.map(p=>{
+    let idx=pays.indexOf(p);
+    let cls=p.status=='Paid'?'paid':'pending';
+    let label=p.status=='Paid'?'Paid to bank':'Pending';
+    return `<div class="card" onclick="openPay(${idx})">${iconHTML(p.icon)}<div class="info"><b>Order ${p.id} • ${p.cust}</b><p>${p.method} • ${p.date}</p><small>Ref: ${p.ref}</small></div><div class="right"><b>${p.amount}</b><small class="${cls}">${label}</small></div></div>`;
+  }).join('');
+}
+function setTab(t,btn){
+  cur=t;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function resetAll(){
+  cur='All';
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab')[0].classList.add('active');
+  render();
+}
+function openPay(i){
+  let p=pays[i];
+  let c=document.getElementById('sheetContent');
+  c.innerHTML=`<h3>Payment ${p.id}</h3><p><b>Customer:</b> ${p.cust}<br><b>Amount:</b> ${p.amount}<br><b>Method:</b> ${p.method} via Paystack<br><b>Ref:</b> ${p.ref}<br><b>Status:</b> ${p.status=='Paid'?'Paid to your bank account':'Pending - waiting for Paystack confirmation'}<br><b>Date:</b> ${p.date}</p><button class="btn" onclick="alert('Ref copied: ${p.ref}')">Copy Paystack Ref</button><button class="btn2" onclick="window.location.href='orders.html'">View Order</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  document.getElementById('overlay').classList.add('show');
+}
 function openSheet(type){
   let c=document.getElementById('sheetContent');
-  if(type=='noti') c.innerHTML=`<h3>Notifications</h3><p><b>New Order #VJ2408</b><br>Chiamaka ordered - ₦18,500</p><button class="btn2" onclick="closeSheet()">Close</button>`;
-  if(type=='more') c.innerHTML=`<h3>More</h3><button class="btn" onclick="closeSheet();openSheet('edit')">Edit Store</button><button class="btn2" onclick="closeSheet();openSheet('share')">Share Store</button><button class="btn2" onclick="closeSheet()">Close</button>`;
-  if(type=='cover') c.innerHTML=`<h3>Change Cover Photo</h3><p>Upload your store cover photo. This photo go show for top of My Store and Shop.</p><button class="btn" onclick="alert('Upload cover photo - coming in real app')">Upload Cover Photo</button><button class="btn2" onclick="closeSheet()">Cancel</button>`;
-  if(type=='edit') c.innerHTML=`<h3>Edit Store</h3><label>Store Name</label><input value="Lagos Fashion Hub"><label>Location</label><input value="Lekki Phase 1, Lagos"><label>Description</label><textarea rows="3">Boutique • Fashion & Wears</textarea><button class="btn" onclick="closeSheet();alert('Store saved!')">Save Changes</button><button class="btn2" onclick="closeSheet()">Cancel</button>`;
-  if(type=='share') c.innerHTML=`<h3>Share Store</h3><p>vend9ja.com/lagosfashionhub</p><button class="btn" onclick="alert('Link copied!')">Copy Link</button><button class="btn2" onclick="alert('Opening WhatsApp share...')">Share on WhatsApp</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='more') c.innerHTML=`<h3>More</h3><button class="btn" onclick="closeSheet();alert('Export CSV - coming soon')">Export Sales Report</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='filter') c.innerHTML=`<h3>Filter</h3><button class="btn" onclick="closeSheet();setTab('All',document.querySelectorAll('.tab')[0])">All</button><button class="btn2" onclick="closeSheet();setTab('Paid',document.querySelectorAll('.tab')[1])">Paid Only</button><button class="btn2" onclick="closeSheet();setTab('Pending',document.querySelectorAll('.tab')[2])">Pending Only</button>`;
   document.getElementById('overlay').classList.add('show');
 }
 function closeSheet(){ document.getElementById('overlay').classList.remove('show'); }
+render();
 </script>
 </body>
 </html>
