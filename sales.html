@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales & Payments - Vend9ja</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+  body{background:#f6f8f7}
+  .wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:90px}
+  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;position:sticky;top:0;z-index:10}
+  .top-left{display:flex;align-items:center;gap:10px}
+  .back{width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+  .back svg{width:18px;height:18px}
+  .top-left b{font-size:18px}
+  .iconBtn{width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+  .iconBtn svg{width:18px;height:18px}
+  .total{margin:12px 15px;background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:16px}
+  .total small{font-size:12px;color:#777}
+  .total h1{font-size:30px;margin:6px 0 2px;letter-spacing:-0.5px}
+  .total h1 span{font-size:12px;color:#16a34a;font-weight:700}
+  .total p{font-size:12px;color:#777}
+  .totalRow{display:flex;margin-top:14px;padding-top:14px;border-top:1px solid #f0f0f0}
+  .totalRow div{flex:1}
+  .totalRow b{font-size:14px;display:block}
+  .totalRow span{font-size:11px;color:#888}
+  .tabs{padding:12px 15px;display:flex;gap:8px}
+  .tab{border:1px solid #eee;background:#fff;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;color:#555}
+  .tab.active{background:#16a34a;color:#fff;border-color:#16a34a}
+  .filterBtn{margin-left:auto;display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #eee;padding:9px 12px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
+  .list{padding:0 15px;display:flex;flex-direction:column;gap:10px}
+  .card{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:14px;display:flex;gap:12px;cursor:pointer}
+  .card:active{background:#f9f9f9}
+  .payIcon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .info b{font-size:14px}
+  .info p{font-size:12px;color:#888;margin-top:2px}
+  .info small{font-size:11px;color:#999}
+  .right{text-align:right}
+  .right b{font-size:15px}
+  .right small{display:block;font-size:10px;padding:4px 8px;border-radius:8px;margin-top:6px;font-weight:700}
+  .paid{background:#e8f8ee;color:#166534}
+  .pending{background:#ffedd5;color:#9a3412}
+  .empty{display:none;text-align:center;padding:30px;color:#888;font-size:13px}
+  .note{margin:14px 15px;background:#e8f8ee;border-radius:12px;padding:12px;display:flex;gap:8px}
+  .note p{font-size:12px;color:#166534;line-height:1.5}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;max-width:480px;margin:0 auto;z-index:20}
+  .nav button{background:none;border:0;text-align:center;font-size:11px;color:#666;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1}
+  .nav button.active{color:#16a34a;font-weight:700}
+  .nav svg{width:22px;height:22px}
+  .badge{position:absolute;top:-4px;right:18px;background:#16a34a;color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+  .sheet h3{font-size:18px;margin-bottom:8px}
+  .sheet p{font-size:13px;color:#555;line-height:1.7}
+  .btn{width:100%;background:#16a34a;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:700;margin-top:10px;cursor:pointer}
+  .btn2{width:100%;background:#f1f1f1;color:#111;border:0;padding:12px;border-radius:10px;margin-top:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="top-left"><button class="back" onclick="window.location.href='menu.html'"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><b>Sales & Payments</b></div>
+    <button class="iconBtn" onclick="openSheet('more')"><svg viewBox="0 0 24 24" fill="#111"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </div>
+
+  <div class="total">
+    <small>Total Sales</small>
+    <h1>₦185,000 <span>↑ +12.5%</span></h1>
+    <p>This month • vs ₦164,000 last month</p>
+    <div class="totalRow">
+      <div><b>₦185,000</b><span>Received to bank</span></div>
+      <div><b>₦0</b><span>Pending</span></div>
+      <div><b>24</b><span>Orders</span></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('All',this)">All</button>
+    <button class="tab" onclick="setTab('Paid',this)">Paid</button>
+    <button class="tab" onclick="setTab('Pending',this)">Pending</button>
+    <button class="filterBtn" onclick="openSheet('filter')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter</button>
+  </div>
+
+  <div class="list" id="payList"></div>
+  <div class="empty" id="empty">No payments for this filter.<br><button class="btn" style="max-width:200px;margin:12px auto" onclick="resetAll()">Show All</button></div>
+
+  <div class="note"><p><b>Paystack only.</b> Customers pay with Card, USSD or Bank Transfer via Paystack. Money goes directly to your bank account. No wallet in this app.</p></div>
+</div>
+
+<div class="nav">
+  <button onclick="window.location.href='dashboard.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button onclick="window.location.href='shop.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-8h6v8"/></svg>Shop</button>
+  <button onclick="window.location.href='orders.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Orders<div class="badge">3</div></button>
+  <button class="active" onclick="window.location.href='menu.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target==this) closeSheet()"><div class="sheet" id="sheetContent"></div></div>
+
+<script>
+let pays=[
+ {id:"#VJ2408",cust:"Chiamaka O.",amount:"₦18,500",method:"Card",ref:"PST_8f3k2m9x7q",status:"Paid",date:"2 mins ago",icon:"card"},
+ {id:"#VJ2407",cust:"Tunde A.",amount:"₦25,000",method:"USSD",ref:"PST_2a7b5d1e8r",status:"Paid",date:"1 hr ago",icon:"ussd"},
+ {id:"#VJ2406",cust:"Funke M.",amount:"₦22,000",method:"Bank Transfer",ref:"PST_9c4e6f2a3k",status:"Paid",date:"3 hrs ago",icon:"bank"},
+ {id:"#VJ2405",cust:"Ibrahim S.",amount:"₦12,500",method:"Card",ref:"PST_5m8n1p4q6t",status:"Paid",date:"Yesterday",icon:"card"},
+ {id:"#VJ2404",cust:"Adaeze O.",amount:"₦32,000",method:"USSD",ref:"PST_7t3r9w2y5u",status:"Pending",date:"Yesterday",icon:"ussd"},
+];
+let cur='All';
+function iconHTML(t){
+  if(t=='card') return `<div class="payIcon" style="background:#e0f0ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><rect x="2" y="9" width="20" height="3" fill="#1d4ed8"/></svg></div>`;
+  if(t=='ussd') return `<div class="payIcon" style="background:#eef2ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#6366f1"/><path d="M9 8l-1.5 8M15 8l-1.5 8M7 12h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>`;
+  return `<div class="payIcon" style="background:#e8f8ee"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 7h18L12 3z" fill="#16a34a"/><rect x="5" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><rect x="10.7" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><rect x="16.5" y="9" width="2.5" height="5" rx="1" fill="#16a34a"/><path d="M4 17h16v2H4z" fill="#16a34a"/></svg></div>`;
+}
+function render(){
+  let f=pays.filter(p=> cur=='All' || (cur=='Paid'?p.status=='Paid':p.status=='Pending'));
+  let list=document.getElementById('payList');
+  let empty=document.getElementById('empty');
+  if(f.length==0){ list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML=f.map(p=>{
+    let idx=pays.indexOf(p);
+    let cls=p.status=='Paid'?'paid':'pending';
+    let label=p.status=='Paid'?'Paid to bank':'Pending';
+    return `<div class="card" onclick="openPay(${idx})">${iconHTML(p.icon)}<div class="info"><b>Order ${p.id} • ${p.cust}</b><p>${p.method} • ${p.date}</p><small>Ref: ${p.ref}</small></div><div class="right"><b>${p.amount}</b><small class="${cls}">${label}</small></div></div>`;
+  }).join('');
+}
+function setTab(t,btn){
+  cur=t;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function resetAll(){
+  cur='All';
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab')[0].classList.add('active');
+  render();
+}
+function openPay(i){
+  let p=pays[i];
+  let c=document.getElementById('sheetContent');
+  c.innerHTML=`<h3>Payment ${p.id}</h3><p><b>Customer:</b> ${p.cust}<br><b>Amount:</b> ${p.amount}<br><b>Method:</b> ${p.method} via Paystack<br><b>Ref:</b> ${p.ref}<br><b>Status:</b> ${p.status=='Paid'?'Paid to your bank account':'Pending - waiting for Paystack confirmation'}<br><b>Date:</b> ${p.date}</p><button class="btn" onclick="alert('Ref copied: ${p.ref}')">Copy Paystack Ref</button><button class="btn2" onclick="window.location.href='orders.html'">View Order</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  document.getElementById('overlay').classList.add('show');
+}
+function openSheet(type){
+  let c=document.getElementById('sheetContent');
+  if(type=='more') c.innerHTML=`<h3>More</h3><button class="btn" onclick="closeSheet();alert('Export CSV - coming soon')">Export Sales Report</button><button class="btn2" onclick="closeSheet()">Close</button>`;
+  if(type=='filter') c.innerHTML=`<h3>Filter</h3><button class="btn" onclick="closeSheet();setTab('All',document.querySelectorAll('.tab')[0])">All</button><button class="btn2" onclick="closeSheet();setTab('Paid',document.querySelectorAll('.tab')[1])">Paid Only</button><button class="btn2" onclick="closeSheet();setTab('Pending',document.querySelectorAll('.tab')[2])">Pending Only</button>`;
+  document.getElementById('overlay').classList.add('show');
+}
+function closeSheet(){ document.getElementById('overlay').classList.remove('show'); }
+render();
+</script>
+</body>
+</html>
