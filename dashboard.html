@@ -5,115 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard - Vend9ja</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
   body{background:#eef6f0;padding-bottom:80px}
   .wrap{max-width:480px;margin:0 auto;background:#f6f8f7;min-height:100vh}
   .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 15px}
   .top-left{display:flex;align-items:center;gap:6px}
   .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
-  .top-left b{font-size:22px}.top-left b span{color:#16a34a}
-  .top-right{display:flex;align-items:center;gap:12px}
-  .bell{font-size:22px;position:relative}
-  .bell i{position:absolute;top:0;right:0;width:8px;height:8px;background:red;border-radius:50%;display:block}
+  .top-left b{font-size:22px;letter-spacing:-0.5px}.top-left b span{color:#16a34a}
+  .top-left sup{font-size:9px;color:#666}
+  .top-right{display:flex;align-items:center;gap:14px}
+  .bell{position:relative;width:36px;height:36px;background:#f5f5f5;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .bell svg{width:20px;height:20px}
+  .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:2px solid #fff}
   .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
-  .welcome{padding:15px 15px 10px;background:#fff}
-  .welcome h1{font-size:24px}
-  .welcome-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-  .welcome-row p{font-size:13px;color:#666}
-  .open{background:#e8f8ee;color:#16a34a;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-  .sales{margin:12px 15px;background:#d9f2e3;border-radius:16px;padding:16px;position:relative;overflow:hidden}
-  .sales small{font-size:12px;color:#333}
-  .sales h2{font-size:30px;margin:5px 0}
-  .sales h2 span{font-size:13px;color:#16a34a}
-  .sales p{font-size:12px;color:#333}
-  .graph{position:absolute;right:10px;top:15px;font-size:28px;opacity:0.6}
+  .welcome{padding:15px;background:#fff}
+  .welcome h1{font-size:24px;letter-spacing:-0.5px}
+  .welcome-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .welcome-row p{font-size:13px;color:#666;display:flex;align-items:center;gap:4px}
+  .welcome-row p b{color:#111}
+  .open{background:#e8f8ee;color:#16a34a;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
+  .sales{margin:12px 15px;background:linear-gradient(135deg,#d9f2e3,#e8f8ee);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+  .sales small{font-size:12px;color:#333;display:flex;align-items:center;gap:5px}
+  .sales .month{font-size:12px;margin-top:5px;display:flex;align-items:center;gap:3px}
+  .sales h2{font-size:30px;margin:6px 0 2px}
+  .sales h2 span{font-size:13px;color:#16a34a;font-weight:600}
+  .chart{position:absolute;right:12px;top:18px;width:90px;height:55px}
   .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 15px}
   .stat{background:#fff;border-radius:14px;padding:14px}
-  .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
-  .g{background:#e8f8ee}.p{background:#f0e8ff}.b{background:#e8f2ff}
+  .icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .icon svg{width:18px;height:18px}
+  .g{background:#e8f8ee}.p{background:#f3efff}.b{background:#e8f2ff}
   .stat small{font-size:12px;color:#666}
-  .stat b{font-size:20px;display:block;margin:2px 0}
-  .stat p{font-size:11px;color:#16a34a}
+  .stat b{font-size:20px;display:block;margin:3px 0}
+  .stat p{font-size:11px;color:#16a34a;font-weight:600}
   .stat p.orange{color:#f59e0b}
   .head{padding:16px 15px 10px;display:flex;justify-content:space-between;align-items:center}
   .head h2{font-size:17px}
-  .head a{font-size:13px;color:#16a34a;text-decoration:none}
+  .head a{font-size:13px;color:#16a34a;text-decoration:none;font-weight:600}
   .orders{padding:0 15px;display:flex;flex-direction:column;gap:10px}
   .order{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
   .order img{width:52px;height:52px;object-fit:cover;border-radius:10px}
   .order div{flex:1}
   .order b{font-size:14px}
   .order p{font-size:11px;color:#888;margin-top:3px}
-  .price{font-weight:bold;font-size:14px;text-align:right}
-  .price small{display:block;font-size:10px;padding:4px 8px;border-radius:10px;margin-top:5px;color:#166534}
+  .price{font-weight:700;font-size:14px;text-align:right}
+  .price small{display:block;font-size:10px;padding:5px 8px;border-radius:8px;margin-top:6px;font-weight:700}
   .delivered{background:#d9f2e3;color:#166534 !important}
   .processing{background:#ffedd5;color:#9a3412 !important}
   .shipped{background:#dbeafe;color:#1e40af !important}
-  .add{margin:14px 15px;background:#16a34a;color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:bold;font-size:15px;display:block;text-decoration:none}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:480px;margin:0 auto}
-  .nav div{text-align:center;font-size:11px;color:#666;position:relative}
-  .nav div.active{color:#16a34a;font-weight:bold}
-  .nav span{font-size:20px;display:block}
-  .badge{position:absolute;top:-2px;right:8px;background:red;color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .add{margin:14px 15px;background:#16a34a;color:#fff;text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .add svg{width:18px;height:18px}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 8px;border-top:1px solid #eee;max-width:480px;margin:0 auto}
+  .nav div{text-align:center;font-size:11px;color:#666;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .nav div.active{color:#16a34a;font-weight:700}
+  .nav svg{width:22px;height:22px}
+  .badge{position:absolute;top:-4px;right:2px;background:#16a34a;color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 3px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="top-left"><img src="logo.jpg"><b>Vend<span>9</span>ja</b></div>
-    <div class="top-right"><div class="bell">🔔<i></i></div><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"></div>
+    <div class="top-left"><img src="logo.jpg"><b>Vend<span>9</span>ja<sup>®</sup></b></div>
+    <div class="top-right">
+      <div class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><div class="dot"></div></div>
+      <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200">
+    </div>
   </div>
 
   <div class="welcome">
-    <h1>Welcome, Adaeze 👋</h1>
-    <div class="welcome-row"><p>Your Store &nbsp;📍 Lagos Fashion Hub ›</p><div class="open">● Open</div></div>
+    <h1>Welcome, Adaeze</h1>
+    <div class="welcome-row"><p>Your Store <svg width="13" height="13" viewBox="0 0 24 24" fill="#16a34a"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> <b>Lagos Fashion Hub</b> ›</p><div class="open">● Open</div></div>
   </div>
 
   <div class="sales">
-    <small>Total Sales &nbsp;👁️</small>
-    <p style="margin-top:4px">This month ⌄</p>
+    <small>Total Sales <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></small>
+    <div class="month">This month <svg width="10" height="10" viewBox="0 0 24 24" fill="#111"><path d="M6 9l6 6 6-6"/></svg></div>
     <h2>₦185,000 <span>↗ +12.5%</span></h2>
-    <div class="graph">📈</div>
+    <svg class="chart" viewBox="0 0 100 60"><polyline points="0,50 20,40 40,45 60,25 80,30 100,5" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="5" r="3" fill="#16a34a"/></svg>
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="icon g">🛍️</div><small>Orders</small><b>24</b><p>+4 this week</p></div>
-    <div class="stat"><div class="icon p">📦</div><small>Products</small><b>32</b><p class="orange">2 low stock</p></div>
-    <div class="stat"><div class="icon b">👁️</div><small>Visitors</small><b>1.2k</b><p>↗ +18%</p></div>
+    <div class="stat"><div class="icon g"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><small>Orders</small><b>24</b><p>+4 this week</p></div>
+    <div class="stat"><div class="icon p"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><small>Products</small><b>32</b><p class="orange">2 low stock</p></div>
+    <div class="stat"><div class="icon b"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><small>Visitors</small><b>1.2k</b><p>↗ +18%</p></div>
   </div>
 
   <div class="head"><h2>Recent Orders</h2><a href="#">See all ›</a></div>
 
   <div class="orders">
-    <div class="order">
-      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200">
-      <div><b>Ankara Summer Dress</b><p>#VJ2408 • 2 mins ago</p></div>
-      <div class="price">₦18,500<small class="delivered">Delivered</small></div>
-    </div>
-    <div class="order">
-      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200">
-      <div><b>Leather Handbag</b><p>#VJ2407 • 1 hr ago</p></div>
-      <div class="price">₦25,000<small class="processing">Processing</small></div>
-    </div>
-    <div class="order">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200">
-      <div><b>White Sneakers (38)</b><p>#VJ2406 • 3 hrs ago</p></div>
-      <div class="price">₦22,000<small class="shipped">Shipped</small></div>
-    </div>
-    <div class="order">
-      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200">
-      <div><b>Gold Layered Necklace</b><p>#VJ2405 • Yesterday</p></div>
-      <div class="price">₦12,500<small class="delivered">Delivered</small></div>
-    </div>
+    <div class="order"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200"><div><b>Ankara Summer Dress</b><p>#VJ2408 • 2 mins ago</p></div><div class="price">₦18,500<small class="delivered">Delivered</small></div></div>
+    <div class="order"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200"><div><b>Leather Handbag</b><p>#VJ2407 • 1 hr ago</p></div><div class="price">₦25,000<small class="processing">Processing</small></div></div>
+    <div class="order"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200"><div><b>White Sneakers (38)</b><p>#VJ2406 • 3 hrs ago</p></div><div class="price">₦22,000<small class="shipped">Shipped</small></div></div>
+    <div class="order"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200"><div><b>Gold Layered Necklace</b><p>#VJ2405 • Yesterday</p></div><div class="price">₦12,500<small class="delivered">Delivered</small></div></div>
   </div>
 
-  <a class="add" href="#">⊕ &nbsp; Add Product &nbsp; →</a>
+  <a class="add" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg> Add Product <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
 
   <div class="nav">
-    <div class="active"><span>🏠</span>Home</div>
-    <div><span>🛍️</span>Shop</div>
-    <div><span>🛒</span>Orders<div class="badge">3</div></div>
-    <div><span>☰</span>Menu</div>
+    <div class="active"><svg viewBox="0 0 24 24" fill="#16a34a"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-8h6v8"/></svg>Shop</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Orders<div class="badge">3</div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</div>
   </div>
 </div>
 </body>
