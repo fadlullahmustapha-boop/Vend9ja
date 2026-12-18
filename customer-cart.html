@@ -3,174 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Cart - Lagos Fashion Hub | Vend9ja</title>
+<title>My Cart - Lagos Fashion Hub</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-body{background:#f8f9f8;display:flex;justify-content:center}
-.phone{width:100%;max-width:430px;background:#f8f9f8;min-height:100vh;padding-bottom:92px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;border-bottom:1px solid #eef2f7}
-.top-logo{width:42px;height:42px;object-fit:contain;border-radius:8px}
+body{background:#fff;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#fff;min-height:100vh;padding-bottom:88px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff}
+.top-logo{width:52px;height:38px;object-fit:contain}
 .top-center{text-align:center}
-.top-center b{font-size:17px;color:#0f172a}
-.top-center span{display:block;font-size:12px;color:#64748b;margin-top:2px}
-.top-center span i{font-style:normal;background:#dcfce7;color:#16a34a;padding:2px 8px;border-radius:20px;font-weight:700;font-size:11px}
-.icon-btn{width:38px;height:38px;border:1px solid #e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer}
-.icon-btn svg{width:19px;height:19px}
-.content{padding:14px 16px}
-.vendor-card{background:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.vendor-pic{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0}
-.vendor-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:#0f172a}
-.vendor-sub{font-size:12px;color:#64748b;margin-top:3px}
-.vendor-badge{margin-left:auto;font-size:11px;color:#16a34a;background:#f0fdf4;border:1px solid #bbf7d0;padding:5px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
-.item{background:#fff;border-radius:16px;padding:14px;margin-top:12px;display:flex;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.item img{width:88px;height:96px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.top-center b{font-size:18px;color:#111;font-weight:700}
+.top-center span{display:block;font-size:11.5px;color:#6b7280;margin-top:1px}
+.icon-btn{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+.vendor{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #f1f1f1;border-bottom:1px solid #f1f1f1;cursor:pointer}
+.vendor-pic{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#111}
+.vendor-name{display:flex;align-items:center;gap:5px;font-weight:700;font-size:14.5px;color:#111}
+.vendor-sub{font-size:12px;color:#6b7280;margin-top:2px}
+.vendor-arrow{margin-left:auto;color:#9ca3af}
+.item{padding:16px;border-bottom:1px solid #f1f1f1}
+.item-inner{display:flex;gap:12px}
+.item img{width:86px;height:96px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#f8f8f8}
 .item-info{flex:1;min-width:0}
-.item-info h3{font-size:14.5px;line-height:1.3;color:#0f172a}
-.item-info .variant{font-size:12px;color:#64748b;margin-top:4px}
-.stock{font-size:11px;color:#16a34a;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:4px}
-.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.price{font-weight:800;font-size:16px;color:#0f172a}
-.old{font-size:12px;color:#94a3b8;text-decoration:line-through;font-weight:400;margin-left:4px}
-.qty{display:flex;align-items:center;gap:0;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden}
-.qty button{width:28px;height:28px;border:0;background:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.qty span{width:24px;text-align:center;font-size:14px;font-weight:700}
-.actions{display:flex;gap:16px;margin-top:10px;font-size:12.5px;font-weight:600;color:#475569}
-.actions button{border:0;background:none;color:#475569;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item-info h3{font-size:14.5px;font-weight:700;color:#111;line-height:1.3}
+.item-info .variant{font-size:12px;color:#6b7280;margin-top:3px}
+.stock{font-size:12px;color:#111;margin-top:8px;display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;background:#22c55e;border-radius:50%;display:inline-block}
+.price{font-weight:800;font-size:16px;color:#111;white-space:nowrap;text-align:right}
+.old{font-size:12px;color:#9ca3af;text-decoration:line-through;font-weight:400;display:block;text-align:right}
+.qty-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.qty{display:flex;align-items:center;border:1px solid #e5e7eb;border-radius:20px;overflow:hidden}
+.qty button{width:30px;height:30px;border:0;background:#fff;font-size:16px;cursor:pointer;color:#111}
+.qty span{width:22px;text-align:center;font-size:14px;font-weight:600}
+.actions{display:flex;gap:16px;font-size:12.5px;color:#111}
+.actions button{border:0;background:none;font-size:12.5px;cursor:pointer;color:#111}
 .actions button.remove{color:#dc2626}
-.section{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.section-title{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
-.section-title a{font-size:12.5px;color:#16a34a;text-decoration:none;font-weight:700}
-.addr{font-size:13px;color:#475569;margin-top:8px;line-height:1.5}
-.addr b{color:#0f172a}
-.delivery-line{font-size:12px;color:#64748b;margin-top:6px;display:flex;align-items:center;gap:6px}
-.summary-row{display:flex;justify-content:space-between;font-size:13.5px;color:#475569;margin-top:10px}
-.summary-row.total{border-top:1px dashed #e2e8f0;padding-top:12px;font-size:16px;color:#0f172a;font-weight:800}
-.summary-row.total span:last-child{font-size:18px}
-.tax{font-size:11px;color:#94a3b8;text-align:right;margin-top:4px}
-.checkout{width:100%;height:52px;background:#16a34a;color:#fff;border:0;border-radius:12px;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.trust{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:11.5px;color:#64748b;flex-wrap:wrap}
-.trust span{display:flex;align-items:center;gap:5px}
-.empty{text-align:center;padding:40px 20px;color:#64748b;display:none}
-.empty b{color:#0f172a;font-size:17px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:10}
-.nav a{text-decoration:none;color:#94a3b8;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.section{padding:16px;border-bottom:1px solid #f1f1f1}
+.section-head{display:flex;justify-content:space-between;align-items:center}
+.section-head b{font-size:14.5px;color:#111}
+.section-head a{font-size:13px;color:#16a34a;text-decoration:none;font-weight:700}
+.addr-row{display:flex;gap:10px;margin-top:12px}
+.addr-row svg{flex-shrink:0;margin-top:2px}
+.addr{font-size:13px;color:#4b5563;line-height:1.5}
+.addr b{color:#111}
+.addr-pill{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;color:#15803d;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;margin-top:8px}
+.summary-row{display:flex;justify-content:space-between;font-size:13.5px;color:#111;margin-top:11px}
+.summary-row span:last-child{font-weight:600}
+.summary-row.discount span:last-child{color:#16a34a}
+.total-row{display:flex;justify-content:space-between;align-items:flex-start;margin-top:16px;padding-top:14px;border-top:1px solid #f1f1f1}
+.total-row b{font-size:15px}
+.total-price{font-size:19px;font-weight:800;text-align:right}
+.tax{font-size:11px;color:#9ca3af;text-align:right;margin-top:2px}
+.checkout{width:100%;height:50px;background:#16a34a;color:#fff;border:0;border-radius:25px;font-size:15px;font-weight:700;margin-top:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.secure{text-align:center;font-size:12px;color:#6b7280;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px}
+.trust{display:flex;justify-content:space-between;padding:14px 8px 0;font-size:11px;color:#4b5563;text-align:center}
+.trust div{display:flex;flex-direction:column;align-items:center;gap:5px}
+.trust svg{width:18px;height:18px}
+.empty{text-align:center;padding:50px 20px;color:#6b7280;display:none}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:10}
+.nav a{text-decoration:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 .nav a.active{color:#16a34a}
-.nav svg{width:21px;height:21px}
-.nav .nav-badge{position:absolute;top:-6px;right:6px;background:#dc2626;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+.nav svg{width:22px;height:22px}
+.nav-badge{position:absolute;top:-7px;right:2px;background:#16a34a;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
 </style>
 </head>
 <body>
 <div class="phone">
   <div class="top">
     <img src="logo.jpg" alt="Logo" class="top-logo">
-    <div class="top-center"><b>My Cart</b><span><i>3 items</i></span></div>
+    <div class="top-center"><b>My Cart</b><span>3 items</span></div>
     <button class="icon-btn" onclick="location.href='customer-shop.html'">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     </button>
   </div>
 
-  <div class="content" id="cartContent">
-    <div class="vendor-card">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&q=80" alt="Vendor" class="vendor-pic">
+  <div class="vendor" onclick="location.href='customer-shop.html'">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&q=80" alt="Vendor" class="vendor-pic">
+    <div>
+      <div class="vendor-name">Lagos Fashion Hub
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#2563eb"><path d="M12 2l2.4 2.4 3.3-.3 1 3.2 3 1.5-1 3.2 1 3.2-3 1.5-1 3.2-3.3-.3L12 22l-2.4-2.4-3.3.3-1-3.2-3-1.5 1-3.2-1-3.2 3-1.5 1-3.2 3.3.3z"/><path d="M8.5 12l2.2 2.2 4.8-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="vendor-sub">Lagos, Nigeria • Ships in 24 hours</div>
+    </div>
+    <span class="vendor-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+  </div>
+
+  <div id="items"></div>
+
+  <div class="section">
+    <div class="section-head"><b>Delivery Address</b><a href="#" onclick="showToast('Address change - will open on checkout');return false">Change</a></div>
+    <div class="addr-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       <div>
-        <div class="vendor-name">Lagos Fashion Hub
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#2563eb"><path d="M12 2l2.4 2.4 3.3-.3 1 3.2 3 1.5-1 3.2 1 3.2-3 1.5-1 3.2-3.3-.3L12 22l-2.4-2.4-3.3.3-1-3.2-3-1.5 1-3.2-1-3.2 3-1.5 1-3.2 3.3.3z"/><path d="M8.5 12l2.2 2.2 4.8-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="vendor-sub">Lagos, Nigeria • Ships in 24 hours</div>
+        <div class="addr"><b>Adaeze Okafor</b><br>14 Adeola Odeku Street, Victoria Island<br>Lagos, Nigeria</div>
+        <div class="addr-pill">Standard Delivery • 2 - 4 days</div>
       </div>
-      <span class="vendor-badge">Verified</span>
-    </div>
-
-    <div id="items"></div>
-
-    <div class="section">
-      <div class="section-title">Delivery Address <a href="#" onclick="showToast('Address change - will open on checkout');return false">Change</a></div>
-      <div class="addr"><b>Adaeze Okafor</b><br>14 Adeola Odeku Street, Victoria Island, Lagos</div>
-      <div class="delivery-line">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg>
-        Standard Delivery • 2 - 4 days
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Order Summary</div>
-      <div class="summary-row"><span>Subtotal (<span id="countText">3 items</span>)</span><span id="subtotal">₦120,000</span></div>
-      <div class="summary-row"><span>Delivery Fee</span><span id="deliveryFee">₦3,500</span></div>
-      <div class="summary-row"><span>Discount</span><span style="color:#16a34a">- ₦0</span></div>
-      <div class="summary-row total"><span>Total</span><span id="total">₦123,500</span></div>
-      <div class="tax">Taxes included</div>
-    </div>
-
-    <button class="checkout" onclick="goCheckout()">
-      Proceed to Checkout
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
-    <div class="trust">
-      <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg> Secure Checkout</span>
-      <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg> Buyer Protection</span>
-      <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7z"/></svg> Fast Delivery</span>
-      <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> Easy Returns</span>
-    </div>
-
-    <div class="empty" id="empty">
-      <b>Your cart is empty</b><br><br>Go to Shop to add products.
-      <br><br><button class="checkout" onclick="location.href='customer-shop.html'">Go to Shop</button>
     </div>
   </div>
+
+  <div class="section" style="border-bottom:0">
+    <b style="font-size:15px">Order Summary</b>
+    <div class="summary-row"><span>Subtotal ( <span id="countText">3 items</span> )</span><span id="subtotal">₦120,000</span></div>
+    <div class="summary-row"><span>Delivery Fee</span><span id="deliveryFee">₦3,500</span></div>
+    <div class="summary-row discount"><span>Discount</span><span>- ₦0</span></div>
+    <div class="total-row"><div><b>Total</b><div class="tax" style="text-align:left">Taxes included. Shipping calculated at checkout.</div></div><div class="total-price" id="total">₦123,500</div></div>
+    <button class="checkout" onclick="goCheckout()">Proceed to Checkout <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="secure"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg> Secure checkout</div>
+  </div>
+
+  <div class="trust">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Buyer Protection</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="1.8"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg>Fast Delivery</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Easy Returns</div>
+  </div>
+
+  <div class="empty" id="empty"><b>Your cart is empty</b><br><br><button class="checkout" onclick="location.href='customer-shop.html'">Go to Shop</button></div>
 </div>
 
-<!-- BOTTOM NAV - FIXED: SAME ORDER + SAME ICONS AS SHOP PAGE BEFORE -->
-<!-- Order: Shop -> Cart -> Orders -> Account -->
+<!-- BOTTOM NAV - SAME ORDER AS BEFORE: Shop -> Cart -> Orders -> Account -->
 <nav class="nav">
-  <a href="customer-shop.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-    Shop
-  </a>
-  <a href="customer-cart.html" class="active">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
-    Cart
-    <span class="nav-badge" id="navCartCount">3</span>
-  </a>
-  <a href="customer-orders.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>
-    Orders
-  </a>
-  <a href="customer-account.html">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
-    Account
-  </a>
+  <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
+  <a href="customer-cart.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge" id="navCartCount">3</span></a>
+  <a href="customer-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>Orders</a>
+  <a href="customer-account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Account</a>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
 let cart=[
  {id:1,name:"Amara Ankara Wrap Dress",variant:"Burnt Orange Print / Size M",price:38500,old:45000,qty:1,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80"},
- {id:2,name:"Milano Structured Tote Bag",variant:"Cream",price:52000,old:0,qty:1,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80"},
+ {id:2,name:"Milano Structured Tote Bag",variant:"Cream / One Size",price:52000,old:0,qty:1,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&q=80"},
  {id:3,name:"Elena Satin Heel Sandals",variant:"Nude / Size 39",price:29500,old:0,qty:1,img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80"},
 ];
 function render(){
   if(cart.length===0){
     document.getElementById('items').innerHTML='';
     document.getElementById('empty').style.display='block';
-    document.querySelectorAll('.section').forEach(s=>s.style.display='none');
-    document.querySelector('.checkout').style.display='none';
     return;
   }
   document.getElementById('items').innerHTML=cart.map(p=>`
   <div class="item">
-    <img src="${p.img}" alt="${p.name}">
-    <div class="item-info">
-      <h3>${p.name}</h3>
-      <div class="variant">${p.variant}</div>
-      <div class="stock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> In Stock</div>
-      <div class="price-row">
-        <div class="price">₦${(p.price*p.qty).toLocaleString()} ${p.old?`<span class="old">₦${p.old.toLocaleString()}</span>`:''}</div>
-        <div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><span>${p.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div>
-      </div>
-      <div class="actions">
-        <button onclick="showToast('Saved for later')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save for later</button>
-        <button class="remove" onclick="removeItem(${p.id})"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Remove</button>
+    <div class="item-inner">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="item-info">
+        <div class="item-top"><div><h3>${p.name}</h3><div class="variant">${p.variant}</div></div><div class="price">₦${(p.price*p.qty).toLocaleString()} ${p.old?`<span class="old">₦${p.old.toLocaleString()}</span>`:''}</div></div>
+        <div class="stock"><span class="dot"></span> In Stock</div>
+        <div class="qty-row">
+          <div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><span>${p.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div>
+          <div class="actions"><button onclick="showToast('Saved for later')">Save for later</button><button class="remove" onclick="removeItem(${p.id})">Remove</button></div>
+        </div>
       </div>
     </div>
   </div>`).join('');
@@ -181,26 +163,12 @@ function render(){
   document.getElementById('total').textContent='₦'+(sub+del).toLocaleString();
   let count=cart.reduce((s,p)=>s+p.qty,0);
   document.getElementById('countText').textContent=count+' items';
-  document.querySelector('.top-center span').innerHTML='<i>'+count+' items</i>';
-  let nb=document.getElementById('navCartCount');
-  if(nb) nb.textContent=count;
+  document.querySelector('.top-center span').textContent=count+' items';
+  let nb=document.getElementById('navCartCount'); if(nb) nb.textContent=count;
 }
-function changeQty(id,d){
-  let p=cart.find(x=>x.id===id);
-  if(!p) return;
-  p.qty+=d;
-  if(p.qty<1) p.qty=1;
-  render();
-}
-function removeItem(id){
-  cart=cart.filter(x=>x.id!==id);
-  showToast('Item removed');
-  render();
-}
-function goCheckout(){
-  localStorage.setItem('vend9ja_cart',JSON.stringify(cart));
-  location.href='customer-checkout.html';
-}
+function changeQty(id,d){let p=cart.find(x=>x.id===id); if(!p) return; p.qty+=d; if(p.qty<1) p.qty=1; render();}
+function removeItem(id){cart=cart.filter(x=>x.id!==id); showToast('Item removed'); render();}
+function goCheckout(){localStorage.setItem('vend9ja_cart',JSON.stringify(cart)); location.href='customer-checkout.html';}
 function showToast(m){let e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
 render();
 </script>
