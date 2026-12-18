@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Lagos Fashion Hub | Vend9ja</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f6f7f6;min-height:100vh;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#fff;min-height:100vh;padding:18px 18px 24px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.vend{font-weight:800;font-size:18px;color:#0f3d2e}
+.vend span{color:#22c55e}
+.loc{font-size:12px;color:#64748b}
+.center{text-align:center;margin-top:28px}
+.logo{width:92px;height:92px;object-fit:cover;border-radius:22px;border:1px solid #e2e8f0;background:#fff}
+.logo-name{font-weight:800;font-size:22px;margin-top:10px;color:#0f172a}
+.logo-sub{font-size:13px;color:#64748b;margin-top:2px}
+h1{font-size:26px;margin-top:26px;color:#0f172a}
+.sub{font-size:14px;color:#64748b;margin-top:8px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;color:#334155;margin:24px 0 8px}
+.phone-input{display:flex;border:1.5px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff}
+.code{padding:14px 12px;background:#f8fafc;border-right:1px solid #e2e8f0;font-weight:700;font-size:15px;white-space:nowrap}
+.phone-input input{border:0;outline:0;flex:1;padding:14px;font-size:16px}
+.btn{width:100%;background:#16a34a;color:#fff;border:0;padding:16px;border-radius:12px;font-size:16px;font-weight:700;margin-top:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.note{text-align:center;font-size:12px;color:#64748b;margin-top:10px}
+.otp-box{display:none;margin-top:18px}
+.otp-box input{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:18px;letter-spacing:6px;text-align:center;outline:0}
+.notify{margin-top:22px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.notify-icon{width:38px;height:38px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notify b{font-size:14px}
+.notify p{font-size:12.5px;color:#475569;margin-top:3px;line-height:1.4}
+.notify-btns{display:flex;gap:8px;margin-top:10px}
+.allow{background:#16a34a;color:#fff;border:0;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+.later{background:#fff;border:1px solid #cbd5e1;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer}
+.features{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:12px;color:#64748b}
+.footer{text-align:center;margin-top:26px;font-size:12px;color:#94a3b8}
+.footer b{color:#0f3d2e}
+.error{color:#dc2626;font-size:13px;margin-top:8px;display:none}
+.success{color:#16a34a;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="vend">Vend<span>9ja</span></div>
+    <div class="loc">📍 Lagos</div>
+  </div>
+
+  <div class="center">
+    <!-- YOUR LOGO - file must be named logo.jpg in same folder -->
+    <img src="logo.jpg" alt="Lagos Fashion Hub" class="logo">
+    <div class="logo-name">Lagos Fashion Hub</div>
+    <div class="logo-sub">Lekki, Lagos • Verified Seller</div>
+  </div>
+
+  <h1>Welcome to Lagos Fashion Hub</h1>
+  <p class="sub">Login with WhatsApp number only.<br>No password. No email. We will send you a code.</p>
+
+  <label>WhatsApp Number</label>
+  <div class="phone-input">
+    <div class="code">🇳🇬 +234</div>
+    <input id="phone" type="tel" placeholder="801 234 5678" maxlength="10" inputmode="numeric">
+  </div>
+  <div class="error" id="phoneError">Enter valid 10-digit WhatsApp number e.g. 8012345678</div>
+
+  <button class="btn" id="sendBtn" onclick="sendCode()">Continue with WhatsApp</button>
+
+  <div class="otp-box" id="otpBox">
+    <label>Enter Code Sent to WhatsApp</label>
+    <input id="otp" type="text" placeholder="••••" maxlength="4" inputmode="numeric">
+    <button class="btn" onclick="verifyCode()">Verify & Enter Shop</button>
+    <div class="success" id="otpSuccess">Code correct! Entering shop...</div>
+    <div class="error" id="otpError">Wrong code. For demo, code is 1234</div>
+  </div>
+
+  <p class="note">No password, No email, We will send you a code</p>
+
+  <div class="notify">
+    <div class="notify-icon">🔔</div>
+    <div>
+      <b>Allow Notifications?</b>
+      <p>Get new product updates FREE. No WhatsApp cost. We will notify you when Lagos Fashion Hub posts new products.</p>
+      <div class="notify-btns">
+        <button class="allow" onclick="allowNotify(this)">Allow</button>
+        <button class="later" onclick="this.closest('.notify').style.display='none'">Not Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <span>🔒 Secure</span><span>⚡ Fast Login</span><span>✨ New Arrivals</span>
+  </div>
+
+  <div class="footer">Powered by <b>Vend9ja</b></div>
+</div>
+
+<script>
+let demoCode = "1234";
+function sendCode(){
+  let p = document.getElementById('phone').value.replace(/\D/g,'');
+  if(p.length !== 10){
+    document.getElementById('phoneError').style.display='block';
+    return;
+  }
+  document.getElementById('phoneError').style.display='none';
+  localStorage.setItem('vend9ja_whatsapp','+234'+p);
+  document.getElementById('otpBox').style.display='block';
+  document.getElementById('sendBtn').textContent = 'Code Sent - Check WhatsApp';
+  document.getElementById('sendBtn').disabled = true;
+  alert('Demo: Code is 1234 sent to +234'+p+'\nIn live version, real WhatsApp OTP will be sent via WhatsApp API.');
+  // Ask browser notification permission
+  if('Notification' in window && Notification.permission === 'default'){
+    // will ask when user clicks Allow
+  }
+}
+function verifyCode(){
+  let v = document.getElementById('otp').value;
+  if(v === demoCode){
+    document.getElementById('otpSuccess').style.display='block';
+    document.getElementById('otpError').style.display='none';
+    // Save login - WhatsApp alone, no name yet
+    localStorage.setItem('vend9ja_logged_in','yes');
+    setTimeout(()=>{ window.location.href='customer-shop.html'; }, 800);
+  } else {
+    document.getElementById('otpError').style.display='block';
+  }
+}
+function allowNotify(btn){
+  if('Notification' in window){
+    Notification.requestPermission().then(per=>{
+      if(per==='granted'){
+        btn.textContent='Allowed ✓';
+        new Notification('Lagos Fashion Hub', {body:'You will get FREE updates when new products are posted.'});
+      } else {
+        btn.textContent='Blocked';
+      }
+    });
+  } else {
+    alert('Browser notifications not supported on this device. WhatsApp will be used only for delivery.');
+  }
+}
+</script>
+</body>
+</html>
