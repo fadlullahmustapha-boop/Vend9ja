@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Vend9ja</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f6f6f6}
+  .wrap{max-width:480px;margin:0 auto;background:white;min-height:100vh;padding-bottom:20px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px}
+  .top-left{display:flex;align-items:center;gap:8px}
+  .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
+  .top-left b{font-size:18px}.top-left b span{color:#16a34a}
+  .top-left small{display:block;font-size:8px;letter-spacing:1px;color:#666}
+  .top-right{font-size:11px;text-align:center;line-height:1.3}
+  .menu{font-size:22px}
+  .center{text-align:center;padding:20px 0 5px}
+  .center img{width:95px;height:95px;object-fit:cover;border-radius:20px}
+  h1{font-size:28px;text-align:center}
+  .sub{text-align:center;font-size:13px;color:#666;margin-top:8px;line-height:1.4}
+  form{padding:20px;display:flex;flex-direction:column;gap:14px}
+  label{font-size:13px;font-weight:bold}
+  input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:14px;margin-top:5px}
+  .phone{display:flex;gap:8px}
+  .phone span{padding:13px 10px;border:1px solid #ddd;border-radius:10px;background:#f9f9f9;font-size:14px;white-space:nowrap}
+  .btn{background:#16a34a;color:white;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+  .forgot{text-align:right;font-size:12px}
+  .forgot a{color:#16a34a;text-decoration:none}
+  .or{text-align:center;font-size:12px;color:#888}
+  .wa{background:#25D366;color:white;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:14px}
+  .link{text-align:center;font-size:13px;margin-top:5px}
+  .link a{color:#16a34a;text-decoration:none;font-weight:bold}
+  .footer{text-align:center;font-size:11px;color:#888;margin-top:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP - EXACT LIKE PIC -->
+  <div class="top">
+    <div class="top-left">
+      <img src="logo.jpg" alt="Vend9ja">
+      <div><b>Vend<span>9</span>ja 🇳🇬</b><small>YOUR OWN ONLINE STORE</small></div>
+    </div>
+    <div class="top-right">💬 WhatsApp ➡️ 🌐 Website<br><b>From WhatsApp to Website</b></div>
+    <div class="menu">☰</div>
+  </div>
+
+  <!-- CENTER LOGO -->
+  <div class="center">
+    <img src="logo.jpg" alt="Vend9ja">
+  </div>
+
+  <h1>Welcome Back 👋</h1>
+  <p class="sub">Login to manage your store.<br>Your customers are waiting.</p>
+
+  <form onsubmit="goDash(event)">
+    <div>
+      <label>Phone / WhatsApp Number</label>
+      <div class="phone">
+        <span>🇳🇬 +234</span>
+        <input type="tel" placeholder="803 123 4567" required style="margin-top:0">
+      </div>
+    </div>
+    <div>
+      <label>Password</label>
+      <input type="password" placeholder="Your password" required>
+    </div>
+    <div class="forgot"><a href="#">Forgot password?</a></div>
+    <button class="btn" type="submit">Login →</button>
+    <div class="or">OR</div>
+    <button class="wa" type="button" onclick="window.location.href='https://wa.me/2340000000000'">💬 Continue with WhatsApp</button>
+  </form>
+
+  <p class="link">No store yet? <a href="signup.html">Create My Store</a></p>
+  <p class="footer">Vend9ja 🇳🇬<br>Your Own Online Store</p>
+
+</div>
+<script>
+function goDash(e){
+  e.preventDefault();
+  window.location.href='dashboard.html';
+}
+</script>
+</body>
+</html>
