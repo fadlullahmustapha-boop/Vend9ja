@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102A43">
-<title>Store Settings | Vend9ja</title>
+<title>Complete Your Store Setup | Vend9ja</title>
 <style>
 :root {
   --navy:#102A43;
@@ -15,7 +15,6 @@
   --muted:#627D98;
   --border:#E5EAF0;
   --green:#16865B;
-  --red:#D64545;
 }
 * {
   margin:0;
@@ -26,7 +25,7 @@ body {
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   background:var(--light);
   color:var(--text);
-  padding:30px 18px;
+  padding:25px 16px;
 }
 .container {
   max-width:850px;
@@ -37,9 +36,9 @@ body {
   margin-bottom:25px;
 }
 .logo {
-  width:150px;
+  width:145px;
   height:auto;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
 .header h1 {
   color:var(--navy);
@@ -53,16 +52,15 @@ body {
 }
 .progress-card {
   background:white;
-  padding:22px;
-  border-radius:15px;
-  margin-bottom:22px;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:20px;
   border:1px solid var(--border);
 }
 .progress-top {
   display:flex;
   justify-content:space-between;
-  gap:10px;
-  margin-bottom:13px;
+  margin-bottom:12px;
   font-size:13px;
   font-weight:700;
 }
@@ -83,9 +81,9 @@ body {
 .card {
   background:white;
   border:1px solid var(--border);
-  border-radius:16px;
-  padding:28px;
-  margin-bottom:20px;
+  border-radius:15px;
+  padding:26px;
+  margin-bottom:18px;
 }
 .section-heading {
   display:flex;
@@ -94,15 +92,15 @@ body {
   margin-bottom:22px;
 }
 .section-icon {
-  width:43px;
-  height:43px;
+  width:42px;
+  height:42px;
   border-radius:11px;
   background:#FFF1E7;
   color:var(--orange);
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:16px;
+  font-size:14px;
   font-weight:800;
   flex-shrink:0;
 }
@@ -116,7 +114,7 @@ body {
   font-size:12px;
 }
 .field {
-  margin-bottom:19px;
+  margin-bottom:18px;
 }
 label {
   display:block;
@@ -153,16 +151,16 @@ textarea {
 .option-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:13px;
+  gap:12px;
 }
 .option {
   border:1px solid var(--border);
-  border-radius:11px;
-  padding:16px;
+  border-radius:10px;
+  padding:15px;
   cursor:pointer;
   display:flex;
   align-items:flex-start;
-  gap:11px;
+  gap:10px;
   transition:.2s;
 }
 .option:has(input:checked) {
@@ -190,8 +188,8 @@ textarea {
 }
 .dynamic-fields {
   display:none;
-  margin-top:20px;
-  padding:20px;
+  margin-top:18px;
+  padding:18px;
   background:#F8FAFC;
   border:1px solid var(--border);
   border-radius:11px;
@@ -202,12 +200,142 @@ textarea {
 .row {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:15px;
+  gap:14px;
+}
+.notice {
+  padding:14px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+.success-notice {
+  background:#EAF7F0;
+  border:1px solid #CBEADB;
+  color:#176B4B;
+}
+.warning-notice {
+  background:#FFF7E9;
+  border:1px solid #F3DFB7;
+  color:#8B5B12;
+}
+.info-notice {
+  background:#F0F7FF;
+  border:1px solid #D8E9FA;
+  color:#355B7D;
+}
+.bank-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.bank-logo {
+  width:43px;
+  height:43px;
+  background:#E7F7EF;
+  color:var(--green);
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:800;
+}
+.bank-brand strong {
+  display:block;
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:4px;
+}
+.bank-brand small {
+  color:var(--muted);
+  font-size:11px;
+}
+#bankName {
+  min-height:53px;
+  background:#fff;
+  font-size:16px;
+  color:var(--navy);
+  cursor:pointer;
+}
+#bankStatus {
+  font-size:12px;
+  margin-top:8px;
+}
+.verify-btn {
+  width:100%;
+  min-height:51px;
+  padding:13px;
+  border:1.5px solid var(--navy);
+  border-radius:9px;
+  background:white;
+  color:var(--navy);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:4px;
+}
+.verify-btn:hover {
+  background:#F0F4F8;
+}
+.verify-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+.account-confirmation {
+  display:none;
+  padding:15px;
+  border:1px solid #CBEADB;
+  background:#EAF7F0;
+  border-radius:10px;
+  margin-top:15px;
+}
+.account-confirmation.show {
+  display:block;
+}
+.account-confirmation strong {
+  color:var(--green);
+  font-size:13px;
+}
+.account-confirmation p {
+  color:#176B4B;
+  font-size:13px;
+  margin-top:6px;
+}
+.security-row {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:16px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.security-icon {
+  color:var(--green);
+  font-size:19px;
+}
+.payment-summary {
+  display:none;
+  padding:15px;
+  border-radius:10px;
+  background:#F7FAFC;
+  border:1px solid var(--border);
+  margin-top:16px;
+  font-size:12px;
+  line-height:1.7;
+}
+.payment-summary.show {
+  display:block;
+}
+.payment-summary strong {
+  color:var(--navy);
 }
 .day-row {
   display:grid;
   grid-template-columns:100px 1fr 1fr 75px;
-  gap:10px;
+  gap:9px;
   align-items:center;
   margin-bottom:11px;
 }
@@ -232,126 +360,14 @@ textarea {
   height:15px;
   accent-color:var(--orange);
 }
-.notice {
-  background:#F0F7FF;
-  border:1px solid #D8E9FA;
-  padding:14px;
-  border-radius:10px;
-  color:#355B7D;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:17px;
-}
-.success-notice {
-  background:#EAF7F0;
-  border:1px solid #CBEADB;
-  color:#176B4B;
-}
-.warning-notice {
-  background:#FFF7E9;
-  border:1px solid #F3DFB7;
-  color:#8B5B12;
-}
-.bank-brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:20px;
-}
-.bank-logo {
-  width:43px;
-  height:43px;
-  background:#E7F7EF;
-  color:#16865B;
-  border-radius:11px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:20px;
-  font-weight:800;
-}
-.bank-brand strong {
-  display:block;
-  color:var(--navy);
-  font-size:14px;
-  margin-bottom:4px;
-}
-.bank-brand small {
-  color:var(--muted);
-  font-size:11px;
-}
-.account-confirmation {
-  display:none;
-  padding:15px;
-  border:1px solid #CBEADB;
-  background:#EAF7F0;
-  border-radius:10px;
-  margin-top:15px;
-}
-.account-confirmation.show {
-  display:block;
-}
-.account-confirmation strong {
-  color:var(--green);
-  font-size:13px;
-}
-.account-confirmation p {
-  color:#176B4B;
-  font-size:13px;
-  margin-top:6px;
-}
-.verify-btn {
-  width:100%;
-  padding:13px;
-  border:1px solid var(--navy);
-  border-radius:9px;
-  background:white;
-  color:var(--navy);
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  margin-top:4px;
-}
-.verify-btn:hover {
-  background:#F0F4F8;
-}
-.security-row {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  margin-top:15px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.security-row span {
-  color:var(--green);
-  font-size:17px;
-}
-.payment-summary {
-  display:none;
-  padding:15px;
-  border-radius:10px;
-  background:#F7FAFC;
-  border:1px solid var(--border);
-  margin-top:17px;
-  font-size:12px;
-  line-height:1.7;
-}
-.payment-summary.show {
-  display:block;
-}
-.payment-summary strong {
-  color:var(--navy);
-}
 .button-row {
   display:flex;
   gap:13px;
-  margin-top:25px;
+  margin-top:23px;
 }
 .btn {
   flex:1;
-  min-height:52px;
+  min-height:53px;
   border-radius:10px;
   text-decoration:none;
   display:flex;
@@ -378,24 +394,25 @@ textarea {
   display:none;
   background:#FFF4E9;
   color:#995019;
-  padding:13px;
+  padding:14px;
   border-radius:9px;
-  margin-top:16px;
+  margin-top:15px;
   font-size:13px;
-  line-height:1.5;
+  line-height:1.6;
 }
 .footer {
   text-align:center;
   color:#829AB1;
   font-size:12px;
   margin-top:25px;
+  line-height:1.7;
 }
 @media(max-width:600px) {
   body {
-    padding:22px 12px;
+    padding:20px 12px;
   }
   .card {
-    padding:21px 16px;
+    padding:20px 16px;
   }
   .header h1 {
     font-size:23px;
@@ -422,19 +439,14 @@ textarea {
     width:100%;
   }
 }
-@media(min-width:601px) and (max-width:900px) {
-  .container {
-    max-width:720px;
-  }
-}
 </style>
 </head>
 <body>
 <div class="container">
 <header class="header">
-  <img src="logo.PNG" alt="Vend9ja" class="logo">
+  <img src="logo.PNG" alt="Vend9ja Logo" class="logo">
   <h1>Set Up Your Store</h1>
-  <p>Configure how customers will pay, receive their orders and interact with your business.</p>
+  <p>You're almost there! Configure how customers will pay and receive their orders.</p>
 </header>
 <div class="progress-card">
   <div class="progress-top">
@@ -446,7 +458,7 @@ textarea {
   </div>
 </div>
 <form id="settingsForm">
-<!-- DELIVERY OPTIONS -->
+<!-- DELIVERY -->
 <section class="card">
   <div class="section-heading">
     <div class="section-icon">01</div>
@@ -467,7 +479,7 @@ textarea {
       <input type="checkbox" id="pickup" name="fulfilment" value="pickup">
       <span>
         <strong>Store Pickup</strong>
-        <small>Customers collect orders themselves.</small>
+        <small>Customers collect their orders themselves.</small>
       </span>
     </label>
   </div>
@@ -504,7 +516,7 @@ textarea {
   <div class="dynamic-fields" id="pickupFields">
     <div class="field">
       <label for="pickupAddress">Pickup Address</label>
-      <textarea id="pickupAddress" placeholder="Enter the address where customers can collect their orders..."></textarea>
+      <textarea id="pickupAddress" placeholder="Enter your pickup address..."></textarea>
     </div>
     <div class="field">
       <label for="pickupInstructions">Pickup Instructions (Optional)</label>
@@ -512,7 +524,7 @@ textarea {
     </div>
   </div>
 </section>
-<!-- PAYMENT SETTINGS -->
+<!-- PAYMENT -->
 <section class="card">
   <div class="section-heading">
     <div class="section-icon">02</div>
@@ -523,7 +535,7 @@ textarea {
   </div>
   <div class="notice success-notice">
     <strong>Powered by Vend9ja</strong><br>
-    Vend9ja will connect your store to its payment infrastructure. Where online payments are enabled, your Paystack subaccount will be used to route your sales to your designated bank account.
+    Vend9ja connects your store to its payment infrastructure. When online payments are enabled, your own Paystack subaccount will be associated with your store for payment settlement.
   </div>
   <div class="field" style="margin-top:22px;">
     <label>How would you like customers to pay?</label>
@@ -559,16 +571,17 @@ textarea {
         <small>Secure payment account onboarding</small>
       </div>
     </div>
-    <p class="help" style="margin-bottom:20px;">
-      Enter the bank account where you want your online sales settled.
-      Vend9ja will use these details to request your Paystack subaccount.
+    <p class="help" style="margin-bottom:19px;">
+      Enter the bank account where you want your online sales settled. Vend9ja will use these details to request your Paystack subaccount.
     </p>
     <div class="field">
       <label for="bankName">Select Your Bank</label>
-      <select id="bankName">
-        <option value="">Select your bank</option>
+      <select id="bankName" required>
+        <option value="">Loading Nigerian banks...</option>
       </select>
-      <p class="help">The bank list will be loaded from Paystack through Vend9ja's backend.</p>
+      <p class="help" id="bankStatus">
+        Connecting to the available Nigerian bank list...
+      </p>
     </div>
     <div class="field">
       <label for="accountNumber">Bank Account Number</label>
@@ -590,10 +603,10 @@ textarea {
     </div>
     <div class="notice warning-notice">
       <strong>Account verification required</strong><br>
-      Your account name must be confirmed before Vend9ja can create your Paystack subaccount. We will perform this verification securely through our backend.
+      Your account name must be confirmed before Vend9ja can request your Paystack subaccount. Verification will happen securely through our backend.
     </div>
     <div class="security-row">
-      <span>🔒</span>
+      <span class="security-icon">🔒</span>
       <p>Your bank details must be transmitted securely to Vend9ja's backend. They must never be stored in browser storage or exposed in public website code.</p>
     </div>
   </div>
@@ -701,13 +714,22 @@ textarea {
 <div class="message" id="message"></div>
 </form>
 <footer class="footer">
-  Your Business. Your Website. Your Vend9ja.
-  <br><br>
+  <strong>Your Business. Your Website. Your Vend9ja.</strong>
+  <br>
   © <span id="year"></span> Vend9ja. All rights reserved.
 </footer>
 </div>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+/*
+  VEND9JA BACKEND CONFIGURATION
+  These endpoints must be implemented on your server.
+  GET  /api/payments/banks?country=nigeria
+  POST /api/payments/resolve-account
+  POST /api/store/settings
+  Never place your Paystack secret key in this file.
+*/
+// DELIVERY CONTROLS
 const delivery = document.getElementById("delivery");
 const pickup = document.getElementById("pickup");
 const deliveryFields = document.getElementById("deliveryFields");
@@ -718,99 +740,191 @@ function updateFulfilmentFields() {
 }
 delivery.addEventListener("change", updateFulfilmentFields);
 pickup.addEventListener("change", updateFulfilmentFields);
+updateFulfilmentFields();
+// PAYMENT CONTROLS
 const paymentOptions = document.querySelectorAll('input[name="paymentMode"]');
 const bankSetup = document.getElementById("bankSetup");
 const paymentSummary = document.getElementById("paymentSummary");
 function updatePaymentMode() {
-  const selected = document.querySelector('input[name="paymentMode"]:checked').value;
+  const selected = document.querySelector(
+    'input[name="paymentMode"]:checked'
+  ).value;
   const onlineEnabled = selected !== "cod_only";
   bankSetup.classList.toggle("show", onlineEnabled);
   if (selected === "online_and_cod") {
     paymentSummary.innerHTML =
       "<strong>Payment arrangement</strong><br>" +
       "Customers can pay online or choose Cash on Delivery. " +
-      "Online payments will be routed through your Vend9ja-connected Paystack subaccount.";
-    paymentSummary.classList.add("show");
+      "Online payments will use your Vend9ja-connected Paystack subaccount.";
   }
   if (selected === "online_only") {
     paymentSummary.innerHTML =
       "<strong>Payment arrangement</strong><br>" +
       "Customers must complete online payment before their orders are processed.";
-    paymentSummary.classList.add("show");
   }
   if (selected === "cod_only") {
     paymentSummary.innerHTML =
       "<strong>Cash on Delivery selected</strong><br>" +
       "Your store will not require a Paystack subaccount for online payments. Customers will pay when they receive their orders.";
-    paymentSummary.classList.add("show");
   }
+  paymentSummary.classList.add("show");
 }
 paymentOptions.forEach(option => {
   option.addEventListener("change", updatePaymentMode);
 });
 updatePaymentMode();
+// LOAD NIGERIAN BANKS FROM VEND9JA BACKEND
+const bankDropdown = document.getElementById("bankName");
+const bankStatus = document.getElementById("bankStatus");
+async function loadNigerianBanks() {
+  bankDropdown.innerHTML =
+    '<option value="">Loading Nigerian banks...</option>';
+  bankStatus.textContent = "Loading available banks...";
+  try {
+    const response = await fetch(
+      "/api/payments/banks?country=nigeria",
+      {
+        method:"GET",
+        headers:{
+          "Accept":"application/json"
+        }
+      }
+    );
+    if (!response.ok) {
+      throw new Error("Unable to retrieve banks.");
+    }
+    const result = await response.json();
+    if (!result.status || !Array.isArray(result.data)) {
+      throw new Error("Invalid bank response.");
+    }
+    const banks = result.data
+      .filter(bank => bank.active !== false && bank.code)
+      .sort((a,b) => a.name.localeCompare(b.name));
+    bankDropdown.innerHTML =
+      '<option value="">Select your bank</option>';
+    banks.forEach(bank => {
+      const option = document.createElement("option");
+      option.value = bank.code;
+      option.textContent = bank.name;
+      bankDropdown.appendChild(option);
+    });
+    bankStatus.textContent =
+      banks.length + " available banks loaded successfully.";
+  } catch(error) {
+    bankDropdown.innerHTML =
+      '<option value="">Unable to load banks</option>';
+    bankStatus.textContent =
+      "We couldn't load the bank list. Please try again.";
+    console.error("Vend9ja bank loading error:",error);
+  }
+}
+loadNigerianBanks();
+// ACCOUNT NUMBER VALIDATION
 const accountNumber = document.getElementById("accountNumber");
-const bankName = document.getElementById("bankName");
 const verifyButton = document.getElementById("verifyAccount");
-const accountConfirmation = document.getElementById("accountConfirmation");
-accountNumber.addEventListener("input", function() {
-  this.value = this.value.replace(/\D/g, "").slice(0, 10);
+const accountConfirmation =
+  document.getElementById("accountConfirmation");
+const accountNameDisplay =
+  document.getElementById("accountNameDisplay");
+let verifiedAccount = null;
+accountNumber.addEventListener("input",function() {
+  this.value = this.value.replace(/\D/g,"").slice(0,10);
+  verifiedAccount = null;
   accountConfirmation.classList.remove("show");
 });
-bankName.addEventListener("change", function() {
+bankDropdown.addEventListener("change",function() {
+  verifiedAccount = null;
   accountConfirmation.classList.remove("show");
 });
-verifyButton.addEventListener("click", function() {
-  if (!bankName.value) {
-    alert("Please select your bank first.");
+// REAL BANK ACCOUNT VERIFICATION
+// Requires the Vend9ja backend endpoint.
+verifyButton.addEventListener("click",async function() {
+  const bankCode = bankDropdown.value;
+  const account = accountNumber.value.trim();
+  if (!bankCode) {
+    alert("Please select your bank.");
     return;
   }
-  if (!/^\d{10}$/.test(accountNumber.value)) {
-    alert("Please enter a valid 10-digit bank account number.");
+  if (!/^\d{10}$/.test(account)) {
+    alert("Please enter a valid 10-digit account number.");
     return;
   }
-  /*
-    BACKEND INTEGRATION REQUIRED
-    The frontend must send the selected bank code and account number
-    to your secure backend.
-    Your backend should:
-    1. Call Paystack account resolution.
-    2. Return the verified account name.
-    3. Keep the Paystack secret key on the server.
-    Example future endpoint:
-    POST /api/payments/resolve-account
-    Do not call Paystack directly from this browser page.
-  */
-  alert(
-    "Bank verification is not connected yet. " +
-    "Your bank details will be verified securely when the Vend9ja backend is connected."
-  );
+  verifyButton.disabled = true;
+  verifyButton.textContent = "Verifying account...";
+  try {
+    const response = await fetch(
+      "/api/payments/resolve-account",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Accept":"application/json"
+        },
+        body:JSON.stringify({
+          bankCode:bankCode,
+          accountNumber:account
+        })
+      }
+    );
+    const result = await response.json();
+    if (!response.ok || !result.status || !result.data?.account_name) {
+      throw new Error(
+        result.message || "Account verification failed."
+      );
+    }
+    verifiedAccount = {
+      bankCode:bankCode,
+      accountNumber:account,
+      accountName:result.data.account_name
+    };
+    accountNameDisplay.textContent =
+      "Account name: " + result.data.account_name;
+    accountConfirmation.classList.add("show");
+    verifyButton.textContent = "Account Verified ✓";
+  } catch(error) {
+    verifiedAccount = null;
+    alert(
+      error.message ||
+      "Account verification is currently unavailable. Please try again."
+    );
+    verifyButton.textContent = "Verify Bank Account";
+  } finally {
+    verifyButton.disabled = false;
+  }
 });
-document.getElementById("settingsForm").addEventListener("submit", function(e) {
+// FORM SUBMISSION
+document.getElementById("settingsForm").addEventListener("submit",async function(e) {
   e.preventDefault();
   const message = document.getElementById("message");
   message.style.display = "none";
   function showError(text) {
     message.style.display = "block";
     message.textContent = text;
-    message.scrollIntoView({behavior:"smooth",block:"center"});
+    message.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
   }
-  const fulfilment = document.querySelectorAll('input[name="fulfilment"]:checked');
+  const fulfilment =
+    document.querySelectorAll('input[name="fulfilment"]:checked');
   if (fulfilment.length === 0) {
-    showError("Please select at least one order fulfilment option: Home Delivery or Store Pickup.");
+    showError("Please select at least one order fulfilment option.");
     return;
   }
-  if (delivery.checked && !document.getElementById("deliveryArea").value.trim()) {
-    showError("Please enter the delivery locations for your store.");
+  if (delivery.checked &&
+      !document.getElementById("deliveryArea").value.trim()) {
+    showError("Please enter your delivery locations.");
     return;
   }
-  if (pickup.checked && !document.getElementById("pickupAddress").value.trim()) {
+  if (pickup.checked &&
+      !document.getElementById("pickupAddress").value.trim()) {
     showError("Please enter your pickup address.");
     return;
   }
-  const paymentMode = document.querySelector('input[name="paymentMode"]:checked').value;
+  const paymentMode =
+    document.querySelector('input[name="paymentMode"]:checked').value;
   if (paymentMode !== "cod_only") {
-    if (!bankName.value) {
+    if (!bankDropdown.value) {
       showError("Please select your bank.");
       return;
     }
@@ -818,20 +932,63 @@ document.getElementById("settingsForm").addEventListener("submit", function(e) {
       showError("Please enter a valid 10-digit bank account number.");
       return;
     }
-    showError(
-      "Your bank details have not yet been verified. " +
-      "Connect the Vend9ja backend to Paystack before completing online payment onboarding."
-    );
-    return;
+    if (!verifiedAccount) {
+      showError("Please verify your bank account before continuing.");
+      return;
+    }
   }
-  /*
-    For COD-only vendors, the backend still needs to save the
-    settings before redirecting to store-link.html.
-  */
-  showError(
-    "Your Cash on Delivery preferences have passed the frontend checks. " +
-    "Connect the Vend9ja backend to securely save your settings before continuing to store-link.html."
-  );
+  const submitButton =
+    document.querySelector(".btn-submit");
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving your settings...";
+  const formData = new FormData(this);
+  const settings = {
+    fulfilment:Array.from(fulfilment).map(item => item.value),
+    delivery:{
+      locations:document.getElementById("deliveryArea").value,
+      fee:document.getElementById("deliveryFee").value,
+      freeDeliveryFrom:document.getElementById("freeDelivery").value,
+      estimatedTime:document.getElementById("deliveryTime").value
+    },
+    pickup:{
+      address:document.getElementById("pickupAddress").value,
+      instructions:document.getElementById("pickupInstructions").value
+    },
+    paymentMode:paymentMode,
+    bankAccount:paymentMode === "cod_only" ? null : verifiedAccount,
+    timezone:document.getElementById("timezone").value,
+    operatingHours:Object.fromEntries(formData.entries()),
+    minimumOrder:document.getElementById("minimumOrder").value,
+    processingTime:document.getElementById("processingTime").value,
+    orderNote:document.getElementById("orderNote").value
+  };
+  try {
+    const response = await fetch(
+      "/api/store/settings",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Accept":"application/json"
+        },
+        body:JSON.stringify(settings)
+      }
+    );
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to save your store settings."
+      );
+    }
+    window.location.href = "store-link.html";
+  } catch(error) {
+    showError(
+      error.message ||
+      "Your settings could not be saved. Please try again."
+    );
+    submitButton.disabled = false;
+    submitButton.textContent = "Complete Store Setup →";
+  }
 });
 </script>
 </body>
