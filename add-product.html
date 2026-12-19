@@ -11,33 +11,52 @@
 <style>
 :root {
     --navy: #102A43;
-    --dark-navy: #0B1F33;
+    --dark-navy: #07192B;
     --orange: #FF8A34;
     --white: #FFFFFF;
-    --light: #F4F6F8;
     --text: #243B53;
     --muted: #8293A5;
     --border: #E5EAF0;
-    --green: #16865B;
 }
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+html {
+    min-height: 100%;
+}
 body {
     font-family: 'Inter', sans-serif;
     background: var(--navy);
-    color: var(--white);
+    color: white;
     min-height: 100vh;
+    isolation: isolate;
+    position: relative;
 }
-button, input, textarea, select {
-    font-family: inherit;
-    font-size: 16px;
+/* HUMAN BACKGROUND AND TRANSPARENT NAVY OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 25, 43, 0.96) 0%,
+            rgba(16, 42, 67, 0.84) 42%,
+            rgba(16, 42, 67, 0.58) 100%
+        ),
+        linear-gradient(
+            rgba(16, 42, 67, 0.25),
+            rgba(7, 25, 43, 0.60)
+        ),
+        url("https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
-button {
-    cursor: pointer;
-}
+/* APP LAYOUT */
 .app {
     display: flex;
     min-height: 100vh;
@@ -45,13 +64,15 @@ button {
 /* SIDEBAR */
 .sidebar {
     width: 250px;
-    background: var(--dark-navy);
+    background: rgba(7, 25, 43, 0.93);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     padding: 24px 16px;
     position: fixed;
     inset: 0 auto 0 0;
     overflow-y: auto;
     z-index: 100;
-    border-right: 1px solid rgba(255,255,255,.07);
+    border-right: 1px solid rgba(255,255,255,.09);
 }
 .logo-box {
     background: white;
@@ -94,7 +115,7 @@ button {
     text-align: center;
 }
 .nav-link:hover {
-    background: rgba(255,255,255,.08);
+    background: rgba(255,255,255,.09);
     color: white;
 }
 .nav-link.active {
@@ -107,7 +128,7 @@ button {
     padding-top: 18px;
     border-top: 1px solid rgba(255,255,255,.1);
 }
-/* MAIN */
+/* MAIN CONTENT */
 .main {
     margin-left: 250px;
     width: calc(100% - 250px);
@@ -120,8 +141,10 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.1);
-    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    background: rgba(11, 31, 51, 0.55);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 }
 .topbar-title {
     font-size: 15px;
@@ -138,13 +161,13 @@ button {
     height: 38px;
     border-radius: 50%;
     border: 1px solid rgba(255,255,255,.15);
-    background: rgba(255,255,255,.06);
+    background: rgba(255,255,255,.08);
     color: white;
     display: grid;
     place-items: center;
 }
 .icon-button:hover {
-    background: rgba(255,255,255,.14);
+    background: rgba(255,255,255,.16);
 }
 .profile-avatar {
     width: 38px;
@@ -195,10 +218,10 @@ button {
 }
 .page-heading p {
     font-size: 12px;
-    color: #C1D0DF;
+    color: #D5E1EC;
     margin-top: 5px;
 }
-/* LAYOUT */
+/* FORM LAYOUT */
 .form-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -210,13 +233,16 @@ button {
     flex-direction: column;
     gap: 20px;
 }
-/* WHITE CARDS */
+/* GLASS WHITE CARDS */
 .card {
-    background: white;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.35);
     border-radius: 13px;
     padding: 25px;
     color: var(--text);
-    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
 }
 .card-header {
     display: flex;
@@ -246,7 +272,7 @@ button {
     color: var(--muted);
     margin-top: 4px;
 }
-/* FORM */
+/* FORM FIELDS */
 .form-group {
     margin-bottom: 19px;
 }
@@ -270,7 +296,7 @@ button {
     padding: 12px 13px;
     outline: none;
     color: var(--text);
-    background: white;
+    background: rgba(255,255,255,.96);
     transition: .2s;
 }
 .form-control:focus {
@@ -325,6 +351,9 @@ textarea.form-control {
     font-size: 19px;
     margin-bottom: 12px;
 }
+.upload-box input {
+    display: none;
+}
 .upload-box strong {
     color: var(--navy);
     font-size: 12px;
@@ -333,9 +362,6 @@ textarea.form-control {
     color: var(--muted);
     font-size: 10px;
     margin-top: 7px;
-}
-.upload-box input {
-    display: none;
 }
 .image-preview {
     width: 100%;
@@ -353,17 +379,21 @@ textarea.form-control {
     font-size: 11px;
     margin-top: 10px;
 }
-/* RIGHT COLUMN */
+/* SIDE COLUMN */
 .side-column {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 .preview-card {
-    background: white;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     color: var(--text);
+    border: 1px solid rgba(255,255,255,.35);
     border-radius: 13px;
     padding: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
 }
 .preview-card h3 {
     font-size: 13px;
@@ -409,23 +439,26 @@ textarea.form-control {
     font-size: 10px;
     margin-top: 10px;
 }
+/* TRANSPARENT INFORMATION CARDS */
 .info-card {
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.18);
     border-radius: 12px;
     padding: 19px;
     color: white;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 .info-card h3 {
     font-size: 12px;
     margin-bottom: 10px;
 }
 .info-card p {
-    color: #C1D0DF;
+    color: #D5E1EC;
     font-size: 11px;
     line-height: 1.7;
 }
-/* STATUS */
+/* PRODUCT STATUS */
 .status-options {
     display: flex;
     gap: 10px;
@@ -455,7 +488,7 @@ textarea.form-control {
     color: #C66A20;
     font-weight: 800;
 }
-/* BUTTONS */
+/* ACTION BUTTONS */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -489,10 +522,11 @@ textarea.form-control {
 .btn-secondary:hover {
     background: #E1E8EF;
 }
-/* MOBILE */
+/* MOBILE MENU */
 .mobile-menu {
     display: none;
 }
+/* TABLET */
 @media(max-width: 1100px) {
     .form-layout {
         grid-template-columns: minmax(0, 1fr) 260px;
@@ -504,6 +538,7 @@ textarea.form-control {
         padding: 0 22px;
     }
 }
+/* SMALLER SCREENS */
 @media(max-width: 850px) {
     .sidebar {
         transform: translateX(-100%);
@@ -527,7 +562,17 @@ textarea.form-control {
         grid-template-columns: 1fr 1fr;
     }
 }
+/* PHONE */
 @media(max-width: 600px) {
+    body::before {
+        background-image:
+            linear-gradient(
+                rgba(7,25,43,.91),
+                rgba(7,25,43,.94)
+            ),
+            url("https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg");
+        background-position: 65% center;
+    }
     .topbar {
         height: 65px;
         padding: 0 15px;
@@ -624,8 +669,9 @@ textarea.form-control {
     </a>
 </div>
 </aside>
-<!-- MAIN CONTENT -->
+<!-- MAIN -->
 <main class="main">
+<!-- TOPBAR -->
 <header class="topbar">
     <div style="display:flex;align-items:center;gap:14px;">
         <button class="icon-button mobile-menu" onclick="toggleSidebar()">
@@ -640,6 +686,7 @@ textarea.form-control {
         <div class="profile-avatar">V</div>
     </div>
 </header>
+<!-- PAGE -->
 <section class="content">
     <div class="page-heading">
         <div class="heading-left">
@@ -654,7 +701,7 @@ textarea.form-control {
     </div>
     <form id="productForm">
     <div class="form-layout">
-        <!-- LEFT FORM COLUMN -->
+        <!-- LEFT COLUMN -->
         <div class="form-column">
             <!-- BASIC INFORMATION -->
             <section class="card">
@@ -703,19 +750,31 @@ textarea.form-control {
                     </div>
                 </div>
                 <label class="upload-box" for="productImage" id="uploadBox">
-                    <img class="image-preview" id="imagePreview" alt="Product preview">
+                    <img
+                        class="image-preview"
+                        id="imagePreview"
+                        alt="Product preview"
+                    >
                     <div class="upload-icon" id="uploadIcon">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
-                    <strong id="uploadTitle">Click to upload product image</strong>
-                    <span id="uploadText">JPG, PNG or WEBP · Maximum 5MB</span>
+                    <strong id="uploadTitle">
+                        Click to upload product image
+                    </strong>
+                    <span id="uploadText">
+                        JPG, PNG or WEBP · Maximum 5MB
+                    </span>
                     <input
                         type="file"
                         id="productImage"
                         accept="image/jpeg,image/png,image/webp"
                     >
                 </label>
-                <button type="button" class="remove-image" id="removeImage">
+                <button
+                    type="button"
+                    class="remove-image"
+                    id="removeImage"
+                >
                     <i class="fa-solid fa-trash"></i> Remove image
                 </button>
             </section>
@@ -746,7 +805,9 @@ textarea.form-control {
                         >
                     </div>
                     <div class="form-group">
-                        <label for="comparePrice">Compare-at Price (₦)</label>
+                        <label for="comparePrice">
+                            Compare-at Price (₦)
+                        </label>
                         <input
                             type="number"
                             class="form-control"
@@ -839,7 +900,7 @@ textarea.form-control {
                     </div>
                 </div>
             </section>
-            <!-- PRODUCT STATUS -->
+            <!-- STATUS -->
             <section class="card">
                 <div class="card-header">
                     <div class="card-icon">
@@ -852,13 +913,24 @@ textarea.form-control {
                 </div>
                 <div class="status-options">
                     <div class="status-option">
-                        <input type="radio" name="status" id="active" value="Active" checked>
+                        <input
+                            type="radio"
+                            name="status"
+                            id="active"
+                            value="Active"
+                            checked
+                        >
                         <label for="active">
                             <i class="fa-solid fa-circle-check"></i> Active
                         </label>
                     </div>
                     <div class="status-option">
-                        <input type="radio" name="status" id="draft" value="Draft">
+                        <input
+                            type="radio"
+                            name="status"
+                            id="draft"
+                            value="Draft"
+                        >
                         <label for="draft">
                             <i class="fa-solid fa-file"></i> Save as Draft
                         </label>
@@ -867,11 +939,19 @@ textarea.form-control {
             </section>
             <!-- ACTIONS -->
             <div class="form-actions">
-                <button type="button" class="btn btn-secondary" onclick="saveProduct('Draft')">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="saveProduct('Draft')"
+                >
                     <i class="fa-regular fa-floppy-disk"></i>
                     Save as Draft
                 </button>
-                <button type="button" class="btn btn-primary" onclick="saveProduct('Active')">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="saveProduct('Active')"
+                >
                     <i class="fa-solid fa-plus"></i>
                     Publish Product
                 </button>
@@ -885,7 +965,10 @@ textarea.form-control {
                     Product Preview
                 </h3>
                 <div class="product-preview-image" id="previewContainer">
-                    <i class="fa-solid fa-image" id="previewPlaceholder"></i>
+                    <i
+                        class="fa-solid fa-image"
+                        id="previewPlaceholder"
+                    ></i>
                     <img id="sidePreviewImage" alt="Product">
                 </div>
                 <div class="preview-name" id="previewName">
@@ -904,9 +987,9 @@ textarea.form-control {
                     Product Tips
                 </h3>
                 <p>
-                    Use clear, high-quality product images. Write honest and detailed
-                    descriptions, and make sure your prices and stock quantities
-                    are correct.
+                    Use clear, high-quality product images. Write honest and
+                    detailed descriptions, and make sure your prices and
+                    stock quantities are correct.
                 </p>
             </div>
             <div class="info-card">
@@ -915,8 +998,8 @@ textarea.form-control {
                     Your Store
                 </h3>
                 <p>
-                    Products you publish will be intended to appear on your online
-                    storefront once your store backend is connected.
+                    Products you publish will be intended to appear on your
+                    online storefront once your store backend is connected.
                 </p>
             </div>
         </aside>
@@ -984,7 +1067,8 @@ productImage.addEventListener('change', function() {
         sidePreviewImage.style.display = 'block';
         previewPlaceholder.style.display = 'none';
         document.getElementById('uploadIcon').style.display = 'none';
-        document.getElementById('uploadTitle').textContent = 'Image uploaded successfully';
+        document.getElementById('uploadTitle').textContent =
+            'Image uploaded successfully';
         document.getElementById('uploadText').textContent = file.name;
         document.getElementById('removeImage').style.display = 'block';
     };
@@ -1000,8 +1084,10 @@ document.getElementById('removeImage').addEventListener('click', function() {
     sidePreviewImage.style.display = 'none';
     previewPlaceholder.style.display = 'block';
     document.getElementById('uploadIcon').style.display = 'grid';
-    document.getElementById('uploadTitle').textContent = 'Click to upload product image';
-    document.getElementById('uploadText').textContent = 'JPG, PNG or WEBP · Maximum 5MB';
+    document.getElementById('uploadTitle').textContent =
+        'Click to upload product image';
+    document.getElementById('uploadText').textContent =
+        'JPG, PNG or WEBP · Maximum 5MB';
     this.style.display = 'none';
 });
 /* SAVE PRODUCT */
@@ -1014,7 +1100,11 @@ function saveProduct(status) {
     const price = Number(sellingPrice.value);
     const comparePrice = document.getElementById('comparePrice').value;
     const stock = Number(document.getElementById('stockQuantity').value);
-    if (price < 0 || stock < 0 || (comparePrice !== '' && Number(comparePrice) < 0)) {
+    if (
+        price < 0 ||
+        stock < 0 ||
+        (comparePrice !== '' && Number(comparePrice) < 0)
+    ) {
         alert('Please enter valid product prices and stock quantities.');
         return;
     }
@@ -1034,11 +1124,14 @@ function saveProduct(status) {
     };
     /*
        FRONTEND PREVIEW ONLY.
-       The product is passed temporarily to products.html.
-       A backend and database will be needed for permanent storage.
+       Product data is temporarily passed to products.html.
+       A backend and database will be required for permanent storage.
     */
     try {
-        sessionStorage.setItem('vend9ja_new_product', JSON.stringify(product));
+        sessionStorage.setItem(
+            'vend9ja_new_product',
+            JSON.stringify(product)
+        );
         window.location.href = 'products.html?newProduct=1';
     } catch (error) {
         alert(
