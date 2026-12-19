@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vend9ja | Dashboard</title>
+<title>Vend9ja | Vendor Dashboard</title>
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root {
     --navy: #102A43;
-    --navy-light: #193B5B;
     --orange: #FF8A34;
-    --orange-dark: #F47A20;
-    --green: #42A66D;
-    --background: #F3F6F9;
     --white: #FFFFFF;
-    --text: #172B45;
-    --muted: #8492A6;
-    --border: #E3EAF0;
+    --grey: #F4F6F8;
+    --text: #243B53;
+    --muted: #8293A5;
+    --border: #E7ECF0;
+    --green: #159B68;
 }
 * {
     margin: 0;
@@ -24,7 +23,7 @@
 }
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
+    background: var(--grey);
     color: var(--text);
 }
 button, input {
@@ -32,26 +31,92 @@ button, input {
 }
 button {
     cursor: pointer;
-    border: none;
 }
-svg {
-    width: 21px;
-    height: 21px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 1.9;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
+.layout {
+    min-height: 100vh;
 }
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+}
+.logo-box {
+    width: 100%;
+    height: 72px;
+    background: white;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.menu-label {
+    color: #9FB3C8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 0 12px;
+    margin: 12px 0 10px;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #D9E2EC;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    transition: .2s;
+}
+.nav-link i {
+    width: 18px;
+    height: 18px;
+}
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,.12);
+    color: white;
+}
+.nav-link.active {
+    border-left: 3px solid var(--orange);
+}
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+/* MAIN AREA */
+.main {
+    margin-left: 250px;
+    min-height: 100vh;
+}
+/* TOP HEADER */
 .topbar {
-    height: 94px;
-    background: var(--white);
+    height: 75px;
+    background: white;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 30px;
+    padding: 0 35px;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -59,565 +124,456 @@ svg {
 .top-left {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 12px;
 }
-.menu-button {
-    background: transparent;
+.top-left h2 {
+    font-size: 18px;
     color: var(--navy);
-    display: flex;
-    align-items: center;
 }
-.menu-button svg {
-    width: 30px;
-    height: 30px;
-}
-.top-title h2 {
-    font-size: 25px;
-    font-weight: 750;
-}
-.top-title p {
+.top-left p {
+    font-size: 11px;
     color: var(--muted);
-    font-size: 14px;
-    margin-top: 6px;
+    margin-top: 4px;
 }
 .top-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
 }
-.top-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 15px;
-    background: #FFF2E8;
-    color: #D8752D;
+.icon-btn {
+    width: 39px;
+    height: 39px;
+    background: #F4F6F8;
+    border: 1px solid var(--border);
+    border-radius: 9px;
     display: grid;
     place-items: center;
+    color: var(--navy);
     position: relative;
 }
-.top-icon svg {
-    width: 25px;
-    height: 25px;
+.icon-btn i {
+    width: 18px;
 }
 .notification-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--orange);
+    border-radius: 50%;
     position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 10px;
-    height: 10px;
-    background: #E64F4F;
-    border-radius: 50%;
+    top: 7px;
+    right: 7px;
 }
-.user-avatar {
-    width: 48px;
-    height: 48px;
+.top-avatar {
+    width: 39px;
+    height: 39px;
     border-radius: 50%;
-    background: #FFF0E4;
-    color: var(--orange-dark);
-    font-weight: bold;
+    background: #E5EAF0;
     display: grid;
     place-items: center;
     overflow: hidden;
+    color: var(--navy);
+    font-weight: 700;
+    border: 1px solid var(--border);
 }
-.user-avatar img {
+.top-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.layout {
-    display: flex;
-    min-height: calc(100vh - 94px);
+/* CONTENT */
+.content {
+    padding: 25px 35px 45px;
+    max-width: 1500px;
+    margin: auto;
 }
-.sidebar {
-    width: 265px;
-    background: var(--navy);
-    color: #DCE6F0;
-    padding: 22px 18px;
-    position: fixed;
-    left: 0;
-    top: 94px;
-    bottom: 0;
-    overflow-y: auto;
-    z-index: 80;
-    transform: translateX(-100%);
-    transition: transform .25s ease;
-}
-.sidebar.open {
-    transform: translateX(0);
-}
-.logo-box {
-    background: #FFFFFF;
-    border-radius: 13px;
-    height: 86px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 9px 14px;
-    margin-bottom: 30px;
-    overflow: hidden;
-}
-.logo-box img {
-    display: block;
-    width: 100%;
-    max-width: 205px;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-}
-.sidebar-divider {
-    height: 1px;
-    background: rgba(255,255,255,.15);
-    margin-bottom: 27px;
-}
-.menu-heading {
-    color: #94A9BC;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin: 27px 12px 13px;
-}
-.menu-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 13px;
-    color: #DCE6F0;
-    text-decoration: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 5px;
-    transition: .2s;
-}
-.menu-item svg {
-    width: 22px;
-    height: 22px;
-}
-.menu-item:hover,
-.menu-item.active {
-    background: var(--orange);
-    color: white;
-}
-.menu-badge {
-    margin-left: auto;
-    background: #E84E43;
-    color: white;
-    border-radius: 20px;
-    padding: 4px 9px;
-    font-size: 12px;
-}
-.sidebar-overlay {
-    position: fixed;
-    inset: 94px 0 0;
-    background: rgba(0,0,0,.42);
-    z-index: 70;
-    display: none;
-}
-.sidebar-overlay.show {
-    display: block;
-}
-.main {
-    width: 100%;
-    padding: 32px;
-    max-width: 1600px;
-    margin: 0 auto;
-}
-.welcome-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-.welcome-row h1 {
-    font-size: clamp(23px, 3vw, 34px);
-    color: var(--navy);
-    font-weight: 750;
-}
-.welcome-row p {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 15px;
-}
-.date-button {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    width: 55px;
-    height: 55px;
-    display: grid;
-    place-items: center;
-    color: #68798D;
-}
-.date-button svg {
-    width: 24px;
-    height: 24px;
-}
-/* STORE PROFILE CARD */
-.store-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 27px;
-    box-shadow: 0 3px 12px rgba(16,42,67,.035);
-}
-.store-cover {
-    height: 190px;
-    background: linear-gradient(120deg, #102A43, #244F70, #FF9B55);
-    position: relative;
-    background-position: center;
-    background-size: cover;
-}
-.cover-edit {
-    position: absolute;
-    right: 17px;
-    top: 16px;
-    background: rgba(16,42,67,.82);
-    color: white;
-    padding: 10px 13px;
+/* STORE STATUS */
+.store-status {
+    background: #E8F7F0;
+    border: 1px solid #C9EBDD;
+    color: #137A50;
+    padding: 11px 15px;
     border-radius: 9px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
     font-size: 12px;
-    font-weight: 600;
 }
-.cover-edit svg {
-    width: 16px;
-    height: 16px;
-}
-.store-info {
-    padding: 0 25px 22px;
+.status-left {
     display: flex;
-    align-items: flex-end;
-    gap: 17px;
+    align-items: center;
+    gap: 9px;
+}
+.store-status i {
+    width: 17px;
+}
+.store-status a {
+    color: #137A50;
+    font-weight: 700;
+    text-decoration: none;
+}
+/* COMPACT TIKTOK-STYLE PROFILE */
+.vendor-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+.vendor-banner {
+    height: 88px;
+    background:
+        linear-gradient(110deg, rgba(16,42,67,.96), rgba(25,75,105,.75)),
+        linear-gradient(45deg, #102A43, #35627D);
+    background-size: cover;
+    background-position: center;
     position: relative;
 }
-.store-photo-wrap {
-    width: 105px;
-    height: 105px;
-    margin-top: -48px;
+.banner-edit {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(255,255,255,.92);
+    color: var(--navy);
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+.banner-edit i {
+    width: 13px;
+    height: 13px;
+}
+.profile-row {
+    display: flex;
+    align-items: center;
+    padding: 0 20px 13px;
+    min-height: 82px;
+    position: relative;
+}
+.profile-photo-wrap {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 4px solid white;
+    background: #E7ECF0;
+    margin-top: -39px;
     position: relative;
     flex-shrink: 0;
-}
-.store-photo {
-    width: 105px;
-    height: 105px;
-    border: 5px solid white;
-    border-radius: 18px;
-    background: #FFF0E4;
-    color: var(--orange-dark);
-    display: grid;
-    place-items: center;
     overflow: hidden;
-    font-size: 27px;
-    font-weight: bold;
 }
-.store-photo img {
+.profile-photo-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: none;
 }
-.photo-edit {
+.profile-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+}
+.profile-edit {
     position: absolute;
-    right: -5px;
-    bottom: -4px;
-    width: 32px;
-    height: 32px;
+    bottom: 3px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
     background: var(--orange);
     color: white;
-    border: 3px solid white;
+    border: 2px solid white;
     border-radius: 50%;
     display: grid;
     place-items: center;
+    z-index: 2;
 }
-.photo-edit svg {
+.profile-edit i {
+    width: 12px;
+    height: 12px;
+}
+.profile-details {
+    padding-left: 12px;
+    padding-top: 8px;
+    min-width: 0;
+    flex: 1;
+}
+.profile-details h2 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 5px;
+    font-weight: 800;
+}
+.profile-details p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 12px;
+}
+.edit-profile-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--navy);
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.edit-profile-btn i {
     width: 14px;
     height: 14px;
 }
-.store-details {
-    flex: 1;
-    min-width: 0;
-    padding-top: 12px;
-}
-.store-details h2 {
-    font-size: 21px;
-    color: var(--navy);
-}
-.store-details p {
-    color: var(--muted);
-    margin-top: 6px;
-    font-size: 13px;
-}
-.store-link-text {
-    display: inline-block;
-    margin-top: 9px;
-    color: #D8752D;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-}
-.edit-profile {
-    background: #FFF1E6;
-    color: #C96B28;
-    padding: 11px 15px;
-    border-radius: 10px;
-    font-weight: 650;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-bottom: 3px;
-}
-.edit-profile svg {
-    width: 16px;
-    height: 16px;
-}
-/* ANALYTICS */
-.section-title {
+/* SECTION HEADINGS */
+.section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 28px 0 15px;
+    margin-bottom: 14px;
 }
-.section-title h2 {
-    font-size: 21px;
+.section-heading h3 {
     color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
 }
-.section-title p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 5px;
+.section-heading a {
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--orange);
+    font-weight: 700;
 }
-.period-select {
-    border: 1px solid var(--border);
-    background: white;
-    padding: 10px 12px;
-    border-radius: 9px;
-    color: #68798D;
-    outline: none;
-}
+/* ANALYTICS */
 .analytics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 14px;
+    margin-bottom: 28px;
 }
-.metric-card {
+.analytics-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 20px;
-    min-height: 158px;
+    border-radius: 11px;
+    padding: 17px;
+    min-width: 0;
 }
-.metric-top {
+.analytics-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    margin-bottom: 14px;
 }
-.metric-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 13px;
+.analytics-icon {
+    width: 35px;
+    height: 35px;
     display: grid;
     place-items: center;
-}
-.metric-icon svg {
-    width: 23px;
-    height: 23px;
-}
-.icon-orange {
-    background: #FFF0E5;
-    color: var(--orange);
-}
-.icon-green {
-    background: #EAF6EF;
-    color: #45A76E;
-}
-.icon-blue {
-    background: #EAF1FF;
-    color: #5689E7;
-}
-.icon-purple {
-    background: #F1EAFF;
-    color: #8661CB;
-}
-.metric-label {
-    color: var(--muted);
-    font-size: 12px;
-    text-align: right;
-}
-.metric-number {
-    margin-top: 20px;
-    font-size: 27px;
-    font-weight: 750;
+    border-radius: 9px;
+    background: #EAF0F7;
     color: var(--navy);
 }
-.metric-caption {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 7px;
+.analytics-icon.orange {
+    background: #FFF0E5;
+    color: #E87922;
 }
-.metric-growth {
+.analytics-icon.green {
+    background: #E8F7F0;
+    color: #159B68;
+}
+.analytics-icon.purple {
+    background: #F1ECFF;
+    color: #7654C5;
+}
+.analytics-icon i {
+    width: 18px;
+}
+.analytics-change {
+    font-size: 10px;
     color: var(--green);
-    font-weight: bold;
+    font-weight: 700;
+}
+.analytics-card h2 {
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+.analytics-card p {
+    color: var(--muted);
+    font-size: 11px;
 }
 /* QUICK ACTIONS */
 .quick-section {
-    margin-top: 31px;
-}
-.quick-section h2 {
-    font-size: 21px;
-    color: var(--navy);
-    margin-bottom: 15px;
+    margin-bottom: 28px;
 }
 .quick-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+    gap: 13px;
 }
 .quick-card {
-    min-height: 112px;
-    border-radius: 15px;
     background: white;
     border: 1px solid var(--border);
-    padding: 18px;
-    text-decoration: none;
-    color: var(--navy);
+    border-radius: 10px;
+    padding: 17px;
     display: flex;
     align-items: center;
     gap: 13px;
+    text-decoration: none;
     transition: .2s;
+    min-width: 0;
 }
 .quick-card:hover {
     border-color: var(--orange);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(16,42,67,.07);
+    box-shadow: 0 5px 15px rgba(16,42,67,.05);
 }
 .quick-icon {
-    width: 48px;
-    height: 48px;
+    width: 39px;
+    height: 39px;
     flex-shrink: 0;
-    background: #FFF0E5;
-    color: var(--orange-dark);
-    border-radius: 13px;
     display: grid;
     place-items: center;
+    background: #FFF0E5;
+    color: #E87922;
+    border-radius: 9px;
 }
-.quick-card:nth-child(2) .quick-icon {
-    background: #EAF6EF;
+.quick-icon.blue {
+    background: #EAF0F7;
+    color: var(--navy);
+}
+.quick-icon.green {
+    background: #E8F7F0;
     color: var(--green);
 }
-.quick-card:nth-child(3) .quick-icon {
-    background: #EAF1FF;
-    color: #5689E7;
+.quick-icon i {
+    width: 19px;
 }
-.quick-card:nth-child(4) .quick-icon {
-    background: #F1EAFF;
-    color: #8661CB;
+.quick-card h4 {
+    font-size: 12px;
+    color: var(--navy);
+    margin-bottom: 4px;
 }
-.quick-icon svg {
-    width: 23px;
-    height: 23px;
-}
-.quick-card strong {
-    display: block;
-    font-size: 14px;
-}
-.quick-card small {
-    display: block;
+.quick-card p {
+    font-size: 10px;
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 6px;
+    line-height: 1.4;
 }
 /* RECENT ORDERS */
-.orders-section {
-    margin-top: 32px;
-}
-.orders-box {
+.orders-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 17px;
+    border-radius: 11px;
     overflow: hidden;
 }
-.orders-heading {
-    padding: 20px;
+.orders-header {
+    padding: 17px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
 }
-.orders-heading h2 {
-    font-size: 19px;
+.orders-header h3 {
+    font-size: 15px;
+    color: var(--navy);
 }
-.view-all {
-    color: #D8752D;
+.orders-header a {
+    color: var(--orange);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
 }
-.order-table {
+.table-wrap {
+    overflow-x: auto;
+}
+table {
     width: 100%;
     border-collapse: collapse;
+    min-width: 600px;
 }
-.order-table th,
-.order-table td {
+th, td {
+    padding: 15px 20px;
     text-align: left;
-    padding: 16px 20px;
-    border-bottom: 1px solid #EEF1F4;
-    font-size: 13px;
-    white-space: nowrap;
+    border-bottom: 1px solid #F0F2F4;
+    font-size: 11px;
 }
-.order-table th {
+th {
     color: var(--muted);
     background: #FAFBFC;
-    font-weight: 600;
+    font-weight: 700;
 }
-.order-table td {
-    color: #34465B;
+td {
+    color: var(--text);
 }
-.order-status {
+.order-id {
+    color: var(--navy);
+    font-weight: 800;
+}
+.status {
     display: inline-block;
+    padding: 6px 9px;
     border-radius: 20px;
-    padding: 6px 10px;
-    font-size: 11px;
-    font-weight: 650;
+    font-size: 10px;
+    font-weight: 700;
 }
-.status-pending {
-    background: #FFF4DF;
-    color: #B77B1B;
+.status.pending {
+    color: #B66A12;
+    background: #FFF5E6;
 }
-.status-completed {
-    background: #E9F6EF;
-    color: #318858;
+.status.completed {
+    color: #138452;
+    background: #E8F7F0;
+}
+.status.processing {
+    color: #365DAB;
+    background: #EBF1FF;
 }
 .empty-orders {
-    padding: 35px 20px;
     text-align: center;
+    padding: 35px 15px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
-/* EDIT PROFILE MODAL */
-.modal-backdrop {
+/* MOBILE MENU */
+.mobile-menu {
     display: none;
+    border: none;
+    background: transparent;
+    color: var(--navy);
+}
+/* PROFILE EDIT MODAL */
+.modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 150;
     background: rgba(10,25,40,.55);
+    display: none;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 15px;
+    z-index: 500;
 }
-.modal-backdrop.show {
+.modal-overlay.show {
     display: flex;
 }
 .modal {
     background: white;
+    border-radius: 13px;
+    padding: 24px;
     width: 100%;
-    max-width: 480px;
-    border-radius: 18px;
-    padding: 25px;
+    max-width: 430px;
     max-height: 90vh;
     overflow-y: auto;
 }
@@ -625,681 +581,561 @@ svg {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
-.modal-header h2 {
-    font-size: 21px;
+.modal-header h3 {
     color: var(--navy);
+    font-size: 17px;
 }
 .close-modal {
-    background: #F1F4F7;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    color: var(--navy);
+    background: #F2F4F6;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
     display: grid;
     place-items: center;
 }
 .form-group {
-    margin-bottom: 17px;
+    margin-bottom: 15px;
 }
 .form-group label {
     display: block;
-    font-size: 13px;
-    font-weight: 650;
-    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
 }
 .form-group input {
     width: 100%;
-    border: 1px solid #DCE4EC;
-    border-radius: 10px;
-    padding: 13px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
     outline: none;
-    font-size: 16px;
+    font-size: 14px;
 }
 .form-group input:focus {
     border-color: var(--orange);
 }
-.save-button {
+.save-btn {
     width: 100%;
-    background: var(--orange);
-    color: white;
-    padding: 14px;
-    border-radius: 10px;
-    font-weight: 700;
-    margin-top: 5px;
-}
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
+    border: none;
     background: var(--navy);
     color: white;
-    padding: 13px 20px;
-    border-radius: 10px;
-    z-index: 200;
-    font-size: 13px;
-    transition: .25s;
-    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12px;
 }
-.toast.show {
-    transform: translateX(-50%) translateY(0);
+/* RESPONSIVE */
+@media(max-width:1100px) {
+    .analytics-grid,
+    .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .content {
+        padding: 22px;
+    }
+    .topbar {
+        padding: 0 22px;
+    }
 }
-.hidden-input {
-    display: none;
-}
-@media (min-width: 1100px) {
+@media(max-width:760px) {
     .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+    .sidebar.open {
         transform: translateX(0);
     }
-    .sidebar-overlay {
-        display: none !important;
-    }
     .main {
-        margin-left: 265px;
-        width: calc(100% - 265px);
+        margin-left: 0;
     }
-    .menu-button {
-        display: none;
+    .mobile-menu {
+        display: block;
     }
-}
-@media (max-width: 900px) {
-    .analytics-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .main {
-        padding: 25px 20px;
-    }
-}
-@media (max-width: 600px) {
     .topbar {
-        height: 78px;
-        padding: 0 17px;
+        height: 65px;
+        padding: 0 15px;
     }
-    .top-left {
-        gap: 13px;
+    .top-left h2 {
+        font-size: 15px;
     }
-    .top-title h2 {
-        font-size: 21px;
-    }
-    .top-title p {
-        font-size: 11px;
-    }
-    .top-actions {
-        gap: 10px;
-    }
-    .top-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-    }
-    .top-icon svg {
-        width: 21px;
-        height: 21px;
-    }
-    .user-avatar {
-        width: 40px;
-        height: 40px;
-    }
-    .sidebar {
-        top: 78px;
-        width: min(290px, 84vw);
-    }
-    .sidebar-overlay {
-        inset: 78px 0 0;
-    }
-    .main {
-        padding: 23px 15px;
-    }
-    .welcome-row h1 {
-        font-size: 24px;
-    }
-    .welcome-row p {
-        font-size: 13px;
-        line-height: 1.5;
-    }
-    .date-button {
-        width: 45px;
-        height: 45px;
-    }
-    .store-cover {
-        height: 150px;
-    }
-    .store-info {
-        padding: 0 15px 19px;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-    .store-photo-wrap {
-        width: 82px;
-        height: 82px;
-        margin-top: -36px;
-    }
-    .store-photo {
-        width: 82px;
-        height: 82px;
-        border-radius: 15px;
-    }
-    .store-details {
-        padding-top: 10px;
-    }
-    .store-details h2 {
-        font-size: 17px;
-    }
-    .store-details p {
-        font-size: 11px;
-    }
-    .edit-profile {
-        margin-left: auto;
-        margin-top: 10px;
-    }
-    .analytics-grid {
-        gap: 11px;
-    }
-    .metric-card {
-        padding: 15px;
-        min-height: 143px;
-    }
-    .metric-number {
-        font-size: 23px;
-    }
-    .metric-label {
+    .top-left p {
         font-size: 10px;
     }
-    .metric-icon {
-        width: 39px;
-        height: 39px;
+    .content {
+        padding: 16px 13px 35px;
     }
-    .quick-grid {
+    .vendor-banner {
+        height: 72px;
+    }
+    .profile-row {
+        padding: 0 12px 12px;
+        min-height: 72px;
+    }
+    .profile-photo-wrap {
+        width: 65px;
+        height: 65px;
+        margin-top: -33px;
+    }
+    .profile-details {
+        padding-left: 8px;
+        padding-top: 7px;
+    }
+    .profile-details h2 {
+        font-size: 14px;
+    }
+    .profile-details p {
+        font-size: 10px;
+    }
+    .profile-actions {
+        margin-left: 5px;
+    }
+    .edit-profile-btn {
+        padding: 8px;
+        font-size: 0;
+    }
+    .edit-profile-btn i {
+        width: 15px;
+        height: 15px;
+    }
+    .analytics-grid {
         gap: 10px;
     }
-    .quick-card {
+    .analytics-card {
         padding: 13px;
-        min-height: 94px;
+    }
+    .analytics-card h2 {
+        font-size: 19px;
+    }
+    .quick-grid {
+        gap: 9px;
+    }
+    .quick-card {
+        padding: 12px;
         gap: 9px;
     }
     .quick-icon {
-        width: 39px;
-        height: 39px;
+        width: 34px;
+        height: 34px;
     }
-    .quick-card strong {
-        font-size: 12px;
+    .quick-card h4 {
+        font-size: 11px;
     }
-    .quick-card small {
+    .quick-card p {
+        font-size: 9px;
+    }
+    .store-status {
         font-size: 10px;
-    }
-    .orders-box {
-        overflow-x: auto;
-    }
-    .order-table {
-        min-width: 580px;
+        align-items: flex-start;
     }
 }
-@media (max-width: 360px) {
+@media(max-width:390px) {
+    .analytics-card h2 {
+        font-size: 17px;
+    }
+    .analytics-card p {
+        font-size: 10px;
+    }
+    .profile-details p {
+        font-size: 9px;
+    }
     .top-actions {
-        gap: 7px;
+        gap: 6px;
     }
-    .top-title h2 {
-        font-size: 18px;
-    }
-    .quick-card {
-        flex-direction: column;
-        align-items: flex-start;
+    .icon-btn,
+    .top-avatar {
+        width: 34px;
+        height: 34px;
     }
 }
 </style>
 </head>
 <body>
-<header class="topbar">
-    <div class="top-left">
-        <button class="menu-button" id="menuButton" aria-label="Open menu">
-            <svg viewBox="0 0 24 24">
-                <path d="M3 6h18M3 12h18M3 18h18"/>
-            </svg>
-        </button>
-    <div class="top-title">
-        <h2>Dashboard</h2>
-        <p>Your business control centre</p>
-    </div>
-</div>
-<div class="top-actions">
-    <button class="top-icon" onclick="showToast('Your store link will be available when your store is connected.')" aria-label="Share store">
-        <svg viewBox="0 0 24 24">
-            <path d="M14 3h7v7"/>
-            <path d="M10 14 21 3"/>
-            <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
-        </svg>
-    </button>
-    <button class="top-icon" onclick="showToast('You have no new notifications.')" aria-label="Notifications" style="background:white;color:var(--navy)">
-        <svg viewBox="0 0 24 24">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-            <path d="M10 21h4"/>
-        </svg>
-        <span class="notification-dot"></span>
-    </button>
-    <div class="user-avatar" id="headerAvatar">FH</div>
-</div>
-</header>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="layout">
+<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-<!-- WHITE LOGO AREA: keep the Vend9ja logo on white -->
-<div class="logo-box">
-    <img src="logo.PNG" alt="Vend9ja Logo">
-</div>
-<div class="sidebar-divider"></div>
-<div class="menu-heading">MAIN MENU</div>
-<a href="dashboard.html" class="menu-item active">
-    <svg viewBox="0 0 24 24">
-        <rect x="3" y="3" width="8" height="8" rx="1"/>
-        <rect x="13" y="3" width="8" height="8" rx="1"/>
-        <rect x="3" y="13" width="8" height="8" rx="1"/>
-        <rect x="13" y="13" width="8" height="8" rx="1"/>
-    </svg>
-    Dashboard
-</a>
-<a href="orders.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="M5 8h14l1 13H4L5 8Z"/>
-        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-    </svg>
-    Orders
-    <span class="menu-badge">3</span>
-</a>
-<a href="products.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
-        <path d="M3 7v10l9 5 9-5V7"/>
-        <path d="M12 12v10"/>
-    </svg>
-    Products
-</a>
-<a href="customers.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-        <circle cx="9" cy="7" r="4"/>
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-    </svg>
-    Customers
-</a>
-<div class="menu-heading">BUSINESS</div>
-<a href="analytics.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="M3 3v18h18"/>
-        <path d="m7 14 4-4 4 3 6-8"/>
-    </svg>
-    Analytics
-</a>
-<a href="payments.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <rect x="2" y="5" width="20" height="15" rx="2"/>
-        <path d="M2 10h20M6 15h4"/>
-    </svg>
-    Payments &amp; Settlements
-</a>
-<a href="marketing.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="m3 11 18-5v12L3 13v-2Z"/>
-        <path d="M11 14v7M7 13l2 7"/>
-        <path d="M21 9a3 3 0 0 1 0 6"/>
-    </svg>
-    Marketing
-</a>
-<div class="menu-heading">STORE MANAGEMENT</div>
-<a href="my-store.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <path d="M3 10h18l-2-7H5l-2 7Z"/>
-        <path d="M5 10v11h14V10M9 21v-7h6v7"/>
-    </svg>
-    My Store
-</a>
-<a href="store-settings.html" class="menu-item">
-    <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/>
-    </svg>
-    Store Settings
-</a>
+    <div class="logo-box">
+        <img src="logo.PNG" alt="Vend9ja Logo">
+    </div>
+    <div class="menu-label">MAIN MENU</div>
+    <a href="dashboard.html" class="nav-link active">
+        <i data-lucide="layout-dashboard"></i>
+        Dashboard
+    </a>
+    <a href="products.html" class="nav-link">
+        <i data-lucide="package"></i>
+        Products
+    </a>
+    <a href="categories.html" class="nav-link">
+        <i data-lucide="layers"></i>
+        Categories
+    </a>
+    <a href="orders.html" class="nav-link">
+        <i data-lucide="shopping-bag"></i>
+        Orders
+    </a>
+    <a href="customers.html" class="nav-link">
+        <i data-lucide="users"></i>
+        Customers
+    </a>
+    <div class="menu-label">STORE MANAGEMENT</div>
+    <a href="store-design.html" class="nav-link">
+        <i data-lucide="palette"></i>
+        Store Design
+    </a>
+    <a href="store-link.html" class="nav-link">
+        <i data-lucide="globe"></i>
+        Store Link & Domain
+    </a>
+    <a href="marketing.html" class="nav-link">
+        <i data-lucide="megaphone"></i>
+        Marketing
+    </a>
+    <a href="discounts.html" class="nav-link">
+        <i data-lucide="tag"></i>
+        Discounts
+    </a>
+    <div class="menu-label">BUSINESS</div>
+    <a href="analytics.html" class="nav-link">
+        <i data-lucide="chart-no-axes-combined"></i>
+        Analytics
+    </a>
+    <a href="payments.html" class="nav-link">
+        <i data-lucide="credit-card"></i>
+        Payments
+    </a>
+    <a href="settings.html" class="nav-link">
+        <i data-lucide="settings"></i>
+        Settings
+    </a>
+    <div class="sidebar-bottom">
+        <a href="help.html" class="nav-link">
+            <i data-lucide="circle-help"></i>
+            Help & Support
+        </a>
+        <a href="login.html" class="nav-link">
+            <i data-lucide="log-out"></i>
+            Log Out
+        </a>
+    </div>
 </aside>
+<!-- MAIN -->
 <main class="main">
-<section class="welcome-row">
-    <div>
-        <h1 id="welcomeHeading">Welcome back, FashionHub!</h1>
-        <p>Here's an overview of your business.</p>
-    </div>
-    <button class="date-button" aria-label="Calendar">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="16" rx="2"/>
-            <path d="M16 3v4M8 3v4M3 10h18"/>
-        </svg>
-    </button>
-</section>
-<!-- VENDOR STORE PROFILE CARD -->
-<section class="store-card">
-    <div class="store-cover" id="storeCover">
-        <button class="cover-edit" onclick="document.getElementById('bannerInput').click()">
-            <svg viewBox="0 0 24 24">
-                <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
-            </svg>
-            Change banner
-        </button>
-    </div>
-    <div class="store-info">
-        <div class="store-photo-wrap">
-            <div class="store-photo" id="storePhoto">FH</div>
-            <button class="photo-edit" onclick="document.getElementById('photoInput').click()" aria-label="Change profile photo">
-                <svg viewBox="0 0 24 24">
-                    <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
-                </svg>
+    <!-- TOP HEADER -->
+    <header class="topbar">
+        <div class="top-left">
+            <button class="mobile-menu" onclick="toggleSidebar()">
+                <i data-lucide="menu"></i>
             </button>
-        </div>
-        <div class="store-details">
-            <h2 id="storeName">FashionHub</h2>
-            <p id="storeDescription">Your online store • Fashion &amp; Clothing</p>
-            <a class="store-link-text" href="store-link.html">View store address</a>
-        </div>
-        <button class="edit-profile" onclick="openEditModal()">
-            <svg viewBox="0 0 24 24">
-                <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
-            </svg>
-            Edit profile
-        </button>
-    </div>
-</section>
-<input type="file" id="photoInput" class="hidden-input" accept="image/*">
-<input type="file" id="bannerInput" class="hidden-input" accept="image/*">
-<!-- ANALYTICS -->
-<section>
-    <div class="section-title">
-        <div>
-            <h2>Business Analytics</h2>
-            <p>See how your store is performing.</p>
-        </div>
-        <select class="period-select" id="analyticsPeriod">
-            <option>This month</option>
-            <option>This week</option>
-            <option>Today</option>
-            <option>This year</option>
-        </select>
-    </div>
-    <div class="analytics-grid">
-        <div class="metric-card">
-            <div class="metric-top">
-                <div class="metric-icon icon-orange">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 8h14l1 13H4L5 8Z"/>
-                        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-                    </svg>
-                </div>
-                <span class="metric-label">This month</span>
-            </div>
-            <div class="metric-number">248</div>
-            <div class="metric-caption"><span class="metric-growth">+12%</span> Total orders</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-top">
-                <div class="metric-icon icon-green">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M3 3v18h18"/>
-                        <path d="m7 14 4-4 4 3 6-8"/>
-                    </svg>
-                </div>
-                <span class="metric-label">This month</span>
-            </div>
-            <div class="metric-number">₦850K</div>
-            <div class="metric-caption"><span class="metric-growth">+18%</span> Total sales</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-top">
-                <div class="metric-icon icon-blue">
-                    <svg viewBox="0 0 24 24">
-                        <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
-                        <path d="M3 7v10l9 5 9-5V7M12 12v10"/>
-                    </svg>
-                </div>
-                <span class="metric-label">All products</span>
-            </div>
-            <div class="metric-number">126</div>
-            <div class="metric-caption">Products listed</div>
-        </div>
-        <div class="metric-card">
-            <div class="metric-top">
-                <div class="metric-icon icon-purple">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                </div>
-                <span class="metric-label">All customers</span>
-            </div>
-            <div class="metric-number">340</div>
-            <div class="metric-caption">Customer accounts</div>
-        </div>
-    </div>
-</section>
-<!-- QUICK ACTIONS -->
-<section class="quick-section">
-    <h2>Quick Actions</h2>
-    <div class="quick-grid">
-        <a href="add-product.html" class="quick-card">
-            <div class="quick-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14"/>
-                </svg>
-            </div>
             <div>
-                <strong>Add Product</strong>
-                <small>List a new product</small>
+                <h2>Dashboard</h2>
+                <p>Welcome back to your business.</p>
             </div>
-        </a>
-        <a href="orders.html" class="quick-card">
-            <div class="quick-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M5 8h14l1 13H4L5 8Z"/>
-                    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-                </svg>
-            </div>
-            <div>
-                <strong>Manage Orders</strong>
-                <small>View customer orders</small>
-            </div>
-        </a>
-        <a href="marketing.html" class="quick-card">
-            <div class="quick-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="m3 11 18-5v12L3 13v-2Z"/>
-                    <path d="M11 14v7M7 13l2 7"/>
-                </svg>
-            </div>
-            <div>
-                <strong>Promote Store</strong>
-                <small>Reach more customers</small>
-            </div>
-        </a>
-        <a href="customers.html" class="quick-card">
-            <div class="quick-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                </svg>
-            </div>
-            <div>
-                <strong>Customers</strong>
-                <small>View your customers</small>
-            </div>
-        </a>
-    </div>
-</section>
-<!-- RECENT ORDERS -->
-<section class="orders-section">
-    <div class="orders-box">
-        <div class="orders-heading">
-            <h2>Recent Orders</h2>
-            <a href="orders.html" class="view-all">View all orders →</a>
         </div>
-        <table class="order-table">
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer</th>
-                    <th>Date</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>#VN1024</td>
-                    <td>Amaka Johnson</td>
-                    <td>Today</td>
-                    <td>₦35,000</td>
-                    <td><span class="order-status status-pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>#VN1023</td>
-                    <td>Daniel Okafor</td>
-                    <td>Yesterday</td>
-                    <td>₦18,500</td>
-                    <td><span class="order-status status-completed">Completed</span></td>
-                </tr>
-                <tr>
-                    <td>#VN1022</td>
-                    <td>Fatima Bello</td>
-                    <td>Yesterday</td>
-                    <td>₦42,000</td>
-                    <td><span class="order-status status-pending">Pending</span></td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="top-actions">
+            <button class="icon-btn" onclick="shareStore()" title="Share store">
+                <i data-lucide="share-2"></i>
+            </button>
+            <button class="icon-btn" title="Notifications" onclick="showMessage('Notifications will be available when your backend is connected.')">
+                <i data-lucide="bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+            <div class="top-avatar" id="topAvatar">
+                V
+            </div>
+        </div>
+    </header>
+    <div class="content">
+        <!-- STORE STATUS -->
+        <div class="store-status">
+            <div class="status-left">
+                <i data-lucide="check-circle"></i>
+                <span>Your store profile is ready to be customised.</span>
+            </div>
+            <a href="store-link.html">View Store</a>
+        </div>
+        <!-- COMPACT PROFILE CARD -->
+        <section class="vendor-card">
+            <div class="vendor-banner" id="vendorBanner">
+                <button class="banner-edit" onclick="document.getElementById('bannerInput').click()">
+                    <i data-lucide="camera"></i>
+                    Edit Banner
+                </button>
+                <input type="file" id="bannerInput" accept="image/*" hidden>
+            </div>
+            <div class="profile-row">
+                <div class="profile-photo-wrap">
+                    <div class="profile-placeholder" id="profilePlaceholder">
+                        V
+                    </div>
+                    <img id="profilePhoto" alt="Store profile photo">
+                    <button class="profile-edit" onclick="document.getElementById('profileInput').click()" title="Change profile photo">
+                        <i data-lucide="camera"></i>
+                    </button>
+                    <input type="file" id="profileInput" accept="image/*" hidden>
+                </div>
+                <div class="profile-details">
+                    <h2 id="storeName">Your Store Name</h2>
+                    <p id="storeDescription">Welcome to your Vend9ja store.</p>
+                </div>
+                <div class="profile-actions">
+                    <button class="edit-profile-btn" onclick="openProfileModal()">
+                        <i data-lucide="edit-3"></i>
+                        Edit Profile
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- ANALYTICS -->
+        <section>
+            <div class="section-heading">
+                <h3>Store Analytics</h3>
+                <a href="analytics.html">View Details →</a>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-top">
+                        <div class="analytics-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                        <span class="analytics-change">Today</span>
+                    </div>
+                    <h2>₦0.00</h2>
+                    <p>Total Sales</p>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-top">
+                        <div class="analytics-icon orange">
+                            <i data-lucide="shopping-cart"></i>
+                        </div>
+                        <span class="analytics-change">Today</span>
+                    </div>
+                    <h2>0</h2>
+                    <p>Total Orders</p>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-top">
+                        <div class="analytics-icon green">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <span class="analytics-change">All time</span>
+                    </div>
+                    <h2>0</h2>
+                    <p>Total Customers</p>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-top">
+                        <div class="analytics-icon purple">
+                            <i data-lucide="eye"></i>
+                        </div>
+                        <span class="analytics-change">All time</span>
+                    </div>
+                    <h2>0</h2>
+                    <p>Store Visitors</p>
+                </div>
+            </div>
+        </section>
+        <!-- QUICK ACTIONS -->
+        <section class="quick-section">
+            <div class="section-heading">
+                <h3>Quick Actions</h3>
+                <span style="font-size:10px;color:#8293A5;">Manage your store easily</span>
+            </div>
+            <div class="quick-grid">
+                <a href="add-product.html" class="quick-card">
+                    <div class="quick-icon">
+                        <i data-lucide="plus"></i>
+                    </div>
+                    <div>
+                        <h4>Add Product</h4>
+                        <p>Upload a new product</p>
+                    </div>
+                </a>
+                <a href="orders.html" class="quick-card">
+                    <div class="quick-icon blue">
+                        <i data-lucide="shopping-bag"></i>
+                    </div>
+                    <div>
+                        <h4>Manage Orders</h4>
+                        <p>Check customer orders</p>
+                    </div>
+                </a>
+                <a href="store-design.html" class="quick-card">
+                    <div class="quick-icon green">
+                        <i data-lucide="palette"></i>
+                    </div>
+                    <div>
+                        <h4>Customise Store</h4>
+                        <p>Change your store look</p>
+                    </div>
+                </a>
+                <a href="store-link.html" class="quick-card">
+                    <div class="quick-icon">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <div>
+                        <h4>Store Link</h4>
+                        <p>Share your online store</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <!-- RECENT ORDERS -->
+        <section>
+            <div class="section-heading">
+                <h3>Recent Orders</h3>
+                <a href="orders.html">View All Orders →</a>
+            </div>
+            <div class="orders-card">
+                <div class="orders-header">
+                    <h3>Latest Transactions</h3>
+                    <a href="orders.html">Manage Orders</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody">
+                            <tr>
+                                <td colspan="5" class="empty-orders">
+                                    <i data-lucide="shopping-bag" style="width:25px;margin-bottom:8px;"></i>
+                                    <br>
+                                    No orders yet. Your customer orders will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
     </div>
-</section>
 </main>
+</div>
 <!-- EDIT PROFILE MODAL -->
-<div class="modal-backdrop" id="editModal">
+<div class="modal-overlay" id="profileModal">
     <div class="modal">
         <div class="modal-header">
-            <h2>Edit store profile</h2>
-            <button class="close-modal" onclick="closeEditModal()" aria-label="Close">
-                <svg viewBox="0 0 24 24">
-                    <path d="m18 6-12 12M6 6l12 12"/>
-                </svg>
+            <h3>Edit Store Profile</h3>
+            <button class="close-modal" onclick="closeProfileModal()">
+                <i data-lucide="x"></i>
             </button>
         </div>
-    <form id="profileForm">
-        <div class="form-group">
-            <label for="editName">Business / Store name</label>
-            <input id="editName" type="text" placeholder="Enter your store name" required>
-        </div>
-        <div class="form-group">
-            <label for="editDescription">Store description</label>
-            <input id="editDescription" type="text" placeholder="Describe your business">
-        </div>
-        <div class="form-group">
-            <label>Profile photo</label>
-            <button type="button" class="save-button" style="background:var(--navy)" onclick="document.getElementById('photoInput').click()">
-                Change profile photo
-            </button>
-        </div>
-        <div class="form-group">
-            <label>Store banner</label>
-            <button type="button" class="save-button" style="background:var(--navy)" onclick="document.getElementById('bannerInput').click()">
-                Change store banner
-            </button>
-        </div>
-        <button type="submit" class="save-button">Save profile changes</button>
-    </form>
+        <form id="profileForm">
+            <div class="form-group">
+                <label>Store Name</label>
+                <input type="text" id="editStoreName" placeholder="Enter your store name">
+            </div>
+            <div class="form-group">
+                <label>Business Description</label>
+                <input type="text" id="editDescription" placeholder="What does your business sell?">
+            </div>
+            <button type="submit" class="save-btn">Save Changes</button>
+        </form>
+    </div>
 </div>
-</div>
-<div class="toast" id="toast"></div>
 <script>
-const menuButton = document.getElementById("menuButton");
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("sidebarOverlay");
-menuButton.addEventListener("click", () => {
-    sidebar.classList.toggle("open");
-    overlay.classList.toggle("show");
-});
-overlay.addEventListener("click", closeSidebar);
-function closeSidebar() {
-    sidebar.classList.remove("open");
-    overlay.classList.remove("show");
+lucide.createIcons();
+/* MOBILE SIDEBAR */
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
 }
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2800);
+/* PROFILE MODAL */
+function openProfileModal() {
+    document.getElementById('editStoreName').value =
+        document.getElementById('storeName').textContent;
+    document.getElementById('editDescription').value =
+        document.getElementById('storeDescription').textContent;
+    document.getElementById('profileModal').classList.add('show');
 }
-function openEditModal() {
-    document.getElementById("editName").value =
-        document.getElementById("storeName").textContent;
-    document.getElementById("editDescription").value =
-        document.getElementById("storeDescription").textContent;
-    document.getElementById("editModal").classList.add("show");
+function closeProfileModal() {
+    document.getElementById('profileModal').classList.remove('show');
 }
-function closeEditModal() {
-    document.getElementById("editModal").classList.remove("show");
-}
-document.getElementById("profileForm").addEventListener("submit", function(e) {
+document.getElementById('profileForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    const name = document.getElementById("editName").value.trim();
-    const description = document.getElementById("editDescription").value.trim();
-    if (!name) return;
-    document.getElementById("storeName").textContent = name;
-    document.getElementById("storeDescription").textContent =
-        description || "Your online store";
-    document.getElementById("welcomeHeading").textContent =
-        "Welcome back, " + name + "!";
-    const initials = name.substring(0, 2).toUpperCase();
-    if (!document.querySelector("#storePhoto img")) {
-        document.getElementById("storePhoto").textContent = initials;
+    const name = document.getElementById('editStoreName').value.trim();
+    const description = document.getElementById('editDescription').value.trim();
+    if (!name) {
+        showMessage('Please enter your store name.');
+        return;
     }
-    if (!document.querySelector("#headerAvatar img")) {
-        document.getElementById("headerAvatar").textContent = initials;
-    }
-    closeEditModal();
-    showToast("Profile preview updated. Connect your backend to save changes permanently.");
+    document.getElementById('storeName').textContent = name;
+    document.getElementById('storeDescription').textContent =
+        description || 'Welcome to my Vend9ja store.';
+    document.getElementById('profilePlaceholder').textContent =
+        name.charAt(0).toUpperCase();
+    document.getElementById('topAvatar').textContent =
+        name.charAt(0).toUpperCase();
+    closeProfileModal();
+    showMessage('Profile preview updated. Connect your backend to save changes permanently.');
 });
-/* Profile photo preview */
-document.getElementById("photoInput").addEventListener("change", function(e) {
+/* PROFILE PHOTO PREVIEW */
+document.getElementById('profileInput').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-        showToast("Please choose an image file.");
+    if (!file.type.startsWith('image/')) {
+        showMessage('Please select an image file.');
         return;
     }
     const reader = new FileReader();
     reader.onload = function(event) {
-        document.getElementById("storePhoto").innerHTML =
-            '<img src="' + event.target.result + '" alt="Store profile photo">';
-        document.getElementById("headerAvatar").innerHTML =
-            '<img src="' + event.target.result + '" alt="Profile photo">';
-        showToast("Profile photo preview updated. Connect your backend to save it permanently.");
+        const image = document.getElementById('profilePhoto');
+        image.src = event.target.result;
+        image.style.display = 'block';
+        document.getElementById('profilePlaceholder').style.display = 'none';
+        const avatar = document.getElementById('topAvatar');
+        avatar.innerHTML = `<img src="${event.target.result}" alt="Profile">`;
+        lucide.createIcons();
     };
     reader.readAsDataURL(file);
 });
-/* Store banner preview */
-document.getElementById("bannerInput").addEventListener("change", function(e) {
+/* BANNER PREVIEW */
+document.getElementById('bannerInput').addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-        showToast("Please choose an image file.");
+    if (!file.type.startsWith('image/')) {
+        showMessage('Please select an image file.');
         return;
     }
     const reader = new FileReader();
     reader.onload = function(event) {
-        document.getElementById("storeCover").style.backgroundImage =
-            'url("' + event.target.result + '")';
-        showToast("Banner preview updated. Connect your backend to save it permanently.");
+        document.getElementById('vendorBanner').style.backgroundImage =
+            `url("${event.target.result}")`;
     };
     reader.readAsDataURL(file);
+});
+/* SHARE STORE */
+function shareStore() {
+    const storeUrl = window.location.origin + '/your-store';
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Vend9ja Store',
+            text: 'Visit my online store!',
+            url: storeUrl
+        }).catch(() => {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(storeUrl)
+            .then(() => showMessage('Store link copied!'))
+            .catch(() => showMessage('Sharing will be available when your store link is connected.'));
+    } else {
+        showMessage('Your store sharing link will be available after setup.');
+    }
+}
+/* MESSAGE */
+function showMessage(message) {
+    alert(message);
+}
+/* CLOSE MODAL WHEN OUTSIDE IS CLICKED */
+document.getElementById('profileModal').addEventListener('click', function(e) {
+    if (e.target === this) closeProfileModal();
 });
 </script>
 </body>
