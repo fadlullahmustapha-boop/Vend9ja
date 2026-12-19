@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Addresses - Lagos Fashion Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f6f7f6;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f6f7f6;min-height:100vh;padding-bottom:140px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff}
+.back{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.back svg{width:20px;height:20px}
+.top-center{font-size:17px;font-weight:700;color:#111}
+.btn-add{width:calc(100% - 32px);margin:14px 16px 0;height:48px;background:#16a34a;color:#fff;border:0;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 16px 0;border:1.5px solid #f1f5f9;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer}
+.card.selected{border-color:#16a34a}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.pills{display:flex;gap:8px}
+.pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}
+.pill-type{background:#f0fdf4;color:#16a34a}
+.pill-default{background:#16a34a;color:#fff}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.radio.on{border-color:#16a34a;background:#16a34a;color:#fff;font-size:13px;font-weight:800}
+.card b{font-size:15px;color:#111;display:block;margin-top:12px}
+.card p{font-size:13px;color:#6b7280;line-height:1.5;margin-top:4px}
+.phone-row{display:flex;align-items:center;gap:6px;font-size:13px;color:#111;margin-top:8px;font-weight:600}
+.phone-row svg{width:15px;height:15px}
+.divider{height:1px;background:#f1f5f9;margin:14px 0 0}
+.actions{display:flex;justify-content:flex-end;gap:16px;padding-top:12px}
+.actions button{border:0;background:none;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px}
+.actions .edit{color:#16a34a}
+.actions .del{color:#16a34a}
+.actions svg{width:15px;height:15px}
+.empty{text-align:center;padding:50px 20px;color:#6b7280;display:none}
+.empty b{color:#111;font-size:16px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:10}
+.nav a{text-decoration:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.nav a.active{color:#16a34a}
+.nav svg{width:22px;height:22px}
+.nav-badge{position:absolute;top:-7px;right:2px;background:#16a34a;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+/* Add New Address Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:430px;background:#fff;border-radius:20px 20px 0 0;padding:20px 16px 24px;max-height:85vh;overflow:auto}
+.sheet h3{font-size:17px;color:#111}
+.sheet label{font-size:13px;font-weight:700;color:#111;margin:14px 0 6px;display:block}
+.sheet input,.sheet select{width:100%;height:48px;border:1.5px solid #e5e7eb;border-radius:12px;padding:0 14px;font-size:14px;outline:none}
+.sheet input:focus{border-color:#16a34a}
+.type-row{display:flex;gap:8px}
+.type-btn{flex:1;height:42px;border-radius:10px;border:1.5px solid #e5e7eb;background:#fff;font-weight:700;cursor:pointer}
+.type-btn.active{background:#f0fdf4;border-color:#16a34a;color:#16a34a}
+.btn-save{width:100%;height:48px;background:#16a34a;color:#fff;border:0;border-radius:24px;font-weight:800;margin-top:18px;cursor:pointer}
+.btn-close{width:100%;height:44px;background:#fff;color:#16a34a;border:1.5px solid #16a34a;border-radius:22px;font-weight:800;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="back" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <div class="top-center">My Addresses</div>
+  </div>
+
+  <button class="btn-add" onclick="openModal()">+ Add New Address</button>
+  <div id="list"></div>
+  <div class="empty" id="empty"><b>No address yet</b><br><br><span style="font-size:13px">Add your delivery address for Lagos / Ibadan.</span></div>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3 id="modalTitle">Add New Address</h3>
+    <label>Full Name</label><input id="fName" placeholder="Adaeze Okonkwo">
+    <label>WhatsApp Number</label><input id="fPhone" placeholder="+234 803 555 0192">
+    <label>Address</label><input id="fAddress" placeholder="12 Allen Avenue, Ikeja">
+    <label>City</label>
+    <select id="fCity"><option>Lagos</option><option>Ibadan</option><option>Abuja</option><option>Port Harcourt</option><option>Other</option></select>
+    <label>State</label>
+    <select id="fState"><option>Lagos State</option><option>Oyo State</option><option>FCT Abuja</option><option>Rivers State</option><option>Other</option></select>
+    <label>Type</label>
+    <div class="type-row">
+      <button class="type-btn active" onclick="setType('Home',this)">Home</button>
+      <button class="type-btn" onclick="setType('Office',this)">Office</button>
+      <button class="type-btn" onclick="setType('Other',this)">Other</button>
+    </div>
+    <button class="btn-save" onclick="saveAddress()">Save Address</button>
+    <button class="btn-close" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
+  <a href="customer-cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge">2</span></a>
+  <a href="customer-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>Orders</a>
+  <a href="customer-account.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Account</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+let addresses=[
+ {id:1,name:"Adaeze Okonkwo",type:"Home",address:"12 Allen Avenue, Ikeja, Lagos, Nigeria",phone:"+234 803 555 0192",isDefault:true},
+ {id:2,name:"Adaeze Okonkwo",type:"Office",address:"Bodija, Ibadan, Oyo State, Nigeria",phone:"+234 805 555 0147",isDefault:false},
+ {id:3,name:"Adaeze Okonkwo",type:"Other",address:"Lekki Phase 1, Lagos, Nigeria",phone:"+234 809 555 0183",isDefault:false},
+];
+let editingId=null, curType='Home';
+function render(){
+  document.getElementById('empty').style.display = addresses.length?'none':'block';
+  document.getElementById('list').innerHTML = addresses.map(a=>`
+  <div class="card ${a.isDefault?'selected':''}" onclick="setDefault(${a.id})">
+    <div class="card-top">
+      <div class="pills"><span class="pill pill-type">${a.type}</span>${a.isDefault?'<span class="pill pill-default">Default</span>':''}</div>
+      <span class="radio ${a.isDefault?'on':''}">${a.isDefault?'✓':''}</span>
+    </div>
+    <b>${a.name}</b>
+    <p>${a.address}</p>
+    <div class="phone-row"><svg viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 3c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>${a.phone}</div>
+    <div class="divider"></div>
+    <div class="actions">
+      <button class="edit" onclick="event.stopPropagation();editAddress(${a.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>Edit</button>
+      <button class="del" onclick="event.stopPropagation();deleteAddress(${a.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>Delete</button>
+    </div>
+  </div>`).join('');
+}
+function setDefault(id){ addresses.forEach(a=>a.isDefault = a.id===id); render(); showToast('Default address updated'); }
+function deleteAddress(id){ if(!confirm('Delete this address?')) return; addresses = addresses.filter(a=>a.id!==id); if(addresses.length && !addresses.some(a=>a.isDefault)) addresses[0].isDefault=true; render(); showToast('Address deleted'); }
+function openModal(){ editingId=null; curType='Home'; document.getElementById('modalTitle').textContent='Add New Address'; ['fName','fPhone','fAddress'].forEach(i=>document.getElementById(i).value=''); document.querySelectorAll('.type-btn').forEach(b=>b.classList.toggle('active',b.textContent==='Home')); document.getElementById('modal').classList.add('open'); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function setType(t,el){ curType=t; document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function editAddress(id){
+  let a = addresses.find(x=>x.id===id); editingId=id; curType=a.type;
+  document.getElementById('modalTitle').textContent='Edit Address';
+  document.getElementById('fName').value=a.name;
+  document.getElementById('fPhone').value=a.phone;
+  document.getElementById('fAddress').value=a.address;
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.toggle('active',b.textContent===a.type));
+  document.getElementById('modal').classList.add('open');
+}
+function saveAddress(){
+  let name=document.getElementById('fName').value.trim();
+  let phone=document.getElementById('fPhone').value.trim();
+  let addr=document.getElementById('fAddress').value.trim();
+  let city=document.getElementById('fCity').value;
+  let state=document.getElementById('fState').value;
+  if(!name||!phone||!addr) return showToast('Fill Name, WhatsApp and Address');
+  let full = addr + ', ' + city + ', ' + state + ', Nigeria';
+  if(editingId){ let a=addresses.find(x=>x.id===editingId); a.name=name; a.phone=phone; a.address=full; a.type=curType; }
+  else { addresses.push({id:Date.now(),name,type:curType,address:full,phone,isDefault:addresses.length===0}); }
+  closeModal(); render(); showToast('Address saved');
+}
+function showToast(m){let e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200);}
+render();
+</script>
+</body>
+</html>
