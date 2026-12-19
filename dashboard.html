@@ -13,7 +13,6 @@
     --navy: #102a43;
     --orange: #ff8a34;
     --white: #ffffff;
-    --muted: #d8e4ef;
     --glass: rgba(13, 39, 63, .68);
     --glass-light: rgba(255,255,255,.13);
     --border: rgba(255,255,255,.17);
@@ -308,44 +307,69 @@ a {
     color: #d0dfeb;
     font-size: 10px;
 }
-/* STATS */
+/* SALES OVERVIEW CARDS */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 13px;
 }
 .stat-card {
-    padding: 17px;
-    border-radius: 15px;
-    min-height: 116px;
+    padding: 19px;
+    border-radius: 17px;
+    min-height: 125px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255,255,255,.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    color: #102a43;
+    transition: .25s ease;
+}
+.stat-card:nth-child(even) {
+    background: rgba(255, 138, 52, 0.88);
+    border-color: rgba(255, 190, 140, .6);
+}
+.stat-card:hover {
+    transform: translateY(-4px);
 }
 .stat-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #d4e1ec;
-    font-size: 10px;
+    color: #29445c;
+    font-size: 11px;
+    font-weight: 700;
 }
 .stat-icon {
-    width: 32px;
-    height: 32px;
+    width: 35px;
+    height: 35px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    background: rgba(255,255,255,.15);
-    color: white;
+    border-radius: 11px;
+    background: rgba(16, 42, 67, .10);
+    color: #102a43;
     font-size: 13px;
 }
 .stat-card h3 {
-    font-size: 23px;
+    color: #102a43;
+    font-size: 25px;
     margin-top: 13px;
     font-weight: 800;
 }
 .stat-card small {
     display: block;
-    color: #c7d9e8;
-    font-size: 9px;
+    color: #40576b;
+    font-size: 10px;
     margin-top: 5px;
+}
+.stat-card:nth-child(even) .stat-top,
+.stat-card:nth-child(even) h3,
+.stat-card:nth-child(even) small {
+    color: #102a43;
+}
+.stat-card:nth-child(even) .stat-icon {
+    background: rgba(255,255,255,.35);
+    color: #102a43;
 }
 /* QUICK ACTIONS */
 .quick-grid {
@@ -780,13 +804,13 @@ a {
             </div>
         </div>
     </section>
-    <!-- ANALYTICS -->
+    <!-- SALES OVERVIEW -->
     <div class="section-heading">
         <h2>Store Overview</h2>
         <span>Business summary</span>
     </div>
     <section class="stats-grid">
-        <div class="stat-card glass">
+        <div class="stat-card">
             <div class="stat-top">
                 Total Sales
                 <span class="stat-icon"><i class="fa-solid fa-naira-sign"></i></span>
@@ -794,7 +818,7 @@ a {
             <h3>₦0.00</h3>
             <small>Sales revenue</small>
         </div>
-        <div class="stat-card glass">
+        <div class="stat-card">
             <div class="stat-top">
                 Total Orders
                 <span class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></span>
@@ -802,7 +826,7 @@ a {
             <h3>0</h3>
             <small>All customer orders</small>
         </div>
-        <div class="stat-card glass">
+        <div class="stat-card">
             <div class="stat-top">
                 Total Products
                 <span class="stat-icon"><i class="fa-solid fa-box"></i></span>
@@ -810,7 +834,7 @@ a {
             <h3 id="productCount">0</h3>
             <small>Products in your store</small>
         </div>
-        <div class="stat-card glass">
+        <div class="stat-card">
             <div class="stat-top">
                 Customers
                 <span class="stat-icon"><i class="fa-solid fa-users"></i></span>
@@ -939,10 +963,10 @@ function showNotifications() {
     alert('Your notifications will appear here once the notification system is connected.');
 }
 /*
-  FRONTEND PREVIEW ONLY
-  These values are temporary examples.
-  Real store information, sales, orders and analytics
-  will come from the backend when it is connected.
+FRONTEND PREVIEW ONLY
+These values are temporary examples.
+Real store information, sales, orders and analytics
+will come from the backend when it is connected.
 */
 document.addEventListener('DOMContentLoaded', function() {
     const savedName = sessionStorage.getItem('vend9ja_store_name');
