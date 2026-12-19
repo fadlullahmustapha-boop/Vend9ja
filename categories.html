@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vend9ja | Product Categories</title>
+<title>Vend9ja | Categories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,11 +12,12 @@
 :root {
     --navy: #102A43;
     --dark: #071D31;
+    --sidebar: #0B1F33;
     --orange: #FF8A34;
     --white: #FFFFFF;
-    --grey: #F4F6F8;
-    --muted: #A9B8C6;
-    --border: rgba(255,255,255,.13);
+    --muted: #AFC0CE;
+    --border: rgba(255,255,255,.12);
+    --glass: rgba(255,255,255,.08);
 }
 * {
     margin: 0;
@@ -50,6 +51,7 @@ button, input, select {
 button {
     cursor: pointer;
 }
+/* SIDEBAR */
 .sidebar {
     width: 250px;
     height: 100vh;
@@ -118,6 +120,7 @@ button {
     color: var(--orange);
     border-left-color: var(--orange);
 }
+/* MAIN CONTENT */
 .main {
     margin-left: 250px;
     min-height: 100vh;
@@ -184,6 +187,7 @@ button {
     max-width: 1250px;
     margin: auto;
 }
+/* PAGE HEADING */
 .welcome-row {
     display: flex;
     justify-content: space-between;
@@ -223,6 +227,7 @@ button {
     width: 16px;
     height: 16px;
 }
+/* TRANSPARENT WHITE GLASS CARDS */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -230,23 +235,25 @@ button {
     margin-bottom: 22px;
 }
 .stat-card {
-    background: rgba(7,29,49,.76);
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 13px;
     padding: 18px;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
 }
 .stat-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #D0DCE5;
+    color: #E0E8EF;
     font-size: 12px;
     font-weight: 600;
 }
 .stat-icon {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
     border-radius: 9px;
     display: flex;
     align-items: center;
@@ -255,41 +262,45 @@ button {
     color: var(--orange);
 }
 .stat-icon i {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
 }
 .stat-number {
-    font-size: 26px;
+    font-size: 27px;
     font-weight: 800;
     margin-top: 13px;
+    color: white;
 }
 .stat-note {
     font-size: 10px;
-    color: #AFC0CE;
+    color: #C1CED8;
     margin-top: 5px;
 }
+/* MAIN GLASS PANEL */
 .panel {
-    background: rgba(7,29,49,.80);
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
     border-radius: 14px;
     padding: 20px;
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
 }
 .panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    margin-bottom: 17px;
+    margin-bottom: 20px;
 }
 .panel-header h3 {
     font-size: 15px;
     font-weight: 800;
+    color: white;
 }
 .panel-header p {
     font-size: 11px;
-    color: #B7C6D2;
+    color: #C1CED8;
     margin-top: 5px;
 }
 .search-box {
@@ -304,13 +315,13 @@ button {
     transform: translateY(-50%);
     width: 16px;
     height: 16px;
-    color: #9FB0BE;
+    color: #B9C8D4;
 }
 .search-box input {
     width: 100%;
     height: 40px;
     border-radius: 8px;
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.17);
     background: rgba(255,255,255,.08);
     color: white;
     padding: 0 12px 0 37px;
@@ -318,34 +329,36 @@ button {
     font-size: 12px;
 }
 .search-box input::placeholder {
-    color: #A9B8C6;
+    color: #C1CED8;
 }
 .search-box input:focus {
     border-color: var(--orange);
 }
+/* CATEGORY CARDS */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 15px;
 }
 .category-card {
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.15);
     border-radius: 12px;
-    padding: 16px;
+    padding: 17px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition: .2s;
     min-width: 0;
 }
 .category-card:hover {
-    border-color: rgba(255,138,52,.55);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.25);
     transform: translateY(-2px);
-    background: rgba(255,255,255,.10);
 }
 .category-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
 }
 .category-symbol {
     width: 43px;
@@ -354,42 +367,29 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255,138,52,.15);
+    background: rgba(255,138,52,.17);
     color: var(--orange);
-    flex-shrink: 0;
 }
 .category-symbol i {
     width: 21px;
     height: 21px;
 }
-.category-menu {
-    position: relative;
-}
-.more-btn {
-    background: transparent;
-    border: none;
-    color: #C6D2DC;
-    padding: 5px;
-}
-.more-btn i {
-    width: 18px;
-    height: 18px;
-}
 .category-name {
     font-size: 14px;
     font-weight: 800;
     margin-top: 16px;
+    color: white;
     overflow-wrap: anywhere;
 }
 .category-description {
-    color: #B9C7D2;
+    color: #C5D1DB;
     font-size: 11px;
     margin-top: 6px;
-    line-height: 1.5;
+    line-height: 1.6;
     min-height: 32px;
 }
 .category-bottom {
-    border-top: 1px solid rgba(255,255,255,.10);
+    border-top: 1px solid rgba(255,255,255,.13);
     margin-top: 14px;
     padding-top: 12px;
     display: flex;
@@ -399,7 +399,7 @@ button {
 }
 .product-count {
     font-size: 11px;
-    color: #D2DCE5;
+    color: #C5D1DB;
 }
 .product-count strong {
     color: white;
@@ -426,9 +426,9 @@ button {
 }
 .small-btn {
     flex: 1;
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.16);
     background: rgba(255,255,255,.07);
-    color: white;
+    color: #E0E8EF;
     padding: 8px 6px;
     border-radius: 7px;
     font-size: 10px;
@@ -450,44 +450,46 @@ button {
     color: #FF8D8D;
     border-color: #FF8D8D;
 }
+/* EMPTY STATE */
 .empty-state {
     text-align: center;
-    padding: 45px 15px;
-    color: #C6D2DC;
+    padding: 50px 15px;
+    color: #D0DCE5;
     grid-column: 1 / -1;
 }
-.empty-state i {
-    width: 35px;
-    height: 35px;
+.empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,138,52,.15);
     color: var(--orange);
-    margin-bottom: 12px;
+}
+.empty-icon i {
+    width: 26px;
+    height: 26px;
 }
 .empty-state h3 {
-    font-size: 14px;
+    font-size: 15px;
     color: white;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 .empty-state p {
     font-size: 11px;
-    line-height: 1.6;
+    line-height: 1.7;
+    max-width: 370px;
+    margin: auto;
 }
-.overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.55);
-    z-index: 900;
-}
-.overlay.show {
-    display: block;
-}
-/* Modal */
+/* MODAL */
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(0,0,0,.68);
+    background: rgba(0,0,0,.65);
     align-items: center;
     justify-content: center;
     padding: 15px;
@@ -499,8 +501,8 @@ button {
     width: 100%;
     max-width: 440px;
     background: #102A43;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 14px;
     padding: 23px;
     box-shadow: 0 20px 60px rgba(0,0,0,.35);
     max-height: 90vh;
@@ -514,6 +516,7 @@ button {
 }
 .modal-header h3 {
     font-size: 17px;
+    color: white;
 }
 .close-btn {
     background: rgba(255,255,255,.08);
@@ -584,12 +587,23 @@ button {
     font-weight: 800;
     padding: 12px;
 }
+/* OVERLAY AND TOAST */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 900;
+}
+.overlay.show {
+    display: block;
+}
 .toast {
     position: fixed;
     bottom: 25px;
     right: 25px;
     z-index: 3000;
-    background: #FFFFFF;
+    background: white;
     color: #102A43;
     padding: 13px 18px;
     border-radius: 9px;
@@ -602,6 +616,7 @@ button {
 .toast.show {
     display: block;
 }
+/* RESPONSIVE */
 @media(max-width: 1050px) {
     .category-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -694,26 +709,15 @@ button {
 <body>
 <div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 <aside class="sidebar" id="sidebar">
-    <div class="logo-box">
-        <img src="logo.PNG" alt="Vend9ja Logo">
-    </div>
+<div class="logo-box">
+    <img src="logo.PNG" alt="Vend9ja Logo">
+</div>
 <div class="nav-section">
     <div class="nav-heading">MAIN MENU</div>
     <a href="dashboard.html" class="nav-link">
         <i data-lucide="layout-dashboard"></i>
         Dashboard
     </a>
-    <a href="orders.html" class="nav-link">
-        <i data-lucide="shopping-bag"></i>
-        Orders
-    </a>
-    <a href="customers.html" class="nav-link">
-        <i data-lucide="users"></i>
-        Customers
-    </a>
-</div>
-<div class="nav-section">
-    <div class="nav-heading">STORE MANAGEMENT</div>
     <a href="products.html" class="nav-link">
         <i data-lucide="package"></i>
         Products
@@ -726,9 +730,32 @@ button {
         <i data-lucide="layers"></i>
         Categories
     </a>
+    <a href="orders.html" class="nav-link">
+        <i data-lucide="shopping-bag"></i>
+        Orders
+    </a>
+    <a href="customers.html" class="nav-link">
+        <i data-lucide="users"></i>
+        Customers
+    </a>
+</div>
+<div class="nav-section">
+    <div class="nav-heading">STORE MANAGEMENT</div>
+    <a href="store-design.html" class="nav-link">
+        <i data-lucide="palette"></i>
+        Store Design
+    </a>
     <a href="store-link.html" class="nav-link">
         <i data-lucide="globe"></i>
-        My Store
+        Store Link & Domain
+    </a>
+    <a href="marketing.html" class="nav-link">
+        <i data-lucide="megaphone"></i>
+        Marketing
+    </a>
+    <a href="discounts.html" class="nav-link">
+        <i data-lucide="tag"></i>
+        Discounts
     </a>
 </div>
 <div class="nav-section">
@@ -741,13 +768,17 @@ button {
         <i data-lucide="wallet"></i>
         Payments
     </a>
-    <a href="discounts.html" class="nav-link">
-        <i data-lucide="tag"></i>
-        Discounts
-    </a>
     <a href="settings.html" class="nav-link">
         <i data-lucide="settings"></i>
         Settings
+    </a>
+    <a href="help.html" class="nav-link">
+        <i data-lucide="help-circle"></i>
+        Help & Support
+    </a>
+    <a href="login.html" class="nav-link">
+        <i data-lucide="log-out"></i>
+        Logout
     </a>
 </div>
 </aside>
@@ -759,7 +790,7 @@ button {
         </button>
         <div>
             <div class="page-title">Categories</div>
-            <div class="page-subtitle">Organise your products into collections.</div>
+            <div class="page-subtitle">Organise your products your way.</div>
         </div>
     </div>
     <div class="top-right">
@@ -773,11 +804,11 @@ button {
     <section class="welcome-row">
         <div>
             <h2>Product Categories</h2>
-            <p>Create and manage the categories your customers will use to explore your store.</p>
+            <p>Create categories to organise your products and make shopping easier for your customers.</p>
         </div>
         <button class="primary-btn" onclick="openAddModal()">
             <i data-lucide="plus"></i>
-            Add Category
+            Create Category
         </button>
     </section>
     <section class="stats-grid">
@@ -789,7 +820,7 @@ button {
                 </div>
             </div>
             <div class="stat-number" id="totalCategories">0</div>
-            <div class="stat-note">All your store categories</div>
+            <div class="stat-note">Categories created in your store</div>
         </div>
         <div class="stat-card">
             <div class="stat-top">
@@ -799,11 +830,11 @@ button {
                 </div>
             </div>
             <div class="stat-number" id="activeCategories">0</div>
-            <div class="stat-note">Categories currently active</div>
+            <div class="stat-note">Categories available for products</div>
         </div>
         <div class="stat-card">
             <div class="stat-top">
-                Products Categorised
+                Categorised Products
                 <div class="stat-icon">
                     <i data-lucide="package"></i>
                 </div>
@@ -815,8 +846,8 @@ button {
     <section class="panel">
         <div class="panel-header">
             <div>
-                <h3>All Categories</h3>
-                <p>Manage the categories available in your online store.</p>
+                <h3>My Categories</h3>
+                <p>Each category helps customers find the products they want.</p>
             </div>
             <div class="search-box">
                 <i data-lucide="search"></i>
@@ -832,11 +863,11 @@ button {
     </section>
 </div>
 </main>
-<!-- ADD / EDIT CATEGORY MODAL -->
+<!-- CATEGORY MODAL -->
 <div class="modal-overlay" id="categoryModal">
-    <div class="modal">
+<div class="modal">
     <div class="modal-header">
-        <h3 id="modalTitle">Add New Category</h3>
+        <h3 id="modalTitle">Create Category</h3>
         <button class="close-btn" onclick="closeModal()" aria-label="Close">
             <i data-lucide="x"></i>
         </button>
@@ -847,13 +878,13 @@ button {
             <input
                 type="text"
                 id="categoryName"
-                placeholder="e.g. Men's Fashion"
+                placeholder="Example: Clothes"
                 maxlength="40"
                 required
             >
         </div>
         <div class="form-group">
-            <label for="categoryDescription">Short Description</label>
+            <label for="categoryDescription">Description (Optional)</label>
             <input
                 type="text"
                 id="categoryDescription"
@@ -864,7 +895,7 @@ button {
         <div class="form-group">
             <label for="categoryIcon">Category Icon</label>
             <select id="categoryIcon">
-                <option value="shirt">Fashion / Clothing</option>
+                <option value="shirt">Clothes</option>
                 <option value="footprints">Shoes</option>
                 <option value="shopping-bag">Bags</option>
                 <option value="smartphone">Electronics</option>
@@ -872,7 +903,7 @@ button {
                 <option value="utensils">Food</option>
                 <option value="house">Home</option>
                 <option value="watch">Accessories</option>
-                <option value="package">General Products</option>
+                <option value="package">Other Products</option>
             </select>
         </div>
         <div class="form-group">
@@ -897,87 +928,19 @@ button {
 <script>
 const STORAGE_KEY = "vend9ja_categories";
 const PRODUCTS_KEY = "vend9ja_products";
-const defaultCategories = [
-    {
-        id: "cat-fashion",
-        name: "Fashion",
-        description: "Clothing and fashion items.",
-        icon: "shirt",
-        status: "active"
-    },
-    {
-        id: "cat-clothing",
-        name: "Clothing",
-        description: "Everyday wear and outfits.",
-        icon: "shirt",
-        status: "active"
-    },
-    {
-        id: "cat-shoes",
-        name: "Shoes",
-        description: "Footwear for every occasion.",
-        icon: "footprints",
-        status: "active"
-    },
-    {
-        id: "cat-bags",
-        name: "Bags",
-        description: "Handbags, backpacks and more.",
-        icon: "shopping-bag",
-        status: "active"
-    },
-    {
-        id: "cat-electronics",
-        name: "Electronics",
-        description: "Gadgets and electronic devices.",
-        icon: "smartphone",
-        status: "active"
-    },
-    {
-        id: "cat-beauty",
-        name: "Beauty",
-        description: "Beauty and personal care products.",
-        icon: "sparkles",
-        status: "active"
-    },
-    {
-        id: "cat-food",
-        name: "Food",
-        description: "Food, snacks and groceries.",
-        icon: "utensils",
-        status: "active"
-    },
-    {
-        id: "cat-home",
-        name: "Home",
-        description: "Home and household products.",
-        icon: "house",
-        status: "active"
-    },
-    {
-        id: "cat-accessories",
-        name: "Accessories",
-        description: "Accessories and everyday essentials.",
-        icon: "watch",
-        status: "active"
-    }
-];
 let categories = [];
 let editingId = null;
+/* LOAD CATEGORIES */
 function loadCategories() {
     try {
         const saved = sessionStorage.getItem(STORAGE_KEY);
-        if (saved === null) {
-            categories = defaultCategories.map(item => ({...item}));
-            saveCategories();
-        } else {
-            const parsed = JSON.parse(saved);
-            categories = Array.isArray(parsed) ? parsed : defaultCategories.map(item => ({...item}));
-        }
+        const parsed = saved ? JSON.parse(saved) : [];
+        categories = Array.isArray(parsed) ? parsed : [];
     } catch (error) {
-        categories = defaultCategories.map(item => ({...item}));
+        categories = [];
     }
 }
+/* SAVE CATEGORIES */
 function saveCategories() {
     try {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
@@ -987,6 +950,7 @@ function saveCategories() {
         return false;
     }
 }
+/* LOAD PRODUCTS */
 function getProducts() {
     try {
         const products = JSON.parse(sessionStorage.getItem(PRODUCTS_KEY) || "[]");
@@ -995,13 +959,14 @@ function getProducts() {
         return [];
     }
 }
+/* COUNT PRODUCTS IN A CATEGORY */
 function getProductCount(categoryName) {
-    const products = getProducts();
-    return products.filter(product =>
+    return getProducts().filter(product =>
         String(product.category || "").trim().toLowerCase() ===
         String(categoryName).trim().toLowerCase()
     ).length;
 }
+/* DISPLAY CATEGORIES */
 function renderCategories() {
     const grid = document.getElementById("categoryGrid");
     const search = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -1012,7 +977,8 @@ function renderCategories() {
     const products = getProducts();
     const totalAssigned = products.filter(product =>
         categories.some(category =>
-            category.name.toLowerCase() === String(product.category || "").toLowerCase()
+            category.name.toLowerCase() ===
+            String(product.category || "").trim().toLowerCase()
         )
     ).length;
     document.getElementById("totalCategories").textContent = categories.length;
@@ -1022,9 +988,26 @@ function renderCategories() {
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state">
-                <i data-lucide="folder-search"></i>
-                <h3>No categories found</h3>
-                <p>Try another search or create a new category.</p>
+                <div class="empty-icon">
+                    <i data-lucide="folder-plus"></i>
+                </div>
+                <h3>
+                    ${search
+                        ? "No categories found"
+                        : "You haven't created any categories yet"}
+                </h3>
+                <p>
+                    ${search
+                        ? "Try searching for another category."
+                        : "You can add products without categories. Create categories whenever you want to separate your products, such as Clothes, Bags, Shoes or Electronics."}
+                </p>
+                ${!search ? `
+                    <br>
+                    <button class="primary-btn" onclick="openAddModal()">
+                        <i data-lucide="plus"></i>
+                        Create Your First Category
+                    </button>
+                ` : ""}
             </div>
         `;
         lucide.createIcons();
@@ -1038,15 +1021,10 @@ function renderCategories() {
                     <div class="category-symbol">
                         <i data-lucide="${escapeHTML(category.icon || "package")}"></i>
                     </div>
-                    <button
-                        class="more-btn"
-                        onclick="editCategory('${escapeJS(category.id)}')"
-                        aria-label="Edit category"
-                    >
-                        <i data-lucide="more-vertical"></i>
-                    </button>
                 </div>
-                <div class="category-name">${escapeHTML(category.name)}</div>
+                <div class="category-name">
+                    ${escapeHTML(category.name)}
+                </div>
                 <div class="category-description">
                     ${escapeHTML(category.description || "No description added.")}
                 </div>
@@ -1060,25 +1038,15 @@ function renderCategories() {
                     </span>
                 </div>
                 <div class="card-actions">
-                    <button
-                        class="small-btn"
-                        onclick="editCategory('${escapeJS(category.id)}')"
-                    >
+                    <button class="small-btn" onclick="editCategory('${escapeJS(category.id)}')">
                         <i data-lucide="pencil"></i>
                         Edit
                     </button>
-                    <button
-                        class="small-btn"
-                        onclick="toggleCategoryStatus('${escapeJS(category.id)}')"
-                    >
+                    <button class="small-btn" onclick="toggleCategoryStatus('${escapeJS(category.id)}')">
                         <i data-lucide="${category.status === "active" ? "pause" : "play"}"></i>
                         ${category.status === "active" ? "Deactivate" : "Activate"}
                     </button>
-                    <button
-                        class="small-btn delete"
-                        onclick="deleteCategory('${escapeJS(category.id)}')"
-                        aria-label="Delete category"
-                    >
+                    <button class="small-btn delete" onclick="deleteCategory('${escapeJS(category.id)}')">
                         <i data-lucide="trash-2"></i>
                     </button>
                 </div>
@@ -1087,16 +1055,17 @@ function renderCategories() {
     }).join("");
     lucide.createIcons();
 }
+/* OPEN ADD CATEGORY */
 function openAddModal() {
     editingId = null;
-    document.getElementById("modalTitle").textContent = "Add New Category";
+    document.getElementById("modalTitle").textContent = "Create Category";
     document.getElementById("saveButton").textContent = "Save Category";
     document.getElementById("categoryForm").reset();
     document.getElementById("categoryStatus").value = "active";
-    document.getElementById("categoryIcon").value = "package";
     document.getElementById("categoryModal").classList.add("show");
     document.getElementById("categoryName").focus();
 }
+/* EDIT CATEGORY */
 function editCategory(id) {
     const category = categories.find(item => item.id === id);
     if (!category) return;
@@ -1109,10 +1078,12 @@ function editCategory(id) {
     document.getElementById("categoryStatus").value = category.status || "active";
     document.getElementById("categoryModal").classList.add("show");
 }
+/* CLOSE MODAL */
 function closeModal() {
     document.getElementById("categoryModal").classList.remove("show");
     editingId = null;
 }
+/* CREATE OR UPDATE CATEGORY */
 document.getElementById("categoryForm").addEventListener("submit", function(event) {
     event.preventDefault();
     const name = document.getElementById("categoryName").value.trim();
@@ -1134,30 +1105,34 @@ document.getElementById("categoryForm").addEventListener("submit", function(even
     if (editingId) {
         const index = categories.findIndex(category => category.id === editingId);
         if (index === -1) return;
-        const oldName = categories[index].name;
-        // Keep existing product assignments consistent when a category is renamed.
+        const previous = {...categories[index]};
+        const oldName = previous.name;
+        // Keep product category assignments consistent if the category is renamed.
         if (oldName.toLowerCase() !== name.toLowerCase()) {
             const products = getProducts();
             products.forEach(product => {
-                if (String(product.category || "").toLowerCase() === oldName.toLowerCase()) {
+                if (String(product.category || "").trim().toLowerCase() === oldName.toLowerCase()) {
                     product.category = name;
                 }
             });
             try {
                 sessionStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
             } catch (error) {
-                showToast("Could not update product category assignments.");
+                showToast("Could not update product assignments.");
                 return;
             }
         }
         categories[index] = {
-            ...categories[index],
+            ...previous,
             name,
             description,
             icon,
             status
         };
-        if (!saveCategories()) return;
+        if (!saveCategories()) {
+            categories[index] = previous;
+            return;
+        }
         showToast("Category updated successfully.");
     } else {
         const newCategory = {
@@ -1172,41 +1147,44 @@ document.getElementById("categoryForm").addEventListener("submit", function(even
             categories.pop();
             return;
         }
-        showToast("New category added successfully.");
+        showToast("Category created successfully.");
     }
     closeModal();
     renderCategories();
 });
+/* ACTIVATE / DEACTIVATE */
 function toggleCategoryStatus(id) {
     const category = categories.find(item => item.id === id);
     if (!category) return;
-    category.status = category.status === "active" ? "inactive" : "active";
-    if (!saveCategories()) return;
+    const oldStatus = category.status;
+    category.status = oldStatus === "active" ? "inactive" : "active";
+    if (!saveCategories()) {
+        category.status = oldStatus;
+        return;
+    }
     renderCategories();
-    showToast(
-        category.status === "active"
-            ? "Category activated."
-            : "Category deactivated."
-    );
+    showToast("Category status updated.");
 }
+/* DELETE CATEGORY */
 function deleteCategory(id) {
     const category = categories.find(item => item.id === id);
     if (!category) return;
-    const productCount = getProductCount(category.name);
+    const count = getProductCount(category.name);
     let message = `Delete "${category.name}"?`;
-    if (productCount > 0) {
-        message += ` ${productCount} product(s) currently use this category. Their category assignment will not be changed automatically.`;
+    if (count > 0) {
+        message += ` ${count} product(s) currently use this category. Their category assignment will not be changed automatically.`;
     }
     if (!confirm(message)) return;
-    const previousCategories = [...categories];
+    const previous = [...categories];
     categories = categories.filter(item => item.id !== id);
     if (!saveCategories()) {
-        categories = previousCategories;
+        categories = previous;
         return;
     }
     renderCategories();
     showToast("Category deleted.");
 }
+/* TOAST MESSAGE */
 function showToast(message) {
     const toast = document.getElementById("toast");
     toast.textContent = message;
@@ -1216,6 +1194,7 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 2800);
 }
+/* SAFETY HELPERS */
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -1228,19 +1207,21 @@ function escapeHTML(value) {
 function escapeJS(value) {
     return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
+/* MOBILE SIDEBAR */
 function toggleSidebar() {
     document.getElementById("sidebar").classList.toggle("open");
     document.getElementById("sidebarOverlay").classList.toggle("show");
 }
+/* MODAL OUTSIDE CLICK */
 document.getElementById("categoryModal").addEventListener("click", function(event) {
     if (event.target === this) {
         closeModal();
     }
 });
+/* INITIALISE */
 loadCategories();
 renderCategories();
 lucide.createIcons();
-// Refresh product counts if product data changes in another open tab.
 window.addEventListener("storage", renderCategories);
 </script>
 </body>
