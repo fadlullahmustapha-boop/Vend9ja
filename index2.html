@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vend9ja - Your Business. Your Website.</title>
+
+<meta name="description" content="Create your own professional online store with Vend9ja. Manage products, orders and payments from one dashboard.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --navy: #102A43;
+    --dark: #071D36;
+    --orange: #FF8A34;
+    --white: #FFFFFF;
+    --light: #F4F7FC;
+    --text: #152B46;
+    --muted: #667085;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: -5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    display: inline-block;
+    transition: .3s;
+}
+
+.btn-orange {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-orange:hover {
+    background: #ed741c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid #dce3ec;
+    background: white;
+    color: var(--navy);
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    background: none;
+    border: none;
+    color: var(--navy);
+}
+
+/* HERO */
+
+.hero {
+    background:
+    radial-gradient(circle at 70% 40%, #164674, transparent 35%),
+    linear-gradient(120deg, #071D36, #102F55);
+
+    min-height: 520px;
+    padding: 65px 6%;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: var(--orange);
+    border-radius: 50%;
+    right: -180px;
+    bottom: -170px;
+    opacity: .9;
+}
+
+.hero-content {
+    max-width: 590px;
+    position: relative;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 59px);
+    line-height: 1.08;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #e0e9f5;
+    max-width: 490px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+    padding: 16px 25px;
+}
+
+.hero-checks {
+    display: flex;
+    gap: 22px;
+    margin-top: 27px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-checks span {
+    color: var(--orange);
+    margin-right: 5px;
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+    width: 42%;
+    max-width: 480px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 30px;
+    border: 5px solid rgba(255,255,255,.1);
+}
+
+/* FEATURES */
+
+.features {
+    background: var(--light);
+    padding: 30px 5%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    border-radius: 35px;
+    margin: -15px 3% 0;
+    position: relative;
+    z-index: 5;
+}
+
+.feature {
+    text-align: center;
+    padding: 10px;
+    border-right: 1px solid #d6dfec;
+}
+
+.feature:last-child {
+    border: none;
+}
+
+.feature .icon {
+    font-size: 30px;
+    color: #1260b5;
+    margin-bottom: 10px;
+}
+
+.feature h3 {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 85px 6%;
+}
+
+.section-heading {
+    margin-bottom: 40px;
+}
+
+.section-heading .badge {
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    border: 1px solid #e6ebf3;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(16,42,67,.06);
+    transition: .3s;
+    position: relative;
+}
+
+.step:hover {
+    transform: translateY(-7px);
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    margin: -45px auto 20px;
+}
+
+.step-icon {
+    font-size: 38px;
+    margin-bottom: 17px;
+}
+
+.step h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* DASHBOARD SECTION */
+
+.dashboard-section {
+    background: #f5f8fc;
+    padding: 80px 6%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.dashboard-preview {
+    flex: 1.2;
+    background: white;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 15px 40px rgba(16,42,67,.12);
+    overflow: hidden;
+}
+
+.dashboard-top {
+    background: var(--navy);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.dashboard-card {
+    padding: 18px;
+    background: #f5f7fb;
+    border-radius: 12px;
+}
+
+.dashboard-card small {
+    color: var(--muted);
+}
+
+.dashboard-card h3 {
+    font-size: 22px;
+    margin-top: 8px;
+    color: var(--navy);
+}
+
+.dashboard-chart {
+    margin-top: 15px;
+    background: var(--navy);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.chart-bars {
+    height: 130px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    margin-top: 20px;
+    border-bottom: 1px solid #52677e;
+}
+
+.chart-bars span {
+    width: 25px;
+    background: var(--orange);
+    border-radius: 5px 5px 0 0;
+}
+
+.dashboard-info {
+    flex: .8;
+}
+
+.dashboard-info h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.dashboard-info p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.dashboard-info ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.dashboard-info li {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-info li span {
+    color: var(--orange);
+    margin-right: 8px;
+}
+
+/* TESTIMONIALS */
+
+.testimonials {
+    padding: 80px 6%;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial {
+    background: white;
+    border: 1px solid #e7edf5;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.04);
+}
+
+.testimonial p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.testimonial h4 {
+    color: var(--navy);
+}
+
+.stars {
+    color: var(--orange);
+    margin-top: 8px;
+}
+
+/* CTA */
+
+.cta {
+    margin: 20px 3%;
+    padding: 35px 5%;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #071D36, #164674);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.cta p {
+    color: #d7e4f4;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #071D36;
+    color: white;
+    padding: 60px 6% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.footer-brand p {
+    color: #bdcbdc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+    max-width: 260px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 13px;
+    color: #bdcbdc;
+    margin-bottom: 13px;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid #30455e;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #bdcbdc;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 900px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 20px rgba(0,0,0,.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-buttons .btn-outline {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero-content {
+        margin-bottom: 35px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-checks {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 85%;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature {
+        border: none;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 35px;
+    }
+
+    .dashboard-section {
+        flex-direction: column;
+    }
+
+    .dashboard-preview {
+        width: 100%;
+    }
+
+    .dashboard-info {
+        width: 100%;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 550px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-buttons .btn-orange {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section-heading h2,
+    .dashboard-info h2 {
+        font-size: 29px;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .dashboard-section {
+        padding: 55px 5%;
+    }
+
+    .dashboard-card h3 {
+        font-size: 17px;
+    }
+
+    .cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 20px;
+    }
+
+    .cta h2 {
+        font-size: 23px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a href="#" class="logo">
+        🛍 Vend<span>9ja</span>
+        <small>Your Business. Your Website.</small>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-buttons">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-orange">Get Started Free →</a>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="badge">For Nigerian Vendors 🇳🇬</span>
+
+        <h1>
+            Turn Your Business Into a Professional Website with
+            <span>Vend9ja</span>
+        </h1>
+
+        <p>
+            Stop relying on WhatsApp Status alone!
+            Get your own online store, manage orders,
+            receive payments and grow your business easily.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="btn btn-orange">
+                Create Your Website Free →
+            </a>
+
+            <a href="#how" class="btn btn-outline">
+                ▶ Watch How It Works
+            </a>
+
+        </div>
+
+        <div class="hero-checks">
+            <div><span>✔</span> No Coding</div>
+            <div><span>✔</span> Easy Setup</div>
+            <div><span>✔</span> Secure & Reliable</div>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900"
+        alt="Vend9ja vendor">
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="feature">
+        <div class="icon">🚀</div>
+        <h3>Create Your<br>Online Store</h3>
+    </div>
+
+    <div class="feature">
+        <div class="icon">🛒</div>
+        <h3>Manage Orders<br>Effortlessly</h3>
+    </div>
+
+    <div class="feature">
+        <div class="icon">💳</div>
+        <h3>Accept Payments<br>Online</h3>
+    </div>
+
+    <div class="feature">
+        <div class="icon">📊</div>
+        <h3>Track Your Sales<br>with Analytics</h3>
+    </div>
+
+    <div class="feature">
+        <div class="icon">💬</div>
+        <h3>Get Orders via<br>WhatsApp</h3>
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how">
+
+    <div class="section-heading">
+
+        <span class="badge">Simple Steps</span>
+
+        <h2>How Vend9ja Works for You</h2>
+
+        <p>
+            Get started in minutes and launch your own
+            professional online store.
+        </p>
+
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-icon">👤</div>
+            <h3>Register</h3>
+            <p>Create your free account on Vend9ja.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-icon">🏪</div>
+            <h3>Set Up Your Store</h3>
+            <p>Choose your business name and customise your website.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-icon">📦</div>
+            <h3>Add Products</h3>
+            <p>Upload your products with pictures and prices.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-icon">📲</div>
+            <h3>Start Selling</h3>
+            <p>Share your website link and receive orders.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard-section" id="dashboard">
+
+    <div class="dashboard-preview">
+
+        <div class="dashboard-top">
+            🛍 Vend9ja Dashboard
+            <br><br>
+            Welcome back, FashionHub! 👋
+        </div>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <small>Total Orders</small>
+                <h3>248</h3>
+                <small>↑ 12%</small>
+            </div>
+
+            <div class="dashboard
