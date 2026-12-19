@@ -3,18 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vend9ja | Vendor Dashboard</title>
-<script src="https://unpkg.com/lucide@latest"></script>
+<title>Vend9ja | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 :root {
-    --navy: #102A43;
-    --orange: #FF8A34;
-    --white: #FFFFFF;
-    --grey: #F4F6F8;
-    --text: #243B53;
-    --muted: #8293A5;
-    --border: #E7ECF0;
-    --green: #159B68;
+    --navy: #102a43;
+    --orange: #ff8a34;
+    --white: #ffffff;
+    --muted: #d8e4ef;
+    --glass: rgba(13, 39, 63, .68);
+    --glass-light: rgba(255,255,255,.13);
+    --border: rgba(255,255,255,.17);
 }
 * {
     margin: 0;
@@ -22,1120 +24,943 @@
     box-sizing: border-box;
 }
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--grey);
-    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+        linear-gradient(120deg, rgba(5,24,43,.88), rgba(10,43,70,.72)),
+        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg')
+        center/cover fixed no-repeat;
 }
 button, input {
     font: inherit;
 }
-button {
-    cursor: pointer;
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
-.layout {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.app {
     min-height: 100vh;
 }
 /* SIDEBAR */
 .sidebar {
-    width: 250px;
-    background: var(--navy);
-    color: white;
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    padding: 22px 15px;
-    display: flex;
-    flex-direction: column;
+    inset: 0 auto 0 0;
+    width: 250px;
+    padding: 22px 16px;
+    background: rgba(5, 25, 44, .82);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-right: 1px solid var(--border);
     z-index: 100;
     overflow-y: auto;
+    transition: transform .3s ease;
 }
 .logo-box {
-    width: 100%;
-    height: 72px;
+    height: 65px;
     background: white;
-    border-radius: 9px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    padding: 5px 15px;
     margin-bottom: 30px;
 }
 .logo-box img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
 }
-.menu-label {
-    color: #9FB3C8;
+.store-mini {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    background: var(--glass-light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+.store-mini img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: white;
+}
+.store-mini strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.store-mini span {
     font-size: 10px;
+    color: #c6d7e6;
+}
+.nav-title {
+    font-size: 10px;
+    color: #9db2c5;
     font-weight: 700;
-    letter-spacing: 1.4px;
-    padding: 0 12px;
-    margin: 12px 0 10px;
+    letter-spacing: 1.2px;
+    margin: 20px 10px 10px;
+    text-transform: uppercase;
 }
 .nav-link {
     display: flex;
     align-items: center;
     gap: 13px;
-    color: #D9E2EC;
-    text-decoration: none;
-    padding: 12px;
-    border-radius: 8px;
+    padding: 12px 13px;
+    border-radius: 11px;
+    color: #d5e2ed;
+    font-size: 12px;
+    font-weight: 600;
     margin-bottom: 5px;
-    font-size: 13px;
     transition: .2s;
 }
 .nav-link i {
     width: 18px;
-    height: 18px;
+    text-align: center;
+    font-size: 14px;
 }
 .nav-link:hover,
 .nav-link.active {
-    background: rgba(255,255,255,.12);
+    background: rgba(255,138,52,.19);
     color: white;
 }
 .nav-link.active {
     border-left: 3px solid var(--orange);
 }
 .sidebar-bottom {
-    margin-top: auto;
-    padding-top: 25px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
 }
-/* MAIN AREA */
+/* MAIN */
 .main {
     margin-left: 250px;
+    padding: 24px 30px 45px;
     min-height: 100vh;
+    max-width: 1700px;
 }
-/* TOP HEADER */
 .topbar {
-    height: 75px;
-    background: white;
-    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 35px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    gap: 15px;
+    margin-bottom: 25px;
 }
-.top-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.topbar h1 {
+    font-size: 23px;
+    font-weight: 800;
 }
-.top-left h2 {
-    font-size: 18px;
-    color: var(--navy);
-}
-.top-left p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
+.topbar p {
+    font-size: 12px;
+    color: #d0dfeb;
+    margin-top: 5px;
 }
 .top-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
-.icon-btn {
+.icon-button {
     width: 39px;
     height: 39px;
-    background: #F4F6F8;
     border: 1px solid var(--border);
-    border-radius: 9px;
+    background: var(--glass-light);
+    color: white;
+    border-radius: 50%;
     display: grid;
     place-items: center;
-    color: var(--navy);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
     position: relative;
 }
-.icon-btn i {
-    width: 18px;
+.icon-button:hover {
+    background: rgba(255,255,255,.25);
 }
 .notification-dot {
+    position: absolute;
     width: 7px;
     height: 7px;
-    background: var(--orange);
     border-radius: 50%;
-    position: absolute;
+    background: var(--orange);
     top: 7px;
     right: 7px;
 }
-.top-avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    background: #E5EAF0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    color: var(--navy);
-    font-weight: 700;
-    border: 1px solid var(--border);
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 8px;
 }
-.top-avatar img {
-    width: 100%;
-    height: 100%;
+.profile-top img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid white;
     object-fit: cover;
 }
-/* CONTENT */
-.content {
-    padding: 25px 35px 45px;
-    max-width: 1500px;
-    margin: auto;
-}
-/* STORE STATUS */
-.store-status {
-    background: #E8F7F0;
-    border: 1px solid #C9EBDD;
-    color: #137A50;
-    padding: 11px 15px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-    font-size: 12px;
-}
-.status-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-.store-status i {
-    width: 17px;
-}
-.store-status a {
-    color: #137A50;
+.profile-top span {
+    font-size: 11px;
     font-weight: 700;
-    text-decoration: none;
 }
-/* COMPACT TIKTOK-STYLE PROFILE */
-.vendor-card {
-    background: white;
+/* GLASS PANELS */
+.glass {
+    background: var(--glass);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 25px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
 }
-.vendor-banner {
-    height: 88px;
-    background:
-        linear-gradient(110deg, rgba(16,42,67,.96), rgba(25,75,105,.75)),
-        linear-gradient(45deg, #102A43, #35627D);
-    background-size: cover;
-    background-position: center;
+/* STORE PROFILE BANNER */
+.store-banner {
+    height: 105px;
+    border-radius: 18px 18px 0 0;
     position: relative;
+    background:
+        linear-gradient(90deg, rgba(9,35,57,.25), rgba(9,35,57,.05)),
+        url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1500&q=85')
+        center 45%/cover no-repeat;
 }
 .banner-edit {
     position: absolute;
-    top: 10px;
-    right: 12px;
-    background: rgba(255,255,255,.92);
-    color: var(--navy);
-    border: none;
-    border-radius: 7px;
-    padding: 7px 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    right: 14px;
+    top: 12px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(10,35,57,.65);
+    color: white;
+    padding: 8px 11px;
+    border-radius: 30px;
     font-size: 10px;
-    font-weight: 700;
+    cursor: pointer;
 }
-.banner-edit i {
-    width: 13px;
-    height: 13px;
+.store-profile {
+    border-radius: 0 0 18px 18px;
+    padding: 0 20px 18px;
+    margin-bottom: 22px;
 }
 .profile-row {
     display: flex;
-    align-items: center;
-    padding: 0 20px 13px;
-    min-height: 82px;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: -37px;
     position: relative;
 }
-.profile-photo-wrap {
+.store-avatar {
     width: 76px;
     height: 76px;
     border-radius: 50%;
-    border: 4px solid white;
-    background: #E7ECF0;
-    margin-top: -39px;
-    position: relative;
-    flex-shrink: 0;
-    overflow: hidden;
-}
-.profile-photo-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-}
-.profile-placeholder {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    place-items: center;
-    color: var(--navy);
-    font-size: 24px;
-    font-weight: 800;
-}
-.profile-edit {
-    position: absolute;
-    bottom: 3px;
-    right: 2px;
-    width: 24px;
-    height: 24px;
-    background: var(--orange);
-    color: white;
-    border: 2px solid white;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    z-index: 2;
-}
-.profile-edit i {
-    width: 12px;
-    height: 12px;
-}
-.profile-details {
-    padding-left: 12px;
-    padding-top: 8px;
-    min-width: 0;
-    flex: 1;
-}
-.profile-details h2 {
-    color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 5px;
-    font-weight: 800;
-}
-.profile-details p {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.5;
-}
-.profile-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: 12px;
-}
-.edit-profile-btn {
-    border: 1px solid var(--border);
+    border: 4px solid #163954;
     background: white;
-    color: var(--navy);
-    padding: 9px 12px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    object-fit: cover;
 }
-.edit-profile-btn i {
-    width: 14px;
-    height: 14px;
+.edit-profile {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.14);
+    color: white;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+.store-details {
+    margin-top: 8px;
+}
+.store-details h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+.store-details p {
+    color: #d1e0ed;
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+.store-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    color: #ffd0a9;
+    font-size: 10px;
+    font-weight: 700;
 }
 /* SECTION HEADINGS */
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin: 25px 0 13px;
 }
-.section-heading h3 {
-    color: var(--navy);
-    font-size: 16px;
+.section-heading h2 {
+    font-size: 15px;
     font-weight: 800;
 }
-.section-heading a {
-    font-size: 11px;
-    text-decoration: none;
-    color: var(--orange);
-    font-weight: 700;
+.section-heading span {
+    color: #d0dfeb;
+    font-size: 10px;
 }
-/* ANALYTICS */
-.analytics-grid {
+/* STATS */
+.stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 28px;
+    gap: 13px;
 }
-.analytics-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
+.stat-card {
     padding: 17px;
-    min-width: 0;
+    border-radius: 15px;
+    min-height: 116px;
 }
-.analytics-top {
+.stat-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    color: #d4e1ec;
+    font-size: 10px;
 }
-.analytics-icon {
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 13px;
+}
+.stat-card h3 {
+    font-size: 23px;
+    margin-top: 13px;
+    font-weight: 800;
+}
+.stat-card small {
+    display: block;
+    color: #c7d9e8;
+    font-size: 9px;
+    margin-top: 5px;
+}
+/* QUICK ACTIONS */
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 13px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid var(--border);
+    color: white;
+    transition: .2s;
+}
+.quick-action:hover {
+    background: rgba(255,255,255,.22);
+    transform: translateY(-2px);
+}
+.quick-action i {
     width: 35px;
     height: 35px;
     display: grid;
     place-items: center;
-    border-radius: 9px;
-    background: #EAF0F7;
-    color: var(--navy);
-}
-.analytics-icon.orange {
-    background: #FFF0E5;
-    color: #E87922;
-}
-.analytics-icon.green {
-    background: #E8F7F0;
-    color: #159B68;
-}
-.analytics-icon.purple {
-    background: #F1ECFF;
-    color: #7654C5;
-}
-.analytics-icon i {
-    width: 18px;
-}
-.analytics-change {
-    font-size: 10px;
-    color: var(--green);
-    font-weight: 700;
-}
-.analytics-card h2 {
-    color: var(--navy);
-    font-size: 22px;
-    margin-bottom: 5px;
-}
-.analytics-card p {
-    color: var(--muted);
-    font-size: 11px;
-}
-/* QUICK ACTIONS */
-.quick-section {
-    margin-bottom: 28px;
-}
-.quick-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
-}
-.quick-card {
-    background: white;
-    border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 17px;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    text-decoration: none;
-    transition: .2s;
+    background: rgba(255,138,52,.25);
+    color: #ffc08f;
+    font-size: 14px;
+}
+.quick-action strong {
+    display: block;
+    font-size: 10px;
+}
+.quick-action span {
+    display: block;
+    color: #c7d9e8;
+    font-size: 9px;
+    margin-top: 4px;
+}
+/* BOTTOM GRID */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 15px;
+    margin-top: 23px;
+}
+.panel {
+    padding: 18px;
+    border-radius: 16px;
     min-width: 0;
 }
-.quick-card:hover {
-    border-color: var(--orange);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(16,42,67,.05);
-}
-.quick-icon {
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: #FFF0E5;
-    color: #E87922;
-    border-radius: 9px;
-}
-.quick-icon.blue {
-    background: #EAF0F7;
-    color: var(--navy);
-}
-.quick-icon.green {
-    background: #E8F7F0;
-    color: var(--green);
-}
-.quick-icon i {
-    width: 19px;
-}
-.quick-card h4 {
-    font-size: 12px;
-    color: var(--navy);
-    margin-bottom: 4px;
-}
-.quick-card p {
-    font-size: 10px;
-    color: var(--muted);
-    line-height: 1.4;
-}
-/* RECENT ORDERS */
-.orders-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    overflow: hidden;
-}
-.orders-header {
-    padding: 17px 20px;
+.panel-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
 }
-.orders-header h3 {
-    font-size: 15px;
-    color: var(--navy);
+.panel-heading h3 {
+    font-size: 13px;
+    font-weight: 800;
 }
-.orders-header a {
-    color: var(--orange);
-    text-decoration: none;
-    font-size: 11px;
+.panel-heading a {
+    font-size: 10px;
+    color: #ffd0a9;
     font-weight: 700;
 }
-.table-wrap {
-    overflow-x: auto;
-}
-table {
+.order-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 600px;
-}
-th, td {
-    padding: 15px 20px;
     text-align: left;
-    border-bottom: 1px solid #F0F2F4;
-    font-size: 11px;
 }
-th {
-    color: var(--muted);
-    background: #FAFBFC;
-    font-weight: 700;
+.order-table th {
+    color: #afc3d5;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 10px 7px;
+    border-bottom: 1px solid var(--border);
 }
-td {
-    color: var(--text);
+.order-table td {
+    font-size: 10px;
+    padding: 13px 7px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
 }
-.order-id {
-    color: var(--navy);
-    font-weight: 800;
+.order-table tr:last-child td {
+    border-bottom: none;
 }
 .status {
     display: inline-block;
-    padding: 6px 9px;
+    padding: 5px 8px;
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
+    background: rgba(255,255,255,.15);
 }
 .status.pending {
-    color: #B66A12;
-    background: #FFF5E6;
+    color: #ffd29b;
 }
 .status.completed {
-    color: #138452;
-    background: #E8F7F0;
+    color: #a5f2c1;
 }
-.status.processing {
-    color: #365DAB;
-    background: #EBF1FF;
+.status.cancelled {
+    color: #ffb4b4;
 }
-.empty-orders {
+.empty-state {
     text-align: center;
-    padding: 35px 15px;
-    color: var(--muted);
-    font-size: 12px;
+    padding: 30px 10px;
+    color: #d0dfeb;
 }
-/* MOBILE MENU */
+.empty-state i {
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #ffc08f;
+}
+.empty-state h4 {
+    font-size: 12px;
+    color: white;
+    margin-bottom: 6px;
+}
+.empty-state p {
+    font-size: 10px;
+    line-height: 1.6;
+}
+/* STORE LINK PANEL */
+.store-link-box {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,.08);
+}
+.store-link-box label {
+    display: block;
+    font-size: 9px;
+    color: #cbdbe8;
+    margin-bottom: 9px;
+}
+.link-row {
+    display: flex;
+    gap: 7px;
+}
+.link-row input {
+    width: 100%;
+    min-width: 0;
+    background: rgba(0,0,0,.16);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 10px;
+    outline: none;
+}
+.copy-btn {
+    border: none;
+    background: var(--orange);
+    color: #172d40;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 10px;
+    cursor: pointer;
+}
+.share-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.12);
+    color: white;
+    padding: 11px;
+    border-radius: 9px;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.share-btn i {
+    margin-right: 6px;
+    color: #8ff0b1;
+}
+.store-tip {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,138,52,.13);
+    border: 1px solid rgba(255,138,52,.25);
+    color: #ffe0c8;
+    font-size: 10px;
+    line-height: 1.6;
+}
+/* MOBILE */
 .mobile-menu {
     display: none;
-    border: none;
-    background: transparent;
-    color: var(--navy);
 }
-/* PROFILE EDIT MODAL */
-.modal-overlay {
+.overlay {
+    display: none;
     position: fixed;
     inset: 0;
-    background: rgba(10,25,40,.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    z-index: 500;
+    background: rgba(0,0,0,.5);
+    z-index: 90;
 }
-.modal-overlay.show {
-    display: flex;
-}
-.modal {
-    background: white;
-    border-radius: 13px;
-    padding: 24px;
-    width: 100%;
-    max-width: 430px;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-.modal-header h3 {
-    color: var(--navy);
-    font-size: 17px;
-}
-.close-modal {
-    background: #F2F4F6;
-    border: none;
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-}
-.form-group {
-    margin-bottom: 15px;
-}
-.form-group label {
-    display: block;
-    color: var(--navy);
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-.form-group input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    outline: none;
-    font-size: 14px;
-}
-.form-group input:focus {
-    border-color: var(--orange);
-}
-.save-btn {
-    width: 100%;
-    border: none;
-    background: var(--navy);
-    color: white;
-    padding: 13px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 12px;
-}
-/* RESPONSIVE */
 @media(max-width:1100px) {
-    .analytics-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
     .quick-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .content {
-        padding: 22px;
-    }
-    .topbar {
-        padding: 0 22px;
-    }
 }
-@media(max-width:760px) {
+@media(max-width:800px) {
     .sidebar {
         transform: translateX(-100%);
-        transition: .25s;
     }
     .sidebar.open {
         transform: translateX(0);
     }
-    .main {
-        margin-left: 0;
-    }
-    .mobile-menu {
+    .overlay.show {
         display: block;
     }
-    .topbar {
-        height: 65px;
-        padding: 0 15px;
+    .main {
+        margin-left: 0;
+        padding: 17px 16px 35px;
     }
-    .top-left h2 {
-        font-size: 15px;
+    .mobile-menu {
+        display: grid;
     }
-    .top-left p {
-        font-size: 10px;
-    }
-    .content {
-        padding: 16px 13px 35px;
-    }
-    .vendor-banner {
-        height: 72px;
-    }
-    .profile-row {
-        padding: 0 12px 12px;
-        min-height: 72px;
-    }
-    .profile-photo-wrap {
-        width: 65px;
-        height: 65px;
-        margin-top: -33px;
-    }
-    .profile-details {
-        padding-left: 8px;
-        padding-top: 7px;
-    }
-    .profile-details h2 {
-        font-size: 14px;
-    }
-    .profile-details p {
-        font-size: 10px;
-    }
-    .profile-actions {
-        margin-left: 5px;
-    }
-    .edit-profile-btn {
-        padding: 8px;
-        font-size: 0;
-    }
-    .edit-profile-btn i {
-        width: 15px;
-        height: 15px;
-    }
-    .analytics-grid {
-        gap: 10px;
-    }
-    .analytics-card {
-        padding: 13px;
-    }
-    .analytics-card h2 {
+    .topbar h1 {
         font-size: 19px;
     }
-    .quick-grid {
-        gap: 9px;
-    }
-    .quick-card {
-        padding: 12px;
-        gap: 9px;
-    }
-    .quick-icon {
-        width: 34px;
-        height: 34px;
-    }
-    .quick-card h4 {
-        font-size: 11px;
-    }
-    .quick-card p {
-        font-size: 9px;
-    }
-    .store-status {
-        font-size: 10px;
-        align-items: flex-start;
+    .bottom-grid {
+        grid-template-columns: 1fr;
     }
 }
-@media(max-width:390px) {
-    .analytics-card h2 {
+@media(max-width:520px) {
+    body {
+        background-attachment: scroll;
+    }
+    .main {
+        padding: 14px 12px 30px;
+    }
+    .topbar {
+        margin-bottom: 18px;
+    }
+    .topbar h1 {
         font-size: 17px;
     }
-    .analytics-card p {
+    .topbar p {
         font-size: 10px;
     }
-    .profile-details p {
-        font-size: 9px;
+    .profile-top span {
+        display: none;
     }
     .top-actions {
         gap: 6px;
     }
-    .icon-btn,
-    .top-avatar {
-        width: 34px;
-        height: 34px;
+    .icon-button {
+        width: 35px;
+        height: 35px;
+    }
+    .store-banner {
+        height: 75px;
+    }
+    .store-profile {
+        padding: 0 13px 15px;
+    }
+    .store-avatar {
+        width: 65px;
+        height: 65px;
+    }
+    .profile-row {
+        margin-top: -31px;
+    }
+    .store-details h2 {
+        font-size: 16px;
+    }
+    .stats-grid {
+        gap: 9px;
+    }
+    .stat-card {
+        padding: 13px;
+        min-height: 105px;
+    }
+    .stat-card h3 {
+        font-size: 20px;
+    }
+    .quick-grid {
+        gap: 8px;
+    }
+    .quick-action {
+        padding: 12px 9px;
+        gap: 8px;
+    }
+    .quick-action i {
+        width: 31px;
+        height: 31px;
+    }
+    .quick-action strong {
+        font-size: 9px;
+    }
+    .panel {
+        padding: 13px;
+    }
+    .order-table th,
+    .order-table td {
+        padding: 10px 5px;
+        font-size: 9px;
+    }
+}
+@media(max-width:360px) {
+    .quick-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>
 </head>
 <body>
-<div class="layout">
+<div class="app">
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
     <div class="logo-box">
         <img src="logo.PNG" alt="Vend9ja Logo">
     </div>
-    <div class="menu-label">MAIN MENU</div>
+    <div class="store-mini">
+        <img src="https://placehold.co/100x100/102A43/FFFFFF?text=V" alt="Store">
+        <div>
+            <strong id="sideStoreName">Your Store</strong>
+            <span>Vendor Account</span>
+        </div>
+    </div>
+    <div class="nav-title">Main Menu</div>
     <a href="dashboard.html" class="nav-link active">
-        <i data-lucide="layout-dashboard"></i>
-        Dashboard
+        <i class="fa-solid fa-house"></i> Dashboard
     </a>
     <a href="products.html" class="nav-link">
-        <i data-lucide="package"></i>
-        Products
+        <i class="fa-solid fa-box"></i> Products
+    </a>
+    <a href="add-product.html" class="nav-link">
+        <i class="fa-solid fa-circle-plus"></i> Add Product
     </a>
     <a href="categories.html" class="nav-link">
-        <i data-lucide="layers"></i>
-        Categories
+        <i class="fa-solid fa-layer-group"></i> Categories
     </a>
     <a href="orders.html" class="nav-link">
-        <i data-lucide="shopping-bag"></i>
-        Orders
+        <i class="fa-solid fa-cart-shopping"></i> Orders
     </a>
     <a href="customers.html" class="nav-link">
-        <i data-lucide="users"></i>
-        Customers
+        <i class="fa-solid fa-users"></i> Customers
     </a>
-    <div class="menu-label">STORE MANAGEMENT</div>
+    <div class="nav-title">Store Management</div>
     <a href="store-design.html" class="nav-link">
-        <i data-lucide="palette"></i>
-        Store Design
+        <i class="fa-solid fa-palette"></i> Store Design
     </a>
     <a href="store-link.html" class="nav-link">
-        <i data-lucide="globe"></i>
-        Store Link & Domain
+        <i class="fa-solid fa-link"></i> Store Link & Domain
     </a>
     <a href="marketing.html" class="nav-link">
-        <i data-lucide="megaphone"></i>
-        Marketing
+        <i class="fa-solid fa-bullhorn"></i> Marketing
     </a>
     <a href="discounts.html" class="nav-link">
-        <i data-lucide="tag"></i>
-        Discounts
+        <i class="fa-solid fa-tags"></i> Discounts
     </a>
-    <div class="menu-label">BUSINESS</div>
+    <div class="nav-title">Business</div>
     <a href="analytics.html" class="nav-link">
-        <i data-lucide="chart-no-axes-combined"></i>
-        Analytics
+        <i class="fa-solid fa-chart-line"></i> Analytics
     </a>
     <a href="payments.html" class="nav-link">
-        <i data-lucide="credit-card"></i>
-        Payments
+        <i class="fa-solid fa-wallet"></i> Payments
     </a>
+    <div class="nav-title">Account</div>
     <a href="settings.html" class="nav-link">
-        <i data-lucide="settings"></i>
-        Settings
+        <i class="fa-solid fa-gear"></i> Settings
+    </a>
+    <a href="help.html" class="nav-link">
+        <i class="fa-solid fa-circle-question"></i> Help & Support
     </a>
     <div class="sidebar-bottom">
-        <a href="help.html" class="nav-link">
-            <i data-lucide="circle-help"></i>
-            Help & Support
-        </a>
         <a href="login.html" class="nav-link">
-            <i data-lucide="log-out"></i>
-            Log Out
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
         </a>
     </div>
 </aside>
-<!-- MAIN -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<!-- MAIN CONTENT -->
 <main class="main">
-    <!-- TOP HEADER -->
     <header class="topbar">
-        <div class="top-left">
-            <button class="mobile-menu" onclick="toggleSidebar()">
-                <i data-lucide="menu"></i>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <button class="icon-button mobile-menu" onclick="openSidebar()" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
             </button>
             <div>
-                <h2>Dashboard</h2>
-                <p>Welcome back to your business.</p>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's what's happening with your store.</p>
             </div>
         </div>
         <div class="top-actions">
-            <button class="icon-btn" onclick="shareStore()" title="Share store">
-                <i data-lucide="share-2"></i>
+            <button class="icon-button" onclick="shareStore()" title="Share store">
+                <i class="fa-solid fa-share-nodes"></i>
             </button>
-            <button class="icon-btn" title="Notifications" onclick="showMessage('Notifications will be available when your backend is connected.')">
-                <i data-lucide="bell"></i>
+            <button class="icon-button" onclick="showNotifications()" title="Notifications">
+                <i class="fa-regular fa-bell"></i>
                 <span class="notification-dot"></span>
             </button>
-            <div class="top-avatar" id="topAvatar">
-                V
+            <div class="profile-top">
+                <img src="https://placehold.co/100x100/102A43/FFFFFF?text=V" alt="Profile">
+                <span>My Account</span>
             </div>
         </div>
     </header>
-    <div class="content">
-        <!-- STORE STATUS -->
-        <div class="store-status">
-            <div class="status-left">
-                <i data-lucide="check-circle"></i>
-                <span>Your store profile is ready to be customised.</span>
-            </div>
-            <a href="store-link.html">View Store</a>
-        </div>
-        <!-- COMPACT PROFILE CARD -->
-        <section class="vendor-card">
-            <div class="vendor-banner" id="vendorBanner">
-                <button class="banner-edit" onclick="document.getElementById('bannerInput').click()">
-                    <i data-lucide="camera"></i>
-                    Edit Banner
-                </button>
-                <input type="file" id="bannerInput" accept="image/*" hidden>
-            </div>
-            <div class="profile-row">
-                <div class="profile-photo-wrap">
-                    <div class="profile-placeholder" id="profilePlaceholder">
-                        V
-                    </div>
-                    <img id="profilePhoto" alt="Store profile photo">
-                    <button class="profile-edit" onclick="document.getElementById('profileInput').click()" title="Change profile photo">
-                        <i data-lucide="camera"></i>
-                    </button>
-                    <input type="file" id="profileInput" accept="image/*" hidden>
-                </div>
-                <div class="profile-details">
-                    <h2 id="storeName">Your Store Name</h2>
-                    <p id="storeDescription">Welcome to your Vend9ja store.</p>
-                </div>
-                <div class="profile-actions">
-                    <button class="edit-profile-btn" onclick="openProfileModal()">
-                        <i data-lucide="edit-3"></i>
-                        Edit Profile
-                    </button>
-                </div>
-            </div>
-        </section>
-        <!-- ANALYTICS -->
-        <section>
-            <div class="section-heading">
-                <h3>Store Analytics</h3>
-                <a href="analytics.html">View Details →</a>
-            </div>
-            <div class="analytics-grid">
-                <div class="analytics-card">
-                    <div class="analytics-top">
-                        <div class="analytics-icon">
-                            <i data-lucide="wallet"></i>
-                        </div>
-                        <span class="analytics-change">Today</span>
-                    </div>
-                    <h2>₦0.00</h2>
-                    <p>Total Sales</p>
-                </div>
-                <div class="analytics-card">
-                    <div class="analytics-top">
-                        <div class="analytics-icon orange">
-                            <i data-lucide="shopping-cart"></i>
-                        </div>
-                        <span class="analytics-change">Today</span>
-                    </div>
-                    <h2>0</h2>
-                    <p>Total Orders</p>
-                </div>
-                <div class="analytics-card">
-                    <div class="analytics-top">
-                        <div class="analytics-icon green">
-                            <i data-lucide="users"></i>
-                        </div>
-                        <span class="analytics-change">All time</span>
-                    </div>
-                    <h2>0</h2>
-                    <p>Total Customers</p>
-                </div>
-                <div class="analytics-card">
-                    <div class="analytics-top">
-                        <div class="analytics-icon purple">
-                            <i data-lucide="eye"></i>
-                        </div>
-                        <span class="analytics-change">All time</span>
-                    </div>
-                    <h2>0</h2>
-                    <p>Store Visitors</p>
-                </div>
-            </div>
-        </section>
-        <!-- QUICK ACTIONS -->
-        <section class="quick-section">
-            <div class="section-heading">
-                <h3>Quick Actions</h3>
-                <span style="font-size:10px;color:#8293A5;">Manage your store easily</span>
-            </div>
-            <div class="quick-grid">
-                <a href="add-product.html" class="quick-card">
-                    <div class="quick-icon">
-                        <i data-lucide="plus"></i>
-                    </div>
-                    <div>
-                        <h4>Add Product</h4>
-                        <p>Upload a new product</p>
-                    </div>
-                </a>
-                <a href="orders.html" class="quick-card">
-                    <div class="quick-icon blue">
-                        <i data-lucide="shopping-bag"></i>
-                    </div>
-                    <div>
-                        <h4>Manage Orders</h4>
-                        <p>Check customer orders</p>
-                    </div>
-                </a>
-                <a href="store-design.html" class="quick-card">
-                    <div class="quick-icon green">
-                        <i data-lucide="palette"></i>
-                    </div>
-                    <div>
-                        <h4>Customise Store</h4>
-                        <p>Change your store look</p>
-                    </div>
-                </a>
-                <a href="store-link.html" class="quick-card">
-                    <div class="quick-icon">
-                        <i data-lucide="globe"></i>
-                    </div>
-                    <div>
-                        <h4>Store Link</h4>
-                        <p>Share your online store</p>
-                    </div>
-                </a>
-            </div>
-        </section>
-        <!-- RECENT ORDERS -->
-        <section>
-            <div class="section-heading">
-                <h3>Recent Orders</h3>
-                <a href="orders.html">View All Orders →</a>
-            </div>
-            <div class="orders-card">
-                <div class="orders-header">
-                    <h3>Latest Transactions</h3>
-                    <a href="orders.html">Manage Orders</a>
-                </div>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ORDER ID</th>
-                                <th>CUSTOMER</th>
-                                <th>DATE</th>
-                                <th>AMOUNT</th>
-                                <th>STATUS</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ordersBody">
-                            <tr>
-                                <td colspan="5" class="empty-orders">
-                                    <i data-lucide="shopping-bag" style="width:25px;margin-bottom:8px;"></i>
-                                    <br>
-                                    No orders yet. Your customer orders will appear here.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </div>
-</main>
-</div>
-<!-- EDIT PROFILE MODAL -->
-<div class="modal-overlay" id="profileModal">
-    <div class="modal">
-        <div class="modal-header">
-            <h3>Edit Store Profile</h3>
-            <button class="close-modal" onclick="closeProfileModal()">
-                <i data-lucide="x"></i>
+    <!-- STORE PROFILE -->
+    <section>
+        <div class="store-banner">
+            <button class="banner-edit" onclick="location.href='store-design.html'">
+                <i class="fa-solid fa-camera"></i> Edit Banner
             </button>
         </div>
-        <form id="profileForm">
-            <div class="form-group">
-                <label>Store Name</label>
-                <input type="text" id="editStoreName" placeholder="Enter your store name">
+        <div class="store-profile glass">
+            <div class="profile-row">
+                <img class="store-avatar"
+                     src="https://placehold.co/150x150/102A43/FFFFFF?text=V"
+                     alt="Store Profile">
+                <button class="edit-profile" onclick="location.href='store-design.html'">
+                    <i class="fa-solid fa-pen"></i> Edit Profile
+                </button>
             </div>
-            <div class="form-group">
-                <label>Business Description</label>
-                <input type="text" id="editDescription" placeholder="What does your business sell?">
+            <div class="store-details">
+                <h2 id="storeName">Your Store Name</h2>
+                <p>Your business, your website, your Vend9ja. Manage your online store from one place.</p>
+                <a href="store-link.html" class="store-url">
+                    <i class="fa-solid fa-globe"></i>
+                    Manage Your Store Link
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
             </div>
-            <button type="submit" class="save-btn">Save Changes</button>
-        </form>
+        </div>
+    </section>
+    <!-- ANALYTICS -->
+    <div class="section-heading">
+        <h2>Store Overview</h2>
+        <span>Business summary</span>
     </div>
+    <section class="stats-grid">
+        <div class="stat-card glass">
+            <div class="stat-top">
+                Total Sales
+                <span class="stat-icon"><i class="fa-solid fa-naira-sign"></i></span>
+            </div>
+            <h3>₦0.00</h3>
+            <small>Sales revenue</small>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-top">
+                Total Orders
+                <span class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+            </div>
+            <h3>0</h3>
+            <small>All customer orders</small>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-top">
+                Total Products
+                <span class="stat-icon"><i class="fa-solid fa-box"></i></span>
+            </div>
+            <h3 id="productCount">0</h3>
+            <small>Products in your store</small>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-top">
+                Customers
+                <span class="stat-icon"><i class="fa-solid fa-users"></i></span>
+            </div>
+            <h3>0</h3>
+            <small>Your customer count</small>
+        </div>
+    </section>
+    <!-- QUICK ACTIONS -->
+    <div class="section-heading">
+        <h2>Quick Actions</h2>
+        <span>Manage your business faster</span>
+    </div>
+    <section class="quick-grid">
+        <a href="add-product.html" class="quick-action">
+            <i class="fa-solid fa-plus"></i>
+            <div>
+                <strong>Add Product</strong>
+                <span>Upload a new product</span>
+            </div>
+        </a>
+        <a href="orders.html" class="quick-action">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <div>
+                <strong>View Orders</strong>
+                <span>Manage customer orders</span>
+            </div>
+        </a>
+        <a href="store-link.html" class="quick-action">
+            <i class="fa-solid fa-link"></i>
+            <div>
+                <strong>Share Store</strong>
+                <span>Get your store link</span>
+            </div>
+        </a>
+        <a href="discounts.html" class="quick-action">
+            <i class="fa-solid fa-percent"></i>
+            <div>
+                <strong>Create Discount</strong>
+                <span>Offer customers discounts</span>
+            </div>
+        </a>
+    </section>
+    <!-- RECENT ORDERS AND STORE LINK -->
+    <section class="bottom-grid">
+        <div class="panel glass">
+            <div class="panel-heading">
+                <h3>Recent Orders</h3>
+                <a href="orders.html">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="empty-state">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h4>No Orders Yet</h4>
+                <p>Your customer orders will appear here when shoppers start buying from your store.</p>
+            </div>
+        </div>
+        <div class="panel glass">
+            <div class="panel-heading">
+                <h3>Your Store Link</h3>
+                <a href="store-link.html">Manage</a>
+            </div>
+            <div class="store-link-box">
+                <label>Your storefront address</label>
+                <div class="link-row">
+                    <input id="storeLink" type="text"
+                           value="Your Vend9ja store link will appear here"
+                           readonly>
+                    <button class="copy-btn" onclick="copyStoreLink()">Copy</button>
+                </div>
+                <button class="share-btn" onclick="shareStore()">
+                    <i class="fa-brands fa-whatsapp"></i> Share Your Store
+                </button>
+            </div>
+            <div class="store-tip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <strong>Grow your business:</strong>
+                Share your store link with customers on WhatsApp, Instagram and other social platforms.
+            </div>
+        </div>
+    </section>
+</main>
 </div>
 <script>
-lucide.createIcons();
-/* MOBILE SIDEBAR */
-function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
+function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
 }
-/* PROFILE MODAL */
-function openProfileModal() {
-    document.getElementById('editStoreName').value =
-        document.getElementById('storeName').textContent;
-    document.getElementById('editDescription').value =
-        document.getElementById('storeDescription').textContent;
-    document.getElementById('profileModal').classList.add('show');
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
 }
-function closeProfileModal() {
-    document.getElementById('profileModal').classList.remove('show');
-}
-document.getElementById('profileForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const name = document.getElementById('editStoreName').value.trim();
-    const description = document.getElementById('editDescription').value.trim();
-    if (!name) {
-        showMessage('Please enter your store name.');
+function copyStoreLink() {
+    const input = document.getElementById('storeLink');
+    if (!input.value || input.value.includes('will appear')) {
+        alert('Your store link will be available after your store setup is connected.');
         return;
     }
-    document.getElementById('storeName').textContent = name;
-    document.getElementById('storeDescription').textContent =
-        description || 'Welcome to my Vend9ja store.';
-    document.getElementById('profilePlaceholder').textContent =
-        name.charAt(0).toUpperCase();
-    document.getElementById('topAvatar').textContent =
-        name.charAt(0).toUpperCase();
-    closeProfileModal();
-    showMessage('Profile preview updated. Connect your backend to save changes permanently.');
-});
-/* PROFILE PHOTO PREVIEW */
-document.getElementById('profileInput').addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-        showMessage('Please select an image file.');
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        const image = document.getElementById('profilePhoto');
-        image.src = event.target.result;
-        image.style.display = 'block';
-        document.getElementById('profilePlaceholder').style.display = 'none';
-        const avatar = document.getElementById('topAvatar');
-        avatar.innerHTML = `<img src="${event.target.result}" alt="Profile">`;
-        lucide.createIcons();
-    };
-    reader.readAsDataURL(file);
-});
-/* BANNER PREVIEW */
-document.getElementById('bannerInput').addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-        showMessage('Please select an image file.');
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        document.getElementById('vendorBanner').style.backgroundImage =
-            `url("${event.target.result}")`;
-    };
-    reader.readAsDataURL(file);
-});
-/* SHARE STORE */
-function shareStore() {
-    const storeUrl = window.location.origin + '/your-store';
-    if (navigator.share) {
-        navigator.share({
-            title: 'My Vend9ja Store',
-            text: 'Visit my online store!',
-            url: storeUrl
-        }).catch(() => {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(storeUrl)
-            .then(() => showMessage('Store link copied!'))
-            .catch(() => showMessage('Sharing will be available when your store link is connected.'));
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(input.value)
+            .then(() => alert('Store link copied!'))
+            .catch(() => fallbackCopy(input));
     } else {
-        showMessage('Your store sharing link will be available after setup.');
+        fallbackCopy(input);
     }
 }
-/* MESSAGE */
-function showMessage(message) {
-    alert(message);
+function fallbackCopy(input) {
+    input.select();
+    try {
+        document.execCommand('copy');
+        alert('Store link copied!');
+    } catch (error) {
+        alert('Unable to copy. Please copy the link manually.');
+    }
 }
-/* CLOSE MODAL WHEN OUTSIDE IS CLICKED */
-document.getElementById('profileModal').addEventListener('click', function(e) {
-    if (e.target === this) closeProfileModal();
+function shareStore() {
+    const link = document.getElementById('storeLink').value;
+    if (!link || link.includes('will appear')) {
+        alert('Your store link will be available after store setup.');
+        return;
+    }
+    const message = 'Check out my online store: ' + link;
+    const whatsapp = 'https://wa.me/?text=' + encodeURIComponent(message);
+    window.open(whatsapp, '_blank');
+}
+function showNotifications() {
+    alert('Your notifications will appear here once the notification system is connected.');
+}
+/*
+  FRONTEND PREVIEW ONLY
+  These values are temporary examples.
+  Real store information, sales, orders and analytics
+  will come from the backend when it is connected.
+*/
+document.addEventListener('DOMContentLoaded', function() {
+    const savedName = sessionStorage.getItem('vend9ja_store_name');
+    if (savedName) {
+        document.getElementById('storeName').textContent = savedName;
+        document.getElementById('sideStoreName').textContent = savedName;
+    }
+    const savedProduct = sessionStorage.getItem('vend9ja_new_product');
+    if (savedProduct) {
+        try {
+            const product = JSON.parse(savedProduct);
+            if (product && product.name) {
+                document.getElementById('productCount').textContent = '1';
+            }
+        } catch (error) {
+            console.log('No temporary product information found.');
+        }
+    }
 });
 </script>
 </body>
