@@ -3,1889 +3,1304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102A43">
-<title>Dashboard | Vend9ja</title>
+<title>Vend9ja | Dashboard</title>
 <style>
 :root {
-    --navy:#102A43;
-    --navy2:#193B5A;
-    --orange:#FF8A34;
-    --orange-light:#FFF1E6;
-    --green:#16A765;
-    --bg:#F0F4F8;
-    --white:#FFFFFF;
-    --text:#263B53;
-    --muted:#8492A6;
-    --border:#E2E9F0;
+    --navy: #102A43;
+    --navy-light: #193B5B;
+    --orange: #FF8A34;
+    --orange-dark: #F47A20;
+    --green: #42A66D;
+    --background: #F3F6F9;
+    --white: #FFFFFF;
+    --text: #172B45;
+    --muted: #8492A6;
+    --border: #E3EAF0;
 }
 * {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 body {
-    font-family:Arial,Helvetica,sans-serif;
-    background:var(--bg);
-    color:var(--navy);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
 }
-button,input,textarea {
-    font:inherit;
-}
-button,a {
-    -webkit-tap-highlight-color:transparent;
+button, input {
+    font: inherit;
 }
 button {
-    cursor:pointer;
-    border:0;
-}
-a {
-    color:inherit;
-    text-decoration:none;
+    cursor: pointer;
+    border: none;
 }
 svg {
-    width:20px;
-    height:20px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:1.8;
-    stroke-linecap:round;
-    stroke-linejoin:round;
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
-.icon-library {
-    display:none;
-}
-/* SIDEBAR */
-.sidebar {
-    position:fixed;
-    inset:0 auto 0 0;
-    width:255px;
-    background:var(--navy);
-    color:white;
-    padding:24px 15px;
-    overflow-y:auto;
-    z-index:100;
-    transition:transform .3s ease;
-}
-.brand {
-    padding:0 10px 24px;
-    border-bottom:1px solid rgba(255,255,255,.15);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-.brand img {
-    display:block;
-    width:190px;
-    max-width:100%;
-    height:auto;
-    object-fit:contain;
-    background:transparent;
-    border:0;
-    padding:0;
-}
-.close-sidebar {
-    display:none;
-    background:transparent;
-    color:white;
-}
-.menu-heading {
-    color:#9DB0C2;
-    font-size:11px;
-    font-weight:bold;
-    letter-spacing:1.5px;
-    padding:0 12px;
-    margin:27px 0 12px;
-}
-.nav-link {
-    display:flex;
-    align-items:center;
-    gap:13px;
-    padding:13px 12px;
-    margin-bottom:5px;
-    color:#D6E0EA;
-    font-size:13px;
-    font-weight:600;
-    border-radius:9px;
-    transition:.2s;
-}
-.nav-link svg {
-    width:20px;
-    height:20px;
-    flex-shrink:0;
-}
-.nav-link:hover {
-    background:rgba(255,255,255,.09);
-    color:white;
-}
-.nav-link.active {
-    background:var(--orange);
-    color:white;
-}
-.badge {
-    margin-left:auto;
-    background:#EF5547;
-    color:white;
-    font-size:10px;
-    padding:4px 8px;
-    border-radius:20px;
-}
-.sidebar-bottom {
-    margin-top:28px;
-    border-top:1px solid rgba(255,255,255,.13);
-    padding-top:5px;
-}
-.help-card {
-    background:rgba(255,255,255,.08);
-    border-radius:10px;
-    padding:16px;
-    margin:17px 5px;
-}
-.help-card h4 {
-    font-size:13px;
-    margin-bottom:8px;
-}
-.help-card p {
-    color:#C4D0DA;
-    font-size:11px;
-    line-height:1.6;
-    margin-bottom:13px;
-}
-.help-card button {
-    background:var(--orange);
-    color:white;
-    padding:10px 13px;
-    border-radius:7px;
-    font-size:11px;
-    font-weight:bold;
-}
-/* MAIN */
-.main {
-    margin-left:255px;
-    min-height:100vh;
-}
-/* TOPBAR */
 .topbar {
-    height:78px;
-    background:white;
-    border-bottom:1px solid var(--border);
-    padding:0 30px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    position:sticky;
-    top:0;
-    z-index:50;
+    height: 94px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
 }
-.topbar-left {
-    display:flex;
-    align-items:center;
-    gap:14px;
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
 .menu-button {
-    display:none;
-    background:transparent;
-    color:var(--navy);
+    background: transparent;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
 }
 .menu-button svg {
-    width:25px;
-    height:25px;
+    width: 30px;
+    height: 30px;
 }
-.top-title {
-    font-size:19px;
-    font-weight:800;
+.top-title h2 {
+    font-size: 25px;
+    font-weight: 750;
 }
-.top-subtitle {
-    font-size:11px;
-    color:var(--muted);
-    margin-top:4px;
+.top-title p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 6px;
 }
-.topbar-right {
-    display:flex;
-    align-items:center;
-    gap:19px;
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
-.top-icon-button {
-    width:43px;
-    height:43px;
-    border-radius:10px;
-    background:#FFF1E6;
-    color:#D8752D;
-    display:grid;
-    place-items:center;
+.top-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: #FFF2E8;
+    color: #D8752D;
+    display: grid;
+    place-items: center;
+    position: relative;
 }
-.top-icon-button svg {
-    width:21px;
-    height:21px;
+.top-icon svg {
+    width: 25px;
+    height: 25px;
 }
-.notification {
-    position:relative;
-    background:transparent;
-    color:var(--navy);
+.notification-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 10px;
+    height: 10px;
+    background: #E64F4F;
+    border-radius: 50%;
 }
-.notification span {
-    position:absolute;
-    top:0;
-    right:0;
-    width:9px;
-    height:9px;
-    background:#EF5547;
-    border-radius:50%;
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #FFF0E4;
+    color: var(--orange-dark);
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
 }
-.profile {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    cursor:pointer;
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-.avatar {
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    background:var(--orange-light);
-    color:var(--orange);
-    display:grid;
-    place-items:center;
-    font-weight:bold;
-    font-size:13px;
-    overflow:hidden;
+.layout {
+    display: flex;
+    min-height: calc(100vh - 94px);
 }
-.avatar img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
+.sidebar {
+    width: 265px;
+    background: var(--navy);
+    color: #DCE6F0;
+    padding: 22px 18px;
+    position: fixed;
+    left: 0;
+    top: 94px;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 80;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
 }
-.profile strong {
-    display:block;
-    font-size:11px;
+.sidebar.open {
+    transform: translateX(0);
 }
-.profile small {
-    display:block;
-    color:var(--muted);
-    font-size:10px;
-    margin-top:4px;
+.logo-box {
+    background: #FFFFFF;
+    border-radius: 13px;
+    height: 86px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px 14px;
+    margin-bottom: 30px;
+    overflow: hidden;
 }
-/* PAGE CONTENT */
-.content {
-    max-width:1550px;
-    margin:auto;
-    padding:29px 30px 50px;
+.logo-box img {
+    display: block;
+    width: 100%;
+    max-width: 205px;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
-.welcome {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    margin-bottom:23px;
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,.15);
+    margin-bottom: 27px;
 }
-.welcome h1 {
-    font-size:25px;
-    margin-bottom:7px;
+.menu-heading {
+    color: #94A9BC;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 27px 12px 13px;
 }
-.welcome p {
-    color:var(--muted);
-    font-size:12px;
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 13px;
+    color: #DCE6F0;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    transition: .2s;
+}
+.menu-item svg {
+    width: 22px;
+    height: 22px;
+}
+.menu-item:hover,
+.menu-item.active {
+    background: var(--orange);
+    color: white;
+}
+.menu-badge {
+    margin-left: auto;
+    background: #E84E43;
+    color: white;
+    border-radius: 20px;
+    padding: 4px 9px;
+    font-size: 12px;
+}
+.sidebar-overlay {
+    position: fixed;
+    inset: 94px 0 0;
+    background: rgba(0,0,0,.42);
+    z-index: 70;
+    display: none;
+}
+.sidebar-overlay.show {
+    display: block;
+}
+.main {
+    width: 100%;
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+.welcome-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.welcome-row h1 {
+    font-size: clamp(23px, 3vw, 34px);
+    color: var(--navy);
+    font-weight: 750;
+}
+.welcome-row p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 15px;
 }
 .date-button {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    background:white;
-    border:1px solid var(--border);
-    padding:11px 14px;
-    border-radius:9px;
-    color:#64748B;
-    font-size:11px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    color: #68798D;
 }
-/* VENDOR PROFILE CARD */
-.vendor-card {
-    background:var(--navy);
-    border-radius:17px;
-    overflow:hidden;
-    position:relative;
-    margin-bottom:28px;
-    box-shadow:0 9px 24px rgba(16,42,67,.13);
+.date-button svg {
+    width: 24px;
+    height: 24px;
 }
-.vendor-banner {
-    height:190px;
-    position:relative;
-    background:
-        linear-gradient(100deg,rgba(16,42,67,.94),rgba(25,59,90,.65)),
-        linear-gradient(135deg,#193B5A,#35678B);
-    background-size:cover;
-    background-position:center;
+/* STORE PROFILE CARD */
+.store-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 27px;
+    box-shadow: 0 3px 12px rgba(16,42,67,.035);
 }
-.vendor-banner::after {
-    content:"";
-    position:absolute;
-    width:280px;
-    height:280px;
-    border:45px solid rgba(255,138,52,.17);
-    border-radius:50%;
-    right:9%;
-    top:-145px;
+.store-cover {
+    height: 190px;
+    background: linear-gradient(120deg, #102A43, #244F70, #FF9B55);
+    position: relative;
+    background-position: center;
+    background-size: cover;
 }
-.banner-edit {
-    position:absolute;
-    right:17px;
-    top:16px;
-    z-index:2;
-    background:rgba(255,255,255,.95);
-    color:var(--navy);
-    padding:10px 13px;
-    border-radius:8px;
-    font-size:10px;
-    font-weight:bold;
-    display:flex;
-    align-items:center;
-    gap:7px;
+.cover-edit {
+    position: absolute;
+    right: 17px;
+    top: 16px;
+    background: rgba(16,42,67,.82);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
 }
-.banner-edit svg {
-    width:15px;
-    height:15px;
+.cover-edit svg {
+    width: 16px;
+    height: 16px;
 }
-.vendor-details {
-    background:white;
-    padding:0 25px 22px;
-    position:relative;
+.store-info {
+    padding: 0 25px 22px;
+    display: flex;
+    align-items: flex-end;
+    gap: 17px;
+    position: relative;
 }
-.vendor-main {
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:15px;
-    margin-top:-49px;
-    position:relative;
-    z-index:3;
+.store-photo-wrap {
+    width: 105px;
+    height: 105px;
+    margin-top: -48px;
+    position: relative;
+    flex-shrink: 0;
 }
-.vendor-identity {
-    display:flex;
-    align-items:flex-end;
-    gap:16px;
-    min-width:0;
+.store-photo {
+    width: 105px;
+    height: 105px;
+    border: 5px solid white;
+    border-radius: 18px;
+    background: #FFF0E4;
+    color: var(--orange-dark);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-size: 27px;
+    font-weight: bold;
 }
-.vendor-photo {
-    width:105px;
-    height:105px;
-    border:5px solid white;
-    border-radius:17px;
-    background:#EAF0F6;
-    color:var(--navy);
-    display:grid;
-    place-items:center;
-    overflow:hidden;
-    flex-shrink:0;
-    position:relative;
+.store-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
-.vendor-photo img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
+.photo-edit {
+    position: absolute;
+    right: -5px;
+    bottom: -4px;
+    width: 32px;
+    height: 32px;
+    background: var(--orange);
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
 }
-.vendor-photo span {
-    font-size:29px;
-    font-weight:bold;
+.photo-edit svg {
+    width: 14px;
+    height: 14px;
 }
-.vendor-info {
-    padding-bottom:9px;
-    min-width:0;
+.store-details {
+    flex: 1;
+    min-width: 0;
+    padding-top: 12px;
 }
-.vendor-info h2 {
-    font-size:21px;
-    margin-bottom:6px;
-    overflow-wrap:anywhere;
+.store-details h2 {
+    font-size: 21px;
+    color: var(--navy);
 }
-.vendor-info p {
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.6;
+.store-details p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 13px;
 }
-.vendor-status {
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    color:#16834E;
-    background:#E8F7EF;
-    padding:6px 9px;
-    border-radius:20px;
-    font-size:9px;
-    font-weight:bold;
-    margin-top:8px;
-}
-.vendor-status svg {
-    width:12px;
-    height:12px;
+.store-link-text {
+    display: inline-block;
+    margin-top: 9px;
+    color: #D8752D;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
 }
 .edit-profile {
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:var(--orange);
-    color:white;
-    padding:12px 17px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:bold;
-    margin-bottom:9px;
-    white-space:nowrap;
+    background: #FFF1E6;
+    color: #C96B28;
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-weight: 650;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 3px;
 }
 .edit-profile svg {
-    width:16px;
-    height:16px;
+    width: 16px;
+    height: 16px;
 }
-.vendor-extra {
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
-    padding:17px 0 0 121px;
-    border-top:1px solid var(--border);
-    margin-top:17px;
+/* ANALYTICS */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 15px;
 }
-.vendor-extra-item {
-    display:flex;
-    align-items:center;
-    gap:7px;
-    color:#60738A;
-    font-size:10px;
+.section-title h2 {
+    font-size: 21px;
+    color: var(--navy);
 }
-.vendor-extra-item svg {
-    width:15px;
-    height:15px;
-    color:var(--orange);
-}
-/* SECTION HEADINGS */
-.section-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    margin-bottom:15px;
-}
-.section-heading h2 {
-    font-size:16px;
-}
-.text-link {
-    color:#E4772D;
-    font-size:11px;
-    font-weight:bold;
-}
-/* STATISTICS */
-.stats {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:25px;
-}
-.stat-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:19px;
-    min-width:0;
-    box-shadow:0 3px 10px rgba(16,42,67,.025);
-}
-.stat-top {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:17px;
-}
-.stat-icon {
-    width:41px;
-    height:41px;
-    border-radius:10px;
-    display:grid;
-    place-items:center;
-}
-.stat-icon svg {
-    width:21px;
-    height:21px;
-}
-.orange-bg {
-    background:#FFF0E5;
-    color:var(--orange);
-}
-.blue-bg {
-    background:#EAF2FF;
-    color:#4385E8;
-}
-.green-bg {
-    background:#E8F7EF;
-    color:#16A765;
-}
-.purple-bg {
-    background:#F1EAFE;
-    color:#8255C7;
-}
-.stat-period {
-    color:var(--muted);
-    font-size:10px;
-}
-.stat-card h2 {
-    font-size:26px;
-    margin-bottom:8px;
-    overflow-wrap:anywhere;
-}
-.stat-card p {
-    color:var(--muted);
-    font-size:11px;
-}
-.growth {
-    color:var(--green);
-    font-weight:bold;
-}
-/* SALES ANALYTICS */
-.analytics-grid {
-    display:grid;
-    grid-template-columns:1.65fr 1fr;
-    gap:17px;
-    margin-bottom:28px;
-}
-.card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px;
-    min-width:0;
-    box-shadow:0 3px 10px rgba(16,42,67,.025);
-}
-.card-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    margin-bottom:17px;
-}
-.card-heading h3 {
-    font-size:14px;
-}
-.card-heading p {
-    color:var(--muted);
-    font-size:10px;
-    margin-top:5px;
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
 }
 .period-select {
-    background:#F5F8FC;
-    border:1px solid var(--border);
-    color:#64748B;
-    padding:9px 11px;
-    border-radius:8px;
-    font-size:10px;
-    outline:none;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: #68798D;
+    outline: none;
 }
-.chart-total {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:15px;
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
 }
-.chart-total strong {
-    font-size:27px;
+.metric-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+    min-height: 158px;
 }
-.chart-total span {
-    color:var(--green);
-    font-size:10px;
-    font-weight:bold;
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
-.chart-wrap {
-    width:100%;
-    height:190px;
+.metric-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
 }
-.chart-wrap svg {
-    width:100%;
-    height:100%;
-    overflow:visible;
+.metric-icon svg {
+    width: 23px;
+    height: 23px;
 }
-.grid-line {
-    stroke:#EAF0F5;
-    stroke-width:1;
-    stroke-dasharray:4 4;
+.icon-orange {
+    background: #FFF0E5;
+    color: var(--orange);
 }
-.sales-line {
-    fill:none;
-    stroke:var(--orange);
-    stroke-width:3;
-    stroke-linecap:round;
-    stroke-linejoin:round;
+.icon-green {
+    background: #EAF6EF;
+    color: #45A76E;
 }
-.sales-fill {
-    fill:url(#salesGradient);
+.icon-blue {
+    background: #EAF1FF;
+    color: #5689E7;
 }
-.chart-labels {
-    display:flex;
-    justify-content:space-between;
-    color:var(--muted);
-    font-size:9px;
-    margin-top:9px;
+.icon-purple {
+    background: #F1EAFF;
+    color: #8661CB;
+}
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+.metric-number {
+    margin-top: 20px;
+    font-size: 27px;
+    font-weight: 750;
+    color: var(--navy);
+}
+.metric-caption {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+.metric-growth {
+    color: var(--green);
+    font-weight: bold;
 }
 /* QUICK ACTIONS */
 .quick-section {
-    margin-bottom:28px;
+    margin-top: 31px;
+}
+.quick-section h2 {
+    font-size: 21px;
+    color: var(--navy);
+    margin-bottom: 15px;
 }
 .quick-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:13px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
 }
-.quick-action {
-    display:flex;
-    align-items:center;
-    gap:12px;
-    text-align:left;
-    background:white;
-    border:1px solid var(--border);
-    border-radius:11px;
-    padding:16px 13px;
-    color:var(--navy);
-    transition:.2s;
+.quick-card {
+    min-height: 112px;
+    border-radius: 15px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 18px;
+    text-decoration: none;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: .2s;
 }
-.quick-action:hover {
-    border-color:var(--orange);
-    transform:translateY(-2px);
-    box-shadow:0 5px 15px rgba(16,42,67,.06);
+.quick-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16,42,67,.07);
 }
 .quick-icon {
-    width:40px;
-    height:40px;
-    border-radius:10px;
-    background:var(--orange-light);
-    color:var(--orange);
-    display:grid;
-    place-items:center;
-    flex-shrink:0;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #FFF0E5;
+    color: var(--orange-dark);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+}
+.quick-card:nth-child(2) .quick-icon {
+    background: #EAF6EF;
+    color: var(--green);
+}
+.quick-card:nth-child(3) .quick-icon {
+    background: #EAF1FF;
+    color: #5689E7;
+}
+.quick-card:nth-child(4) .quick-icon {
+    background: #F1EAFF;
+    color: #8661CB;
 }
 .quick-icon svg {
-    width:20px;
-    height:20px;
+    width: 23px;
+    height: 23px;
 }
-.quick-action strong {
-    display:block;
-    font-size:11px;
-    margin-bottom:5px;
+.quick-card strong {
+    display: block;
+    font-size: 14px;
 }
-.quick-action small {
-    display:block;
-    color:var(--muted);
-    font-size:9px;
+.quick-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
 }
 /* RECENT ORDERS */
-.orders-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    overflow:hidden;
-    margin-bottom:25px;
+.orders-section {
+    margin-top: 32px;
 }
-.orders-title {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:19px 20px;
+.orders-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
 }
-.orders-title h3 {
-    font-size:14px;
+.orders-heading {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
 }
-.orders-title a {
-    color:var(--orange);
-    font-size:10px;
-    font-weight:bold;
+.orders-heading h2 {
+    font-size: 19px;
 }
-.table-scroll {
-    overflow-x:auto;
+.view-all {
+    color: #D8752D;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
 }
-table {
-    width:100%;
-    min-width:650px;
-    border-collapse:collapse;
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
 }
-th {
-    background:#F3F7FB;
-    color:#8391A3;
-    font-size:10px;
-    font-weight:600;
-    text-align:left;
-    padding:14px 19px;
+.order-table th,
+.order-table td {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid #EEF1F4;
+    font-size: 13px;
+    white-space: nowrap;
 }
-td {
-    padding:15px 19px;
-    border-top:1px solid #EDF1F5;
-    font-size:11px;
+.order-table th {
+    color: var(--muted);
+    background: #FAFBFC;
+    font-weight: 600;
 }
-.customer {
-    display:flex;
-    align-items:center;
-    gap:9px;
-}
-.customer-avatar {
-    width:30px;
-    height:30px;
-    border-radius:50%;
-    background:#EAF2FF;
-    color:#4385E8;
-    display:grid;
-    place-items:center;
-    font-size:10px;
-    font-weight:bold;
+.order-table td {
+    color: #34465B;
 }
 .order-status {
-    display:inline-block;
-    padding:6px 9px;
-    border-radius:30px;
-    font-size:9px;
-    font-weight:bold;
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 650;
 }
 .status-pending {
-    background:#FFF5DE;
-    color:#B7791F;
-}
-.status-processing {
-    background:#EAF2FF;
-    color:#3478C9;
+    background: #FFF4DF;
+    color: #B77B1B;
 }
 .status-completed {
-    background:#E8F7EF;
-    color:#16834E;
+    background: #E9F6EF;
+    color: #318858;
 }
-.table-action {
-    background:transparent;
-    color:#64748B;
+.empty-orders {
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
 }
 /* EDIT PROFILE MODAL */
-.modal-overlay {
-    position:fixed;
-    inset:0;
-    background:rgba(8,26,44,.65);
-    z-index:200;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:16px;
-    overflow-y:auto;
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(10,25,40,.55);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
 }
-.modal-overlay.show {
-    display:flex;
+.modal-backdrop.show {
+    display: flex;
 }
 .modal {
-    width:100%;
-    max-width:570px;
-    max-height:90vh;
-    overflow-y:auto;
-    background:white;
-    border-radius:15px;
-    padding:24px;
-    box-shadow:0 15px 50px rgba(0,0,0,.2);
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 18px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 .modal-header {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
 }
 .modal-header h2 {
-    font-size:19px;
+    font-size: 21px;
+    color: var(--navy);
 }
-.modal-close {
-    width:35px;
-    height:35px;
-    border-radius:8px;
-    background:#F1F5F9;
-    color:var(--navy);
-    display:grid;
-    place-items:center;
+.close-modal {
+    background: #F1F4F7;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
 }
 .form-group {
-    margin-bottom:15px;
+    margin-bottom: 17px;
 }
 .form-group label {
-    display:block;
-    font-size:11px;
-    font-weight:bold;
-    margin-bottom:7px;
-    color:#40546B;
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 8px;
 }
-.form-group input,
-.form-group textarea {
-    width:100%;
-    border:1px solid #DCE4EC;
-    border-radius:8px;
-    padding:12px;
-    font-size:14px;
-    outline:none;
-    color:var(--navy);
-    background:white;
+.form-group input {
+    width: 100%;
+    border: 1px solid #DCE4EC;
+    border-radius: 10px;
+    padding: 13px;
+    outline: none;
+    font-size: 16px;
 }
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color:var(--orange);
-    box-shadow:0 0 0 3px rgba(255,138,52,.12);
-}
-.form-group textarea {
-    min-height:85px;
-    resize:vertical;
-}
-.form-row {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-}
-.upload-box {
-    border:1px dashed #C9D5E2;
-    background:#F7FAFD;
-    border-radius:9px;
-    padding:13px;
-}
-.upload-box input {
-    border:0;
-    padding:0;
-    background:transparent;
-    font-size:11px;
-    width:100%;
-}
-.upload-preview {
-    width:100%;
-    height:105px;
-    object-fit:cover;
-    border-radius:7px;
-    margin-top:10px;
-    display:none;
-}
-.profile-preview {
-    width:75px;
-    height:75px;
-    object-fit:cover;
-    border-radius:50%;
-    margin-top:10px;
-    display:none;
-}
-.modal-footer {
-    display:flex;
-    justify-content:flex-end;
-    gap:10px;
-    margin-top:20px;
-}
-.cancel-button {
-    background:#EDF2F7;
-    color:#53677D;
-    padding:12px 17px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:bold;
+.form-group input:focus {
+    border-color: var(--orange);
 }
 .save-button {
-    background:var(--orange);
-    color:white;
-    padding:12px 18px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:bold;
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 5px;
 }
-/* TOAST */
 .toast {
-    position:fixed;
-    bottom:22px;
-    left:50%;
-    transform:translate(-50%,20px);
-    background:var(--navy);
-    color:white;
-    padding:13px 18px;
-    border-radius:9px;
-    font-size:11px;
-    z-index:300;
-    opacity:0;
-    pointer-events:none;
-    transition:.25s;
-    max-width:90%;
-    text-align:center;
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--navy);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    z-index: 200;
+    font-size: 13px;
+    transition: .25s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
 }
 .toast.show {
-    opacity:1;
-    transform:translate(-50%,0);
+    transform: translateX(-50%) translateY(0);
 }
-/* RESPONSIVE */
-@media(max-width:1150px) {
-    .stats {
-        grid-template-columns:repeat(2,1fr);
-    }
-    .analytics-grid {
-        grid-template-columns:1fr;
-    }
-    .quick-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
+.hidden-input {
+    display: none;
 }
-@media(max-width:800px) {
+@media (min-width: 1100px) {
     .sidebar {
-        transform:translateX(-100%);
-        width:285px;
+        transform: translateX(0);
     }
-    .sidebar.open {
-        transform:translateX(0);
-    }
-    .close-sidebar,
-    .menu-button {
-        display:block;
-    }
-    .overlay.show {
-        display:block;
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.5);
-        z-index:90;
+    .sidebar-overlay {
+        display: none !important;
     }
     .main {
-        margin-left:0;
+        margin-left: 265px;
+        width: calc(100% - 265px);
     }
-    .topbar {
-        padding:0 18px;
-    }
-    .content {
-        padding:24px 18px 40px;
+    .menu-button {
+        display: none;
     }
 }
-.overlay {
-    display:none;
-}
-@media(max-width:550px) {
-    .topbar {
-        height:72px;
-        padding:0 14px;
-    }
-    .top-title {
-        font-size:17px;
-    }
-    .top-subtitle {
-        font-size:9px;
-    }
-    .topbar-right {
-        gap:13px;
-    }
-    .top-icon-button {
-        width:40px;
-        height:40px;
-    }
-    .profile>div:last-child {
-        display:none;
-    }
-    .avatar {
-        width:39px;
-        height:39px;
-    }
-    .content {
-        padding:21px 13px 35px;
-    }
-    .welcome h1 {
-        font-size:20px;
-    }
-    .welcome p {
-        font-size:10px;
-        line-height:1.5;
-    }
-    .date-button {
-        padding:10px;
-        font-size:0;
-    }
-    .date-button svg {
-        width:18px;
-        height:18px;
-    }
-    .vendor-banner {
-        height:145px;
-    }
-    .vendor-details {
-        padding:0 14px 17px;
-    }
-    .vendor-main {
-        margin-top:-42px;
-        align-items:flex-end;
-        flex-wrap:wrap;
-        gap:9px;
-    }
-    .vendor-identity {
-        gap:10px;
-        align-items:flex-end;
-    }
-    .vendor-photo {
-        width:82px;
-        height:82px;
-        border-width:4px;
-        border-radius:13px;
-    }
-    .vendor-info {
-        padding-bottom:5px;
-    }
-    .vendor-info h2 {
-        font-size:16px;
-    }
-    .vendor-info p {
-        font-size:9px;
-    }
-    .vendor-status {
-        font-size:8px;
-        padding:5px 7px;
-    }
-    .edit-profile {
-        margin:0 0 0 auto;
-        padding:10px 11px;
-        font-size:9px;
-    }
-    .vendor-extra {
-        padding:13px 0 0;
-        margin-top:14px;
-        gap:11px 17px;
-    }
-    .vendor-extra-item {
-        font-size:9px;
-    }
-    .stats {
-        gap:10px;
-    }
-    .stat-card {
-        padding:14px;
-    }
-    .stat-card h2 {
-        font-size:22px;
-    }
-    .stat-card p,
-    .stat-period {
-        font-size:9px;
-    }
-    .stat-icon {
-        width:35px;
-        height:35px;
-    }
-    .card {
-        padding:15px;
-    }
-    .chart-wrap {
-        height:155px;
-    }
-    .chart-total strong {
-        font-size:23px;
+@media (max-width: 900px) {
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
     .quick-grid {
-        gap:9px;
+        grid-template-columns: repeat(2, 1fr);
     }
-    .quick-action {
-        padding:11px 8px;
-        gap:8px;
-    }
-    .quick-icon {
-        width:33px;
-        height:33px;
-    }
-    .quick-action strong {
-        font-size:9px;
-    }
-    .quick-action small {
-        font-size:8px;
-    }
-    .orders-title {
-        padding:16px;
-    }
-    .modal {
-        padding:19px;
-    }
-    .form-row {
-        grid-template-columns:1fr;
-        gap:0;
+    .main {
+        padding: 25px 20px;
     }
 }
-@media(max-width:360px) {
-    .vendor-identity {
-        width:100%;
+@media (max-width: 600px) {
+    .topbar {
+        height: 78px;
+        padding: 0 17px;
+    }
+    .top-left {
+        gap: 13px;
+    }
+    .top-title h2 {
+        font-size: 21px;
+    }
+    .top-title p {
+        font-size: 11px;
+    }
+    .top-actions {
+        gap: 10px;
+    }
+    .top-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+    .top-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    .sidebar {
+        top: 78px;
+        width: min(290px, 84vw);
+    }
+    .sidebar-overlay {
+        inset: 78px 0 0;
+    }
+    .main {
+        padding: 23px 15px;
+    }
+    .welcome-row h1 {
+        font-size: 24px;
+    }
+    .welcome-row p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .date-button {
+        width: 45px;
+        height: 45px;
+    }
+    .store-cover {
+        height: 150px;
+    }
+    .store-info {
+        padding: 0 15px 19px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .store-photo-wrap {
+        width: 82px;
+        height: 82px;
+        margin-top: -36px;
+    }
+    .store-photo {
+        width: 82px;
+        height: 82px;
+        border-radius: 15px;
+    }
+    .store-details {
+        padding-top: 10px;
+    }
+    .store-details h2 {
+        font-size: 17px;
+    }
+    .store-details p {
+        font-size: 11px;
     }
     .edit-profile {
-        margin-left:0;
+        margin-left: auto;
+        margin-top: 10px;
     }
-    .stats {
-        grid-template-columns:repeat(2,1fr);
+    .analytics-grid {
+        gap: 11px;
+    }
+    .metric-card {
+        padding: 15px;
+        min-height: 143px;
+    }
+    .metric-number {
+        font-size: 23px;
+    }
+    .metric-label {
+        font-size: 10px;
+    }
+    .metric-icon {
+        width: 39px;
+        height: 39px;
+    }
+    .quick-grid {
+        gap: 10px;
+    }
+    .quick-card {
+        padding: 13px;
+        min-height: 94px;
+        gap: 9px;
+    }
+    .quick-icon {
+        width: 39px;
+        height: 39px;
+    }
+    .quick-card strong {
+        font-size: 12px;
+    }
+    .quick-card small {
+        font-size: 10px;
+    }
+    .orders-box {
+        overflow-x: auto;
+    }
+    .order-table {
+        min-width: 580px;
+    }
+}
+@media (max-width: 360px) {
+    .top-actions {
+        gap: 7px;
+    }
+    .top-title h2 {
+        font-size: 18px;
+    }
+    .quick-card {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 </style>
 </head>
 <body>
-<!-- ICON LIBRARY -->
-<svg class="icon-library" xmlns="http://www.w3.org/2000/svg">
-<symbol id="dashboard" viewBox="0 0 24 24">
-<rect x="3" y="3" width="7" height="7" rx="1"/>
-<rect x="14" y="3" width="7" height="7" rx="1"/>
-<rect x="3" y="14" width="7" height="7" rx="1"/>
-<rect x="14" y="14" width="7" height="7" rx="1"/>
-</symbol>
-<symbol id="orders" viewBox="0 0 24 24">
-<path d="M5 8h14l1 13H4L5 8Z"/>
-<path d="M9 9V6a3 3 0 0 1 6 0v3"/>
-</symbol>
-<symbol id="products" viewBox="0 0 24 24">
-<path d="m12 3 9 5-9 5-9-5 9-5Z"/>
-<path d="M3 8v9l9 5 9-5V8M12 13v9"/>
-</symbol>
-<symbol id="customers" viewBox="0 0 24 24">
-<circle cx="9" cy="8" r="4"/>
-<path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
-<path d="M17 4a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"/>
-</symbol>
-<symbol id="analytics" viewBox="0 0 24 24">
-<path d="M3 3v18h18"/>
-<path d="m7 14 4-4 4 3 6-7"/>
-</symbol>
-<symbol id="payments" viewBox="0 0 24 24">
-<rect x="2" y="5" width="20" height="15" rx="3"/>
-<path d="M2 9h20M16 15h2"/>
-<path d="M6 5V3h12"/>
-</symbol>
-<symbol id="marketing" viewBox="0 0 24 24">
-<path d="M3 10v4h4l11 5V5L7 10H3Z"/>
-<path d="m7 14 2 6h4l-3-5M21 9v6"/>
-</symbol>
-<symbol id="store" viewBox="0 0 24 24">
-<path d="M3 10h18l-2-7H5l-2 7Z"/>
-<path d="M5 10v11h14V10"/>
-<path d="M9 21v-7h6v7"/>
-</symbol>
-<symbol id="settings" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="3"/>
-<path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 3.1-.2-.1a1.7 1.7 0 0 0-1.8 0 1.7 1.7 0 0 0-.9 1.5V22H9v-.5a1.7 1.7 0 0 0-2.7-1.4l-.2.1-1.8-3.1.1-.1a1.7 1.7 0 0 0 0-2.9l-.1-.1V10l.1-.1a1.7 1.7 0 0 0 0-2.9l-.1-.1 1.8-3.1.2.1A1.7 1.7 0 0 0 9 2.5V2h6v.5a1.7 1.7 0 0 0 2.7 1.4l.2-.1 1.8 3.1-.1.1a1.7 1.7 0 0 0 0 2.9l.1.1v5Z"/>
-</symbol>
-<symbol id="help" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="10"/>
-<path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-.9 1-2.2 1.2-2.2 3"/>
-<path d="M12 17h.01"/>
-</symbol>
-<symbol id="menu" viewBox="0 0 24 24">
-<path d="M3 6h18M3 12h18M3 18h18"/>
-</symbol>
-<symbol id="close" viewBox="0 0 24 24">
-<path d="m18 6-12 12M6 6l12 12"/>
-</symbol>
-<symbol id="bell" viewBox="0 0 24 24">
-<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-<path d="M10 21h4"/>
-</symbol>
-<symbol id="calendar" viewBox="0 0 24 24">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M16 3v4M8 3v4M3 10h18"/>
-</symbol>
-<symbol id="plus" viewBox="0 0 24 24">
-<path d="M12 5v14M5 12h14"/>
-</symbol>
-<symbol id="check" viewBox="0 0 24 24">
-<path d="m5 12 4 4L19 6"/>
-</symbol>
-<symbol id="external" viewBox="0 0 24 24">
-<path d="M14 3h7v7M10 14 21 3"/>
-<path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
-</symbol>
-<symbol id="edit" viewBox="0 0 24 24">
-<path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l0 5Z"/>
-</symbol>
-<symbol id="phone" viewBox="0 0 24 24">
-<path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 20 4 14 3 5a2 2 0 0 1 2-2Z"/>
-</symbol>
-<symbol id="location" viewBox="0 0 24 24">
-<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-<circle cx="12" cy="10" r="2.5"/>
-</symbol>
-<symbol id="share" viewBox="0 0 24 24">
-<circle cx="18" cy="5" r="3"/>
-<circle cx="6" cy="12" r="3"/>
-<circle cx="18" cy="19" r="3"/>
-<path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
-</symbol>
-<symbol id="logout" viewBox="0 0 24 24">
-<path d="M10 17l5-5-5-5M15 12H3"/>
-<path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
-</symbol>
-</svg>
-<!-- SIDEBAR -->
-<div class="sidebar" id="sidebar">
-    <div class="brand">
-        <img src="logo.PNG" alt="Vend9ja">
-        <button class="close-sidebar" onclick="closeSidebar()">
-            <svg><use href="#close"/></svg>
+<header class="topbar">
+    <div class="top-left">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
         </button>
-    </div>
-    <div class="menu-heading">MAIN MENU</div>
-    <a href="dashboard.html" class="nav-link active">
-        <svg><use href="#dashboard"/></svg>
-        Dashboard
-    </a>
-    <a href="orders.html" class="nav-link">
-        <svg><use href="#orders"/></svg>
-        Orders
-        <span class="badge">3</span>
-    </a>
-    <a href="products.html" class="nav-link">
-        <svg><use href="#products"/></svg>
-        Products
-    </a>
-    <a href="customers.html" class="nav-link">
-        <svg><use href="#customers"/></svg>
-        Customers
-    </a>
-    <div class="menu-heading">BUSINESS</div>
-    <a href="analytics.html" class="nav-link">
-        <svg><use href="#analytics"/></svg>
-        Analytics
-    </a>
-    <a href="payments.html" class="nav-link">
-        <svg><use href="#payments"/></svg>
-        Payments & Settlements
-    </a>
-    <a href="marketing.html" class="nav-link">
-        <svg><use href="#marketing"/></svg>
-        Marketing
-    </a>
-    <div class="menu-heading">STORE MANAGEMENT</div>
-    <a href="my-store.html" class="nav-link">
-        <svg><use href="#store"/></svg>
-        My Store
-    </a>
-    <a href="store-settings.html" class="nav-link">
-        <svg><use href="#settings"/></svg>
-        Store Settings
-    </a>
-    <div class="sidebar-bottom">
-        <div class="menu-heading">SUPPORT</div>
-        <a href="help.html" class="nav-link">
-            <svg><use href="#help"/></svg>
-            Help & Support
-        </a>
-        <div class="help-card">
-            <h4>Need some help?</h4>
-            <p>We're here to help you manage and grow your business.</p>
-            <button onclick="showToast('Support will be connected later.')">
-                Contact Support
-            </button>
-        </div>
-        <a href="login.html" class="nav-link">
-            <svg><use href="#logout"/></svg>
-            Log Out
-        </a>
+    <div class="top-title">
+        <h2>Dashboard</h2>
+        <p>Your business control centre</p>
     </div>
 </div>
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
-<!-- MAIN CONTENT -->
+<div class="top-actions">
+    <button class="top-icon" onclick="showToast('Your store link will be available when your store is connected.')" aria-label="Share store">
+        <svg viewBox="0 0 24 24">
+            <path d="M14 3h7v7"/>
+            <path d="M10 14 21 3"/>
+            <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
+        </svg>
+    </button>
+    <button class="top-icon" onclick="showToast('You have no new notifications.')" aria-label="Notifications" style="background:white;color:var(--navy)">
+        <svg viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+        </svg>
+        <span class="notification-dot"></span>
+    </button>
+    <div class="user-avatar" id="headerAvatar">FH</div>
+</div>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+<!-- WHITE LOGO AREA: keep the Vend9ja logo on white -->
+<div class="logo-box">
+    <img src="logo.PNG" alt="Vend9ja Logo">
+</div>
+<div class="sidebar-divider"></div>
+<div class="menu-heading">MAIN MENU</div>
+<a href="dashboard.html" class="menu-item active">
+    <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="8" height="8" rx="1"/>
+        <rect x="13" y="3" width="8" height="8" rx="1"/>
+        <rect x="3" y="13" width="8" height="8" rx="1"/>
+        <rect x="13" y="13" width="8" height="8" rx="1"/>
+    </svg>
+    Dashboard
+</a>
+<a href="orders.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="M5 8h14l1 13H4L5 8Z"/>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    </svg>
+    Orders
+    <span class="menu-badge">3</span>
+</a>
+<a href="products.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+        <path d="M3 7v10l9 5 9-5V7"/>
+        <path d="M12 12v10"/>
+    </svg>
+    Products
+</a>
+<a href="customers.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+    Customers
+</a>
+<div class="menu-heading">BUSINESS</div>
+<a href="analytics.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="M3 3v18h18"/>
+        <path d="m7 14 4-4 4 3 6-8"/>
+    </svg>
+    Analytics
+</a>
+<a href="payments.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="15" rx="2"/>
+        <path d="M2 10h20M6 15h4"/>
+    </svg>
+    Payments &amp; Settlements
+</a>
+<a href="marketing.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="m3 11 18-5v12L3 13v-2Z"/>
+        <path d="M11 14v7M7 13l2 7"/>
+        <path d="M21 9a3 3 0 0 1 0 6"/>
+    </svg>
+    Marketing
+</a>
+<div class="menu-heading">STORE MANAGEMENT</div>
+<a href="my-store.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <path d="M3 10h18l-2-7H5l-2 7Z"/>
+        <path d="M5 10v11h14V10M9 21v-7h6v7"/>
+    </svg>
+    My Store
+</a>
+<a href="store-settings.html" class="menu-item">
+    <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/>
+    </svg>
+    Store Settings
+</a>
+</aside>
 <main class="main">
-    <!-- TOP NAVIGATION - PRESERVED -->
-    <header class="topbar">
-        <div class="topbar-left">
-            <button class="menu-button" onclick="openSidebar()">
-                <svg><use href="#menu"/></svg>
+<section class="welcome-row">
+    <div>
+        <h1 id="welcomeHeading">Welcome back, FashionHub!</h1>
+        <p>Here's an overview of your business.</p>
+    </div>
+    <button class="date-button" aria-label="Calendar">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 10h18"/>
+        </svg>
+    </button>
+</section>
+<!-- VENDOR STORE PROFILE CARD -->
+<section class="store-card">
+    <div class="store-cover" id="storeCover">
+        <button class="cover-edit" onclick="document.getElementById('bannerInput').click()">
+            <svg viewBox="0 0 24 24">
+                <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
+            </svg>
+            Change banner
+        </button>
+    </div>
+    <div class="store-info">
+        <div class="store-photo-wrap">
+            <div class="store-photo" id="storePhoto">FH</div>
+            <button class="photo-edit" onclick="document.getElementById('photoInput').click()" aria-label="Change profile photo">
+                <svg viewBox="0 0 24 24">
+                    <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
+                </svg>
             </button>
-            <div>
-                <div class="top-title">Dashboard</div>
-                <div class="top-subtitle">Your business control centre</div>
-            </div>
         </div>
-        <div class="topbar-right">
-            <button class="top-icon-button"
-                onclick="shareStore()"
-                title="Share your store">
-                <svg><use href="#share"/></svg>
-            </button>
-            <button class="notification"
-                onclick="showToast('Your notifications will appear here.')">
-                <svg><use href="#bell"/></svg>
-                <span></span>
-            </button>
-            <div class="profile" onclick="openEditProfile()">
-                <div class="avatar" id="topAvatar">FH</div>
-                <div>
-                    <strong id="topBusinessName">FashionHub</strong>
-                    <small>Store Owner</small>
-                </div>
-            </div>
+        <div class="store-details">
+            <h2 id="storeName">FashionHub</h2>
+            <p id="storeDescription">Your online store • Fashion &amp; Clothing</p>
+            <a class="store-link-text" href="store-link.html">View store address</a>
         </div>
-    </header>
-    <div class="content">
-        <!-- WELCOME -->
-        <div class="welcome">
-            <div>
-                <h1 id="welcomeTitle">Welcome back, FashionHub!</h1>
-                <p>Here's an overview of your business.</p>
-            </div>
-            <div class="date-button">
-                <svg><use href="#calendar"/></svg>
-                <span id="today"></span>
-            </div>
+        <button class="edit-profile" onclick="openEditModal()">
+            <svg viewBox="0 0 24 24">
+                <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15v5Z"/>
+            </svg>
+            Edit profile
+        </button>
+    </div>
+</section>
+<input type="file" id="photoInput" class="hidden-input" accept="image/*">
+<input type="file" id="bannerInput" class="hidden-input" accept="image/*">
+<!-- ANALYTICS -->
+<section>
+    <div class="section-title">
+        <div>
+            <h2>Business Analytics</h2>
+            <p>See how your store is performing.</p>
         </div>
-        <!-- VENDOR PROFILE CARD -->
-        <section class="vendor-card">
-            <div class="vendor-banner" id="vendorBanner">
-                <button class="banner-edit" onclick="openEditProfile()">
-                    <svg><use href="#edit"/></svg>
-                    Edit Cover
-                </button>
-            </div>
-            <div class="vendor-details">
-                <div class="vendor-main">
-                    <div class="vendor-identity">
-                        <div class="vendor-photo" id="vendorPhoto">
-                            <span id="vendorInitial">FH</span>
-                        </div>
-                        <div class="vendor-info">
-                            <h2 id="vendorBusinessName">FashionHub</h2>
-                            <p id="vendorOwnerName">Store Owner</p>
-                            <span class="vendor-status">
-                                <svg><use href="#check"/></svg>
-                                Store setup complete
-                            </span>
-                        </div>
-                    </div>
-                    <button class="edit-profile" onclick="openEditProfile()">
-                        <svg><use href="#edit"/></svg>
-                        Edit Profile
-                    </button>
-                </div>
-                <div class="vendor-extra">
-                    <div class="vendor-extra-item">
-                        <svg><use href="#store"/></svg>
-                        <span id="vendorAddress">yourstore.vend9ja.com</span>
-                    </div>
-                    <div class="vendor-extra-item">
-                        <svg><use href="#phone"/></svg>
-                        <span id="vendorPhone">Add your business phone</span>
-                    </div>
-                    <div class="vendor-extra-item">
-                        <svg><use href="#location"/></svg>
-                        <span id="vendorLocation">Nigeria</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- ANALYTICS -->
-        <div class="section-heading">
-            <h2>Business Overview</h2>
-            <a href="analytics.html" class="text-link">Full Analytics →</a>
-        </div>
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon orange-bg">
-                        <svg><use href="#orders"/></svg>
-                    </div>
-                    <span class="stat-period">This month</span>
-                </div>
-                <h2>248</h2>
-                <p><span class="growth">+12%</span> Total Orders</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon green-bg">
-                        <svg><use href="#analytics"/></svg>
-                    </div>
-                    <span class="stat-period">This month</span>
-                </div>
-                <h2>₦850K</h2>
-                <p><span class="growth">+18%</span> Total Sales</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon blue-bg">
-                        <svg><use href="#products"/></svg>
-                    </div>
-                    <span class="stat-period">All products</span>
-                </div>
-                <h2>126</h2>
-                <p>Products listed</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon purple-bg">
-                        <svg><use href="#customers"/></svg>
-                    </div>
-                    <span class="stat-period">All customers</span>
-                </div>
-                <h2>340</h2>
-                <p>Customer accounts</p>
-            </div>
-        </div>
-        <!-- SALES ANALYTICS -->
-        <div class="analytics-grid">
-            <div class="card">
-                <div class="card-heading">
-                    <div>
-                        <h3>Sales Overview</h3>
-                        <p>Monitor your store's sales performance.</p>
-                    </div>
-                    <select class="period-select" id="period"
-                        onchange="updatePeriod()">
-                        <option value="week">This week</option>
-                        <option value="month">This month</option>
-                        <option value="year">This year</option>
-                    </select>
-                </div>
-                <div class="chart-total">
-                    <strong>₦850,000</strong>
-                    <span>+18% this month</span>
-                </div>
-                <div class="chart-wrap">
-                    <svg viewBox="0 0 600 190" preserveAspectRatio="none">
-                        <defs>
-                            <linearGradient id="salesGradient"
-                                x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#FF8A34"
-                                    stop-opacity=".25"/>
-                                <stop offset="100%" stop-color="#FF8A34"
-                                    stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <line x1="0" y1="25" x2="600" y2="25" class="grid-line"/>
-                        <line x1="0" y1="70" x2="600" y2="70" class="grid-line"/>
-                        <line x1="0" y1="115" x2="600" y2="115" class="grid-line"/>
-                        <line x1="0" y1="160" x2="600" y2="160" class="grid-line"/>
-                        <path class="sales-fill"
-                            d="M0 140 C35 130 55 115 85 120 S145 85 170 100 S230 125 255 90 S315 55 340 75 S400 100 425 60 S485 40 510 55 S565 20 600 30 L600 190 L0 190 Z"/>
-                        <path class="sales-line"
-                            d="M0 140 C35 130 55 115 85 120 S145 85 170 100 S230 125 255 90 S315 55 340 75 S400 100 425 60 S485 40 510 55 S565 20 600 30"/>
+        <select class="period-select" id="analyticsPeriod">
+            <option>This month</option>
+            <option>This week</option>
+            <option>Today</option>
+            <option>This year</option>
+        </select>
+    </div>
+    <div class="analytics-grid">
+        <div class="metric-card">
+            <div class="metric-top">
+                <div class="metric-icon icon-orange">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 8h14l1 13H4L5 8Z"/>
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
                     </svg>
                 </div>
-                <div class="chart-labels" id="chartLabels">
-                    <span>Mon</span>
-                    <span>Tue</span>
-                    <span>Wed</span>
-                    <span>Thu</span>
-                    <span>Fri</span>
-                    <span>Sat</span>
-                    <span>Sun</span>
-                </div>
+                <span class="metric-label">This month</span>
             </div>
-            <div class="card">
-                <div class="card-heading">
-                    <div>
-                        <h3>Business Performance</h3>
-                        <p>Your store at a glance.</p>
-                    </div>
-                </div>
-                <div style="padding:12px 0;">
-                    <div style="display:flex;justify-content:space-between;margin-bottom:9px;font-size:11px;">
-                        <strong>Order fulfilment</strong>
-                        <span style="color:#16A765;">86%</span>
-                    </div>
-                    <div style="height:9px;background:#EDF2F7;border-radius:20px;overflow:hidden;">
-                        <div style="width:86%;height:100%;background:#16A765;border-radius:20px;"></div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;margin:24px 0 9px;font-size:11px;">
-                        <strong>Product availability</strong>
-                        <span style="color:#4385E8;">92%</span>
-                    </div>
-                    <div style="height:9px;background:#EDF2F7;border-radius:20px;overflow:hidden;">
-                        <div style="width:92%;height:100%;background:#4385E8;border-radius:20px;"></div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;margin:24px 0 9px;font-size:11px;">
-                        <strong>Customer satisfaction</strong>
-                        <span style="color:#FF8A34;">95%</span>
-                    </div>
-                    <div style="height:9px;background:#EDF2F7;border-radius:20px;overflow:hidden;">
-                        <div style="width:95%;height:100%;background:#FF8A34;border-radius:20px;"></div>
-                    </div>
-                </div>
-            </div>
+            <div class="metric-number">248</div>
+            <div class="metric-caption"><span class="metric-growth">+12%</span> Total orders</div>
         </div>
-        <!-- QUICK ACTIONS -->
-        <section class="quick-section">
-            <div class="section-heading">
-                <h2>Quick Actions</h2>
-                <span style="font-size:10px;color:#8492A6;">Manage your business faster</span>
+        <div class="metric-card">
+            <div class="metric-top">
+                <div class="metric-icon icon-green">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 3v18h18"/>
+                        <path d="m7 14 4-4 4 3 6-8"/>
+                    </svg>
+                </div>
+                <span class="metric-label">This month</span>
             </div>
-            <div class="quick-grid">
-                <button class="quick-action" onclick="goTo('products.html')">
-                    <div class="quick-icon">
-                        <svg><use href="#plus"/></svg>
-                    </div>
-                    <div>
-                        <strong>Add Product</strong>
-                        <small>Upload a product</small>
-                    </div>
-                </button>
-                <button class="quick-action" onclick="goTo('orders.html')">
-                    <div class="quick-icon">
-                        <svg><use href="#orders"/></svg>
-                    </div>
-                    <div>
-                        <strong>View Orders</strong>
-                        <small>Manage customer orders</small>
-                    </div>
-                </button>
-                <button class="quick-action" onclick="goTo('my-store.html')">
-                    <div class="quick-icon">
-                        <svg><use href="#store"/></svg>
-                    </div>
-                    <div>
-                        <strong>My Store</strong>
-                        <small>View your storefront</small>
-                    </div>
-                </button>
-                <button class="quick-action" onclick="goTo('marketing.html')">
-                    <div class="quick-icon">
-                        <svg><use href="#marketing"/></svg>
-                    </div>
-                    <div>
-                        <strong>Promotions</strong>
-                        <small>Manage special offers</small>
-                    </div>
-                </button>
-            </div>
-        </section>
-        <!-- RECENT ORDERS -->
-        <div class="section-heading">
-            <h2>Recent Orders</h2>
-            <a href="orders.html" class="text-link">View All Orders →</a>
+            <div class="metric-number">₦850K</div>
+            <div class="metric-caption"><span class="metric-growth">+18%</span> Total sales</div>
         </div>
-        <div class="orders-card">
-            <div class="orders-title">
-                <h3>Latest customer orders</h3>
-                <a href="orders.html">Manage Orders</a>
+        <div class="metric-card">
+            <div class="metric-top">
+                <div class="metric-icon icon-blue">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m12 2 9 5-9 5-9-5 9-5Z"/>
+                        <path d="M3 7v10l9 5 9-5V7M12 12v10"/>
+                    </svg>
+                </div>
+                <span class="metric-label">All products</span>
             </div>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ORDER ID</th>
-                            <th>CUSTOMER</th>
-                            <th>DATE</th>
-                            <th>AMOUNT</th>
-                            <th>STATUS</th>
-                            <th>ACTION</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>#VN-1024</td>
-                            <td>
-                                <div class="customer">
-                                    <div class="customer-avatar">AO</div>
-                                    <span>Amaka Okafor</span>
-                                </div>
-                            </td>
-                            <td>19 Dec 2026</td>
-                            <td>₦45,000</td>
-                            <td><span class="order-status status-pending">Pending</span></td>
-                            <td>
-                                <button class="table-action" onclick="goTo('orders.html')">
-                                    <svg><use href="#external"/></svg>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#VN-1023</td>
-                            <td>
-                                <div class="customer">
-                                    <div class="customer-avatar">TO</div>
-                                    <span>Tunde Oladipo</span>
-                                </div>
-                            </td>
-                            <td>18 Dec 2026</td>
-                            <td>₦28,500</td>
-                            <td><span class="order-status status-processing">Processing</span></td>
-                            <td>
-                                <button class="table-action" onclick="goTo('orders.html')">
-                                    <svg><use href="#external"/></svg>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#VN-1022</td>
-                            <td>
-                                <div class="customer">
-                                    <div class="customer-avatar">CE</div>
-                                    <span>Chika Eze</span>
-                                </div>
-                            </td>
-                            <td>17 Dec 2026</td>
-                            <td>₦62,000</td>
-                            <td><span class="order-status status-completed">Completed</span></td>
-                            <td>
-                                <button class="table-action" onclick="goTo('orders.html')">
-                                    <svg><use href="#external"/></svg>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <div class="metric-number">126</div>
+            <div class="metric-caption">Products listed</div>
         </div>
-        <div style="background:#EAF2FF;color:#46617E;padding:13px 15px;border-radius:9px;font-size:10px;line-height:1.7;">
-            <strong>Dashboard preview:</strong>
-            The figures and sample orders are demonstration data.
-            Vendor profile edits and image previews work in this frontend,
-            but saving them permanently will require backend integration.
+        <div class="metric-card">
+            <div class="metric-top">
+                <div class="metric-icon icon-purple">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <span class="metric-label">All customers</span>
+            </div>
+            <div class="metric-number">340</div>
+            <div class="metric-caption">Customer accounts</div>
         </div>
     </div>
+</section>
+<!-- QUICK ACTIONS -->
+<section class="quick-section">
+    <h2>Quick Actions</h2>
+    <div class="quick-grid">
+        <a href="add-product.html" class="quick-card">
+            <div class="quick-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Add Product</strong>
+                <small>List a new product</small>
+            </div>
+        </a>
+        <a href="orders.html" class="quick-card">
+            <div class="quick-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 8h14l1 13H4L5 8Z"/>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Manage Orders</strong>
+                <small>View customer orders</small>
+            </div>
+        </a>
+        <a href="marketing.html" class="quick-card">
+            <div class="quick-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="m3 11 18-5v12L3 13v-2Z"/>
+                    <path d="M11 14v7M7 13l2 7"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Promote Store</strong>
+                <small>Reach more customers</small>
+            </div>
+        </a>
+        <a href="customers.html" class="quick-card">
+            <div class="quick-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Customers</strong>
+                <small>View your customers</small>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- RECENT ORDERS -->
+<section class="orders-section">
+    <div class="orders-box">
+        <div class="orders-heading">
+            <h2>Recent Orders</h2>
+            <a href="orders.html" class="view-all">View all orders →</a>
+        </div>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#VN1024</td>
+                    <td>Amaka Johnson</td>
+                    <td>Today</td>
+                    <td>₦35,000</td>
+                    <td><span class="order-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>#VN1023</td>
+                    <td>Daniel Okafor</td>
+                    <td>Yesterday</td>
+                    <td>₦18,500</td>
+                    <td><span class="order-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>#VN1022</td>
+                    <td>Fatima Bello</td>
+                    <td>Yesterday</td>
+                    <td>₦42,000</td>
+                    <td><span class="order-status status-pending">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
 </main>
 <!-- EDIT PROFILE MODAL -->
-<div class="modal-overlay" id="editModal">
+<div class="modal-backdrop" id="editModal">
     <div class="modal">
         <div class="modal-header">
-            <h2>Edit Business Profile</h2>
-            <button class="modal-close" onclick="closeEditProfile()">
-                <svg><use href="#close"/></svg>
+            <h2>Edit store profile</h2>
+            <button class="close-modal" onclick="closeEditModal()" aria-label="Close">
+                <svg viewBox="0 0 24 24">
+                    <path d="m18 6-12 12M6 6l12 12"/>
+                </svg>
             </button>
         </div>
-        <form id="profileForm">
-            <div class="form-group">
-                <label>Business Name</label>
-                <input type="text" id="editBusinessName"
-                    value="FashionHub" required>
-            </div>
-            <div class="form-group">
-                <label>Business Owner's Name</label>
-                <input type="text" id="editOwnerName"
-                    value="Store Owner">
-            </div>
-            <div class="form-group">
-                <label>Business Description</label>
-                <textarea id="editDescription"
-                    placeholder="Tell customers about your business..."></textarea>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Business Phone</label>
-                    <input type="tel" id="editPhone"
-                        placeholder="+234...">
-                </div>
-                <div class="form-group">
-                    <label>Business Email</label>
-                    <input type="email" id="editEmail"
-                        placeholder="business@example.com">
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>City</label>
-                    <input type="text" id="editCity"
-                        placeholder="e.g. Lagos">
-                </div>
-                <div class="form-group">
-                    <label>State</label>
-                    <input type="text" id="editState"
-                        placeholder="e.g. Lagos State">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Store Address / Website Address</label>
-                <input type="text" id="editStoreAddress"
-                    value="yourstore.vend9ja.com">
-            </div>
-            <div class="form-group">
-                <label>Change Profile Picture</label>
-                <div class="upload-box">
-                    <input type="file" id="profileUpload"
-                        accept="image/*">
-                    <img id="profilePreview" class="profile-preview" alt="Profile preview">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Change Store Banner</label>
-                <div class="upload-box">
-                    <input type="file" id="bannerUpload"
-                        accept="image/*">
-                    <img id="bannerPreview" class="upload-preview" alt="Banner preview">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="cancel-button"
-                    onclick="closeEditProfile()">Cancel</button>
-                <button type="submit" class="save-button">
-                    Save Changes
-                </button>
-            </div>
-        </form>
-    </div>
+    <form id="profileForm">
+        <div class="form-group">
+            <label for="editName">Business / Store name</label>
+            <input id="editName" type="text" placeholder="Enter your store name" required>
+        </div>
+        <div class="form-group">
+            <label for="editDescription">Store description</label>
+            <input id="editDescription" type="text" placeholder="Describe your business">
+        </div>
+        <div class="form-group">
+            <label>Profile photo</label>
+            <button type="button" class="save-button" style="background:var(--navy)" onclick="document.getElementById('photoInput').click()">
+                Change profile photo
+            </button>
+        </div>
+        <div class="form-group">
+            <label>Store banner</label>
+            <button type="button" class="save-button" style="background:var(--navy)" onclick="document.getElementById('bannerInput').click()">
+                Change store banner
+            </button>
+        </div>
+        <button type="submit" class="save-button">Save profile changes</button>
+    </form>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-/* SIDEBAR */
-function openSidebar() {
-    document.getElementById("sidebar").classList.add("open");
-    document.getElementById("overlay").classList.add("show");
-}
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
+menuButton.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("show");
+});
+overlay.addEventListener("click", closeSidebar);
 function closeSidebar() {
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("overlay").classList.remove("show");
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
 }
-/* NAVIGATION */
-function goTo(page) {
-    window.location.href = page;
-}
-/* DATE */
-document.getElementById("today").textContent =
-    new Date().toLocaleDateString("en-NG", {
-        day:"numeric",
-        month:"short",
-        year:"numeric"
-    });
-/* PROFILE DATA */
-let profileImageURL = "";
-let bannerImageURL = "";
-function initials(name) {
-    return name.trim().split(/\s+/).slice(0,2)
-        .map(word => word[0] || "")
-        .join("").toUpperCase() || "VD";
-}
-function updateProfileDisplay() {
-    const businessName =
-        document.getElementById("editBusinessName").value.trim() || "Your Store";
-    const ownerName =
-        document.getElementById("editOwnerName").value.trim() || "Store Owner";
-    const phone =
-        document.getElementById("editPhone").value.trim() || "Add your business phone";
-    const city =
-        document.getElementById("editCity").value.trim();
-    const state =
-        document.getElementById("editState").value.trim();
-    const address =
-        document.getElementById("editStoreAddress").value.trim() || "yourstore.vend9ja.com";
-    document.getElementById("vendorBusinessName").textContent = businessName;
-    document.getElementById("topBusinessName").textContent = businessName;
-    document.getElementById("welcomeTitle").textContent = "Welcome back, " + businessName + "!";
-    document.getElementById("vendorOwnerName").textContent = ownerName;
-    document.getElementById("vendorPhone").textContent = phone;
-    document.getElementById("vendorAddress").textContent = address;
-    document.getElementById("vendorLocation").textContent =
-        [city,state].filter(Boolean).join(", ") || "Nigeria";
-    const letters = initials(businessName);
-    document.getElementById("vendorInitial").textContent = letters;
-    if (profileImageURL) {
-        document.getElementById("vendorPhoto").innerHTML =
-            '<img src="' + profileImageURL + '" alt="Vendor profile picture">';
-        document.getElementById("topAvatar").innerHTML =
-            '<img src="' + profileImageURL + '" alt="Profile">';
-    } else {
-        document.getElementById("vendorPhoto").innerHTML =
-            '<span>' + letters + '</span>';
-        document.getElementById("topAvatar").textContent = letters;
-    }
-    if (bannerImageURL) {
-        document.getElementById("vendorBanner").style.backgroundImage =
-            'linear-gradient(100deg,rgba(16,42,67,.55),rgba(25,59,90,.25)),url("' +
-            bannerImageURL + '")';
-    }
-}
-/* OPEN AND CLOSE EDIT PROFILE */
-function openEditProfile() {
-    document.getElementById("editBusinessName").value =
-        document.getElementById("vendorBusinessName").textContent;
-    document.getElementById("editOwnerName").value =
-        document.getElementById("vendorOwnerName").textContent;
-    document.getElementById("editPhone").value =
-        document.getElementById("vendorPhone").textContent === "Add your business phone"
-        ? "" : document.getElementById("vendorPhone").textContent;
-    document.getElementById("editStoreAddress").value =
-        document.getElementById("vendorAddress").textContent;
-    document.getElementById("editCity").value = "";
-    document.getElementById("editState").value = "";
-    document.getElementById("editDescription").value = "";
-    document.getElementById("profilePreview").style.display =
-        profileImageURL ? "block" : "none";
-    document.getElementById("bannerPreview").style.display =
-        bannerImageURL ? "block" : "none";
-    if (profileImageURL) {
-        document.getElementById("profilePreview").src = profileImageURL;
-    }
-    if (bannerImageURL) {
-        document.getElementById("bannerPreview").src = bannerImageURL;
-    }
-    document.getElementById("editModal").classList.add("show");
-}
-function closeEditProfile() {
-    document.getElementById("editModal").classList.remove("show");
-}
-/* IMAGE UPLOAD PREVIEWS */
-document.getElementById("profileUpload").addEventListener("change", function() {
-    const file = this.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-        showToast("Please select an image file.");
-        this.value = "";
-        return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-        showToast("Profile image must be smaller than 5MB.");
-        this.value = "";
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        document.getElementById("profilePreview").src = event.target.result;
-        document.getElementById("profilePreview").style.display = "block";
-        profileImageURL = event.target.result;
-    };
-    reader.readAsDataURL(file);
-});
-document.getElementById("bannerUpload").addEventListener("change", function() {
-    const file = this.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-        showToast("Please select an image file.");
-        this.value = "";
-        return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-        showToast("Banner image must be smaller than 5MB.");
-        this.value = "";
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        document.getElementById("bannerPreview").src = event.target.result;
-        document.getElementById("bannerPreview").style.display = "block";
-        bannerImageURL = event.target.result;
-    };
-    reader.readAsDataURL(file);
-});
-/* SAVE PROFILE PREVIEW */
-document.getElementById("profileForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-    updateProfileDisplay();
-    closeEditProfile();
-    showToast("Profile preview updated. Permanent saving will be enabled with the backend.");
-});
-/* SHARE STORE */
-function shareStore() {
-    const storeLink =
-        document.getElementById("vendorAddress").textContent;
-    const shareURL =
-        storeLink.includes("://")
-        ? storeLink
-        : "https://" + storeLink;
-    if (navigator.share) {
-        navigator.share({
-            title:"Visit my store",
-            text:"Check out my online store on Vend9ja.",
-            url:shareURL
-        }).catch(() => {});
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareURL)
-            .then(() => showToast("Store link copied!"))
-            .catch(() => showToast("Share will be connected later."));
-    } else {
-        showToast("Share will be connected later.");
-    }
-}
-/* SALES CHART LABELS */
-function updatePeriod() {
-    const period = document.getElementById("period").value;
-    const labels = {
-        week:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-        month:["1","5","10","15","20","25","30"],
-        year:["Jan","Feb","Mar","Apr","May","Jun","Jul"]
-    };
-    document.getElementById("chartLabels").innerHTML =
-        labels[period].map(item => "<span>" + item + "</span>").join("");
-}
-/* TOAST MESSAGE */
 function showToast(message) {
     const toast = document.getElementById("toast");
     toast.textContent = message;
     toast.classList.add("show");
-    clearTimeout(window.toastTimer);
-    window.toastTimer = setTimeout(() => {
+    setTimeout(() => {
         toast.classList.remove("show");
-    }, 3500);
+    }, 2800);
 }
-/* INITIAL PROFILE */
-updateProfileDisplay();
+function openEditModal() {
+    document.getElementById("editName").value =
+        document.getElementById("storeName").textContent;
+    document.getElementById("editDescription").value =
+        document.getElementById("storeDescription").textContent;
+    document.getElementById("editModal").classList.add("show");
+}
+function closeEditModal() {
+    document.getElementById("editModal").classList.remove("show");
+}
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("editName").value.trim();
+    const description = document.getElementById("editDescription").value.trim();
+    if (!name) return;
+    document.getElementById("storeName").textContent = name;
+    document.getElementById("storeDescription").textContent =
+        description || "Your online store";
+    document.getElementById("welcomeHeading").textContent =
+        "Welcome back, " + name + "!";
+    const initials = name.substring(0, 2).toUpperCase();
+    if (!document.querySelector("#storePhoto img")) {
+        document.getElementById("storePhoto").textContent = initials;
+    }
+    if (!document.querySelector("#headerAvatar img")) {
+        document.getElementById("headerAvatar").textContent = initials;
+    }
+    closeEditModal();
+    showToast("Profile preview updated. Connect your backend to save changes permanently.");
+});
+/* Profile photo preview */
+document.getElementById("photoInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        showToast("Please choose an image file.");
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("storePhoto").innerHTML =
+            '<img src="' + event.target.result + '" alt="Store profile photo">';
+        document.getElementById("headerAvatar").innerHTML =
+            '<img src="' + event.target.result + '" alt="Profile photo">';
+        showToast("Profile photo preview updated. Connect your backend to save it permanently.");
+    };
+    reader.readAsDataURL(file);
+});
+/* Store banner preview */
+document.getElementById("bannerInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+        showToast("Please choose an image file.");
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("storeCover").style.backgroundImage =
+            'url("' + event.target.result + '")';
+        showToast("Banner preview updated. Connect your backend to save it permanently.");
+    };
+    reader.readAsDataURL(file);
+});
 </script>
 </body>
 </html>
