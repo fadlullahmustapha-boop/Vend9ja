@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile - Lagos Fashion Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f6f7f6;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f6f7f6;min-height:100vh;padding-bottom:140px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff}
+.back{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.back svg{width:20px;height:20px}
+.top-center{font-size:17px;font-weight:700;color:#111}
+.avatar-wrap{text-align:center;padding:20px 16px 0}
+.avatar{width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid #16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative}
+.avatar svg{width:48px;height:48px}
+.camera{position:absolute;bottom:2px;right:2px;width:28px;height:28px;background:#16a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;cursor:pointer}
+.camera svg{width:14px;height:14px}
+.change{color:#16a34a;font-size:13px;font-weight:700;margin-top:8px;cursor:pointer;display:inline-block}
+.form{padding:16px}
+.label{font-size:13px;font-weight:700;color:#111;margin:16px 0 8px;display:block}
+.input{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e5e7eb;border-radius:12px;padding:0 14px;height:50px}
+.input:focus-within{border-color:#16a34a}
+.input svg{width:19px;height:19px;flex-shrink:0}
+.input input{border:0;outline:none;flex:1;font-size:14px;color:#111;background:transparent}
+.input input::placeholder{color:#9ca3af}
+.check{color:#16a34a;font-weight:800;font-size:16px}
+.hint{font-size:12px;color:#6b7280;margin-top:6px}
+.country{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:#111;border-right:1px solid #e5e7eb;padding-right:10px;white-space:nowrap}
+.gender{display:flex;gap:10px}
+.gender-btn{flex:1;height:46px;border-radius:12px;border:1.5px solid #e5e7eb;background:#fff;font-size:14px;font-weight:700;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.gender-btn.active{background:#f0fdf4;border-color:#16a34a;color:#16a34a}
+.btn-save{width:calc(100% - 32px);margin:22px 16px 0;height:50px;background:#16a34a;color:#fff;border:0;border-radius:25px;font-size:15px;font-weight:800;cursor:pointer}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:10}
+.nav a{text-decoration:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.nav a.active{color:#16a34a}
+.nav svg{width:22px;height:22px}
+.nav-badge{position:absolute;top:-7px;right:2px;background:#16a34a;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="back" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <div class="top-center">Edit Profile</div>
+  </div>
+
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+      <span class="camera" onclick="showToast('Change photo - coming soon')"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+    </div>
+    <span class="change" onclick="showToast('Change photo - coming soon')">Change Photo</span>
+  </div>
+
+  <div class="form">
+    <label class="label">Full Name</label>
+    <div class="input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+      <input type="text" id="fullName" value="Adaeze Okonkwo" placeholder="Full Name">
+      <span class="check">✓</span>
+    </div>
+
+    <!-- WhatsApp ONLY - NO Gmail / NO Email -->
+    <label class="label">WhatsApp Number</label>
+    <div class="input">
+      <span class="country">🇳🇬 +234</span>
+      <input type="tel" id="whatsapp" value="803 555 0192" placeholder="803 555 0192">
+      <svg viewBox="0 0 24 24" fill="#16a34a"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.42 6.6 2 12.1 2a9.82 9.82 0 0 1 9.82 9.82c0 5.44-4.43 9.98-9.87 9.98z"/></svg>
+    </div>
+    <div class="hint">This number will be used for order updates on WhatsApp.</div>
+
+    <label class="label">Date of Birth</label>
+    <div class="input">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <input type="text" id="dob" value="12 / 05 / 1998" placeholder="DD / MM / YYYY">
+    </div>
+
+    <label class="label">Gender</label>
+    <div class="gender">
+      <button class="gender-btn active" id="femaleBtn" onclick="selectGender('Female',this)">Female ✓</button>
+      <button class="gender-btn" id="maleBtn" onclick="selectGender('Male',this)">Male</button>
+    </div>
+  </div>
+
+  <button class="btn-save" onclick="saveProfile()">Save Changes</button>
+</div>
+
+<nav class="nav">
+  <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
+  <a href="customer-cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge">2</span></a>
+  <a href="customer-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>Orders</a>
+  <a href="customer-account.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Account</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+let gender = 'Female';
+function selectGender(g, el){
+  gender = g;
+  document.querySelectorAll('.gender-btn').forEach(b=>{b.classList.remove('active'); b.textContent = b.textContent.replace(' ✓','');});
+  el.classList.add('active');
+  el.textContent = g + ' ✓';
+}
+function saveProfile(){
+  let name = document.getElementById('fullName').value.trim();
+  let wa = document.getElementById('whatsapp').value.trim();
+  if(!name) return showToast('Enter your full name');
+  if(!wa) return showToast('Enter your WhatsApp number');
+  // Save for Account page to read
+  localStorage.setItem('user', JSON.stringify({name: name, whatsapp: '+234 ' + wa}));
+  showToast('Profile saved - ' + name);
+  setTimeout(()=> location.href='customer-account.html', 1200);
+}
+function showToast(m){let e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200);}
+</script>
+</body>
+</html>
