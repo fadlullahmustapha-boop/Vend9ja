@@ -17,26 +17,32 @@
     --grey: #F4F6F8;
     --text: #263746;
     --muted: #778797;
-    --border: rgba(255,255,255,.35);
-    --glass: rgba(255,255,255,.88);
 }
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+html {
+    min-height: 100%;
+    background: #102A43;
+    scroll-behavior: smooth;
+}
 body {
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
     color: white;
-    background:
+    background-image:
         linear-gradient(
             120deg,
-            rgba(5,24,43,.28),
-            rgba(10,43,70,.20)
+            rgba(5,24,43,.38),
+            rgba(10,43,70,.30)
         ),
-        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg')
-        center/cover fixed no-repeat;
+        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 button, input {
     font-family: inherit;
@@ -603,9 +609,6 @@ td strong {
     }
 }
 @media(max-width: 520px) {
-    body {
-        background-attachment: scroll;
-    }
     .main {
         padding: 14px 12px 30px;
     }
