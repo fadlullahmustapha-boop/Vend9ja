@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102A43">
+<title>Verify WhatsApp | Vend9ja</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --navy: #102A43;
+    --orange: #FF8A34;
+    --background: #F4F6F8;
+    --muted: #829AB1;
+    --border: #DFE7EF;
+    --green: #20B86A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--navy);
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.page {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 700px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(16,42,67,.09);
+}
+
+/* PROMOTIONAL SECTION */
+
+.promo {
+    background: var(--navy);
+    color: white;
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.promo-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #DCECF5, #FCE4D2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.promo-art svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.promo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(7,35,61,.98) 0%,
+        rgba(7,35,61,.82) 28%,
+        rgba(7,35,61,.04) 75%
+    );
+}
+
+.promo-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+}
+
+.promo-content h1 {
+    font-size: clamp(32px,4vw,48px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    margin-bottom: 16px;
+}
+
+.promo-content h1 span {
+    color: var(--orange);
+}
+
+.promo-content p {
+    color: #E4EDF5;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+
+.benefits {
+    display: flex;
+    gap: 22px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: #F0F4F8;
+}
+
+.benefit i {
+    color: var(--orange);
+    width: 20px;
+    height: 20px;
+}
+
+/* VERIFICATION SECTION */
+
+.verify-section {
+    padding: 45px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand {
+    margin-bottom: 35px;
+}
+
+.brand img {
+    width: 175px;
+    height: 70px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.verify-heading {
+    margin-bottom: 27px;
+}
+
+.heading-icon {
+    width: 55px;
+    height: 55px;
+    background: #FFF2E8;
+    color: var(--orange);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.heading-icon i {
+    width: 27px;
+    height: 27px;
+}
+
+.verify-heading h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    margin-bottom: 12px;
+}
+
+.verify-heading h2 span {
+    color: var(--orange);
+}
+
+.verify-heading p {
+    color: #71869C;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PHONE NUMBER */
+
+.phone-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 11px;
+    background: #F1F6FC;
+    margin-bottom: 28px;
+}
+
+.phone-details {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.whatsapp-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.whatsapp-icon i {
+    width: 19px;
+    height: 19px;
+}
+
+.phone-number {
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.edit-number {
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* OTP INPUTS */
+
+.otp-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.otp-inputs {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.otp-inputs input {
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    outline: none;
+    transition: .2s;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.otp-inputs input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,138,52,.12);
+}
+
+.otp-inputs input.filled {
+    border-color: var(--orange);
+    background: #FFFAF6;
+}
+
+/* BUTTON */
+
+.verify-btn {
+    width: 100%;
+    height: 53px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--orange);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.verify-btn:hover {
+    background: #F07820;
+}
+
+.verify-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* RESEND */
+
+.resend {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 12px;
+    color: #71869C;
+}
+
+.resend button {
+    background: none;
+    border: 0;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resend button:disabled {
+    color: #AABBCD;
+    cursor: not-allowed;
+}
+
+.timer {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.change-number {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.change-number a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.change-number i {
+    width: 16px;
+    height: 16px;
+}
+
+/* SECURITY MESSAGE */
+
+.security {
+    margin-top: 30px;
+    padding: 15px;
+    background: #F1F6FC;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.security i {
+    color: #2563EB;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.security p {
+    color: #526A82;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* STATUS MESSAGE */
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.message.error {
+    display: block;
+    background: #FFF1F0;
+    color: #C0392B;
+}
+
+.message.success {
+    display: block;
+    background: #E8F8EF;
+    color: #18794E;
+}
+
+.copyright {
+    text-align: center;
+    color: #9FB3C8;
+    font-size: 10px;
+    margin-top: 23px;
+}
+
+/* TABLET */
+
+@media(max-width:950px) {
+    .verify-section {
+        padding: 35px 30px;
+    }
+
+    .promo-content {
+        padding: 30px;
+    }
+
+    .benefits {
+        gap: 14px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    body {
+        padding: 15px 12px;
+    }
+
+    .page {
+        max-width: 480px;
+        display: block;
+        border-radius: 16px;
+        min-height: auto;
+    }
+
+    .promo {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .promo-overlay {
+        background: linear-gradient(
+            to top,
+            rgba(7,35,61,.98),
+            rgba(7,35,61,.55) 45%,
+            rgba(7,35,61,.05)
+        );
+    }
+
+    .promo-content {
+        padding: 22px;
+    }
+
+    .promo-content h1 {
+        font-size: 29px;
+        margin-bottom: 8px;
+    }
+
+    .promo-content p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .benefits {
+        margin-top: 15px;
+        gap: 14px;
+    }
+
+    .benefit {
+        font-size: 9px;
+        gap: 5px;
+    }
+
+    .benefit i {
+        width: 16px;
+        height: 16px;
+    }
+
+    .verify-section {
+        padding: 30px 22px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .brand img {
+        width: 145px;
+        height: 55px;
+    }
+
+    .verify-heading h2 {
+        font-size: 25px;
+    }
+
+    .otp-inputs {
+        gap: 7px;
+    }
+
+    .otp-inputs input {
+        height: 51px;
+        font-size: 18px;
+    }
+}
+
+@media(max-width:360px) {
+    .verify-section {
+        padding: 25px 15px;
+    }
+
+    .otp-inputs {
+        gap: 5px;
+    }
+
+    .otp-inputs input {
+        height: 47px;
+    }
+
+    .promo-content h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- PROMOTIONAL SIDE -->
+
+    <section class="promo">
+
+        <div class="promo-art">
+            <!-- Embedded SVG customer illustration -->
+            <svg viewBox="0 0 600 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a customer shopping on her phone">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#DCECF5"/>
+                        <stop offset="1" stop-color="#F9DCC8"/>
+                    </linearGradient>
+                    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#FF9B54"/>
+                        <stop offset="1" stop-color="#E86C32"/>
+                    </linearGradient>
+                </defs>
+
+                <rect width="600" height="750" fill="url(#bg)"/>
+                <circle cx="480" cy="130" r="85" fill="#FFFFFF" opacity=".35"/>
+                <circle cx="90" cy="240" r="60" fill="#FFFFFF" opacity=".25"/>
+
+                <path d="M0 610 Q300 520 600 620 V750 H0Z" fill="#D6E5E9"/>
+
+                <!-- Body -->
+                <path d="M95 750 Q110 520 220 460 L380 460 Q490 540 510 750Z" fill="url(#shirt)"/>
+                <path d="M205 475 Q300 540 395 475" fill="none" stroke="#F9B17F" stroke-width="12"/>
+
+                <!-- Neck -->
+                <path d="M250 390 L250 470 Q300 510 350 470 L350 390Z" fill="#8B503D"/>
+
+                <!-- Hair behind head -->
+                <path d="M175 240 Q150 70 300 75 Q460 70 435 270 L425 420 Q385 480 360 390 L180 420 Q145 360 175 240Z" fill="#251B1A"/>
+
+                <!-- Face -->
+                <ellipse cx="300" cy="275" rx="115" ry="145" fill="#A9684E"/>
+
+                <!-- Hair top -->
+                <path d="M180 245 Q170 100 300 95 Q425 95 425 245 Q390 180 355 165 Q295 215 190 205Z" fill="#251B1A"/>
+
+                <!-- Ears -->
+                <ellipse cx="185" cy="285" rx="20" ry="35" fill="#A9684E"/>
+                <ellipse cx="415" cy="285" rx="20" ry="35" fill="#A9684E"/>
+
+                <!-- Eyes -->
+                <path d="M230 265 Q250 245 270 265" stroke="#291B19" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path d="M330 265 Q350 245 370 265" stroke="#291B19" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+                <!-- Nose -->
+                <path d="M300 270 Q280 325 305 330" stroke="#754332" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+                <!-- Smile -->
+                <path d="M255 355 Q300 395 350 355" stroke="#652B2B" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <path d="M265 357 Q300 375 340 357" fill="#FFFFFF"/>
+
+                <!-- Phone -->
+                <g transform="rotate(-10 430 440)">
+                    <rect x="385" y="330" width="95" height="170" rx="15" fill="#102A43"/>
+                    <rect x="393" y="341" width="79" height="148" rx="9" fill="#FFFFFF"/>
+                    <rect x="420" y="347" width="25" height="5" rx="3" fill="#829AB1"/>
+                    <circle cx="432" cy="420" r="22" fill="#20B86A"/>
+                    <path d="M422 420 Q432 438 446 420" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M422 405 L426 401 L432 409 L438 403" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+                    <rect x="407" y="456" width="50" height="6" rx="3" fill="#DFE7EF"/>
+                    <rect x="407" y="469" width="38" height="5" rx="3" fill="#DFE7EF"/>
+                </g>
+
+                <!-- Decorative shopping icons -->
+                <circle cx="115" cy="390" r="35" fill="#FFFFFF" opacity=".8"/>
+                <path d="M100 385 H130 L126 410 H104Z" fill="#FF8A34"/>
+                <path d="M107 385 Q108 368 115 368 Q123 368 124 385" stroke="#FF8A34" stroke-width="4" fill="none"/>
+
+                <circle cx="500" cy="230" r="28" fill="#FFFFFF" opacity=".8"/>
+                <path d="M500 212 V248 M482 230 H518" stroke="#FF8A34" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="promo-overlay"></div>
+
+        <div class="promo-content">
+            <h1>Shop Smart.<br><span>Order Online!</span></h1>
+
+            <p>
+                Get your favourite products with just a tap.
+                Connect with businesses through Vend9ja.
+            </p>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <i data-lucide="zap"></i>
+                    <span>Easy Shopping</span>
+                </div>
+
+                <div class="benefit">
+                    <i data-lucide="shield-check"></i>
+                    <span>Secure &amp; Trusted</span>
+                </div>
+
+                <div class="benefit">
+                    <i data-lucide="message-circle"></i>
+                    <span>Connect via WhatsApp</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- VERIFICATION SIDE -->
+
+    <section class="verify-section">
+
+        <div class="brand">
+            <img src="logo.png" alt="Vend9ja Logo">
+        </div>
+
+        <div class="verify-heading">
+
+            <div class="heading-icon">
+                <i data-lucide="message-circle"></i>
+            </div>
+
+            <h2>
+                Verify your<br>
+                <span>WhatsApp number</span>
+            </h2>
+
+            <p>
+                We've sent a 6-digit verification code to your
+                WhatsApp number. Enter the code below to continue.
+            </p>
+
+        </div>
+
+        <div class="phone-card">
+
+            <div class="phone-details">
+
+                <div class="whatsapp-icon">
+                    <i data-lucide="message-circle"></i>
+                </div>
+
+                <span class="phone-number" id="phoneNumber">
+                    Your registered number
+                </span>
+
+            </div>
+
+            <a href="register.html" class="edit-number">Edit</a>
+
+        </div>
+
+        <form id="verificationForm">
+
+            <div class="otp-label">
+                Enter your 6-digit verification code
+            </div>
+
+            <div class="otp-inputs">
+
+                <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" required>
+                <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" required>
+
+            </div>
+
+            <button type="submit" class="verify-btn" id="verifyBtn">
+                <i data-lucide="shield-check"></i>
+                Verify Number
+            </button>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="resend">
+            Didn't receive the code?
+
+            <button type="button" id="resendBtn" disabled>
+                Resend Code
+            </button>
+
+            <span class="timer" id="timer">01:00</span>
+        </div>
+
+        <div class="change-number">
+            <a href="register.html">
+                <i data-lucide="arrow-left-right"></i>
+                Change WhatsApp Number
+            </a>
+        </div>
+
+        <div class="security">
+            <i data-lucide="shield-check"></i>
+
+            <p>
+                Your information is protected. Vend9ja takes your
+                account security seriously.
+            </p>
+        </div>
+
+        <div class="copyright">
+            © 2026 Vend9ja. All rights reserved.
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+if (window.lucide) {
+    lucide.createIcons();
+}
+
+/* GET PHONE NUMBER FROM URL */
+
+const params = new URLSearchParams(window.location.search);
+const phone = params.get("phone");
+
+if (phone) {
+    document.getElementById("phoneNumber").textContent = phone;
+}
+
+/* OTP INPUT FUNCTIONALITY */
+
+const otpInputs = Array.from(
+    document.querySelectorAll(".otp-inputs input")
+);
+
+otpInputs.forEach((input, index) => {
+
+    input.addEventListener("input", () => {
+
+        input.value = input.value.replace(/\D/g, "").slice(0, 1);
+
+        input.classList.toggle("filled", !!input.value);
+
+        if (input.value && index < otpInputs.length - 1) {
+            otpInputs[index + 1].focus();
+        }
+
+    });
+
+    input.addEventListener("keydown", event
