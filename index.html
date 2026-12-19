@@ -1,165 +1,2114 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vend9ja - Your Shop. Now on the Website.</title>
+
+<title>Vend9ja - Your Business. Your Website. Your Vend9ja.</title>
+
+<meta name="description" content="Create your own professional online store with Vend9ja. Manage products, orders and payments from one dashboard.">
+
+<meta name="theme-color" content="#102A43">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#f6f6f6;color:#111;padding-bottom:75px}
-  .top{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;position:sticky;top:0;z-index:10}
-  .top-left{display:flex;align-items:center;gap:6px}
-  .top-left img{height:38px;width:38px;object-fit:cover;border-radius:8px}
-  .top-left b{font-size:18px}
-  .top-left b span{color:#16a34a}
-  .top-left small{display:block;font-size:8px;letter-spacing:1px;color:#666}
-  .top-right{font-size:11px;text-align:center;line-height:1.3}
-  .top-right b{font-size:11px}
-  .menu{font-size:22px}
-  .hero{background:#fff;padding:12px 14px 0;display:flex;gap:10px;align-items:center}
-  .hero-left{flex:1.2}
-  .hero-left h1{font-size:28px;line-height:1.05}
-  .hero-left h1 span{color:#16a34a}
-  .hero-left p{font-size:13px;color:#555;margin:8px 0 12px;line-height:1.4}
-  .hero-left a{display:inline-block;background:#16a34a;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
-  .hero-right{flex:1}
-  .hero-right img{width:100%;height:185px;object-fit:cover;border-radius:14px}
-  .search{margin:12px 14px;display:flex;gap:8px}
-  .search input{flex:1;padding:12px;border-radius:10px;border:1px solid #ddd;background:#fff}
-  .search button{padding:12px 14px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-weight:bold}
-  .cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px}
-  .cats div{background:#fff;padding:9px 14px;border-radius:20px;white-space:nowrap;font-size:13px;border:1px solid #eee}
-  .cats div.active{background:#16a34a;color:#fff}
-  .head{padding:10px 14px 8px;display:flex;justify-content:space-between;align-items:center}
-  .head h2{font-size:17px}
-  .head a{font-size:13px;color:#16a34a;text-decoration:none}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 14px}
-  .card{background:#fff;border-radius:12px;overflow:hidden;padding-bottom:10px}
-  .card img{width:100%;height:135px;object-fit:cover}
-  .card h3{font-size:13px;padding:8px 8px 2px}
-  .card p{font-size:13px;color:#16a34a;font-weight:bold;padding:0 8px}
-  .card small{font-size:11px;color:#777;padding:0 8px;display:block}
-  .card button{margin:8px;width:calc(100% - 16px);padding:8px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:bold}
-  .seller{margin:0 14px 14px;background:#16a34a;color:#fff;padding:18px;border-radius:12px;text-align:center}
-  .seller p{font-size:13px;margin-top:6px}
-  .seller a{display:inline-block;margin-top:12px;background:#fff;color:#16a34a;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;max-width:480px;margin:0 auto}
-  .nav div{text-align:center;font-size:11px;color:#666}
-  .nav div.active{color:#16a34a;font-weight:bold}
-  .nav span{font-size:20px;display:block}
-  .wrap{max-width:480px;margin:0 auto}
+
+/* =========================
+   BRAND VARIABLES
+========================= */
+
+:root {
+    --navy: #102A43;
+    --dark: #071D36;
+    --orange: #FF8A34;
+    --white: #FFFFFF;
+    --light: #F4F6F8;
+    --text: #152B46;
+    --muted: #667085;
+    --border: #E6EBF2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.icon {
+    width: 25px;
+    height: 25px;
+    stroke-width: 2;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    height: 80px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: white;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 15px rgba(0,0,0,.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 58px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px 23px;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    transition: .3s;
+}
+
+.btn-orange {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-orange:hover {
+    background: #ed741c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid #dce3ec;
+    background: white;
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--navy);
+}
+
+.menu-toggle svg {
+    width: 27px;
+    height: 27px;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background:
+    radial-gradient(circle at 75% 40%, #164674, transparent 35%),
+    linear-gradient(120deg, #071D36, #102F55);
+
+    min-height: 570px;
+    padding: 75px 6%;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    background: var(--orange);
+    border-radius: 50%;
+
+    right: -180px;
+    bottom: -170px;
+
+    opacity: .8;
+}
+
+.hero-content {
+    max-width: 620px;
+    position: relative;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: var(--orange);
+    color: white;
+
+    padding: 10px 17px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 59px);
+    line-height: 1.12;
+    font-weight: 900;
+
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: #dce7f3;
+
+    max-width: 500px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+    padding: 17px 25px;
+}
+
+.hero-checks {
+    display: flex;
+    gap: 22px;
+
+    margin-top: 30px;
+    flex-wrap: wrap;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-checks div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hero-checks svg {
+    color: var(--orange);
+    width: 17px;
+    height: 17px;
+}
+
+.hero-image {
+    width: 43%;
+    max-width: 480px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 410px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 25px;
+
+    border: 5px solid rgba(255,255,255,.12);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+
+/* =========================
+   FEATURES BAR
+========================= */
+
+.features {
+    background: var(--light);
+
+    padding: 30px 4%;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+
+    border-radius: 25px;
+
+    margin: -15px 3% 0;
+
+    position: relative;
+    z-index: 5;
+}
+
+.feature {
+    text-align: center;
+    padding: 12px;
+
+    border-right: 1px solid #d6dfec;
+}
+
+.feature:last-child {
+    border: none;
+}
+
+.feature .icon {
+    width: 32px;
+    height: 32px;
+
+    color: var(--orange);
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+.section {
+    padding: 90px 6%;
+}
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading .badge {
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 15px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.step {
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    padding: 35px 22px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(16,42,67,.05);
+
+    transition: .3s;
+}
+
+.step:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(16,42,67,.1);
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+
+    background: var(--orange);
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+
+    margin: 0 auto 22px;
+}
+
+.step-icon {
+    width: 55px;
+    height: 55px;
+
+    background: #fff2e8;
+    color: var(--orange);
+
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto auto 20px;
+}
+
+.step-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.step h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+
+/* =========================
+   DASHBOARD PREVIEW
+========================= */
+
+.dashboard-section {
+    background: #f5f8fc;
+
+    padding: 85px 6%;
+
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+.dashboard-preview {
+    flex: 1.2;
+
+    background: white;
+
+    border-radius: 20px;
+    padding: 18px;
+
+    box-shadow: 0 15px 40px rgba(16,42,67,.12);
+
+    overflow: hidden;
+}
+
+.dashboard-top {
+    background: var(--navy);
+    color: white;
+
+    padding: 22px;
+    border-radius: 13px;
+
+    margin-bottom: 18px;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.dashboard-brand svg {
+    color: var(--orange);
+}
+
+.dashboard-welcome {
+    margin-top: 25px;
+}
+
+.dashboard-welcome h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.dashboard-welcome p {
+    font-size: 12px;
+    color: #c5d4e5;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.dashboard-card {
+    padding: 19px;
+
+    background: #f5f7fb;
+    border-radius: 13px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-title small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card-title svg {
+    color: var(--orange);
+    width: 20px;
+    height: 20px;
+}
+
+.dashboard-card h3 {
+    font-size: 22px;
+    margin-top: 12px;
+    color: var(--navy);
+}
+
+.growth {
+    font-size: 11px;
+    color: #16a36a;
+    margin-top: 7px;
+}
+
+.dashboard-chart {
+    margin-top: 16px;
+
+    background: var(--navy);
+    color: white;
+
+    padding: 22px;
+    border-radius: 13px;
+}
+
+.dashboard-chart h4 {
+    font-size: 14px;
+}
+
+.chart-bars {
+    height: 130px;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+
+    margin-top: 20px;
+
+    border-bottom: 1px solid #52677e;
+}
+
+.chart-bars span {
+    width: 23px;
+
+    background: var(--orange);
+
+    border-radius: 5px 5px 0 0;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+
+    font-size: 10px;
+    color: #c5d4e5;
+
+    margin-top: 9px;
+}
+
+.dashboard-info {
+    flex: .8;
+}
+
+.dashboard-info h2 {
+    font-size: 36px;
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.dashboard-info p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.dashboard-info ul {
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.dashboard-info li {
+    margin-bottom: 17px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-info li svg {
+    color: var(--orange);
+    width: 19px;
+    height: 19px;
+}
+
+
+/* =========================
+   BUSINESS BENEFITS
+========================= */
+
+.benefits {
+    padding: 85px 6%;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.benefit-card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 30px;
+
+    transition: .3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(16,42,67,.08);
+}
+
+.benefit-icon {
+    width: 52px;
+    height: 52px;
+
+    background: #fff2e8;
+    color: var(--orange);
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.benefit-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.benefit-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* =========================
+   TESTIMONIALS
+========================= */
+
+.testimonials {
+    padding: 80px 6%;
+    background: var(--light);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial {
+    background: white;
+
+    border: 1px solid var(--border);
+
+    padding: 28px;
+    border-radius: 18px;
+}
+
+.testimonial p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.testimonial h4 {
+    color: var(--navy);
+}
+
+.stars {
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   CALL TO ACTION
+========================= */
+
+.cta {
+    margin: 35px 3%;
+
+    padding: 50px 6%;
+
+    border-radius: 22px;
+
+    background: linear-gradient(110deg, #071D36, #164674);
+
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #d7e4f4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #071D36;
+    color: white;
+
+    padding: 65px 6% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.footer-logo img {
+    height: 65px;
+    width: auto;
+    max-width: 210px;
+    object-fit: contain;
+}
+
+.footer-brand p {
+    color: #bdcbdc;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-top: 15px;
+    max-width: 280px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.footer-column a {
+    display: block;
+
+    font-size: 13px;
+    color: #bdcbdc;
+
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid #30455e;
+
+    padding-top: 25px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    font-size: 12px;
+    color: #bdcbdc;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media(max-width: 1000px) {
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+
+        background: white;
+
+        padding: 25px 6%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-buttons .btn-outline {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-checks {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 75%;
+    }
+
+    .features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+        border: none;
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 25px;
+    }
+
+    .dashboard-section {
+        flex-direction: column;
+    }
+
+    .dashboard-preview,
+    .dashboard-info {
+        width: 100%;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media(max-width: 600px) {
+
+    .navbar {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo img {
+        height: 45px;
+        max-width: 155px;
+    }
+
+    .nav-links {
+        top: 70px;
+    }
+
+    .nav-buttons .btn-orange {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 60px 5%;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-checks {
+        gap: 14px;
+        font-size: 11px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 10px;
+    }
+
+    .feature h3 {
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 65px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .dashboard-section {
+        padding: 60px 5%;
+    }
+
+    .dashboard-info h2 {
+        font-size: 29px;
+    }
+
+    .dashboard-preview {
+        padding: 12px;
+    }
+
+    .dashboard-card {
+        padding: 13px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 17px;
+    }
+
+    .benefits {
+        padding: 65px 5%;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonials {
+        padding: 65px 5%;
+    }
+
+    .cta {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 40px 22px;
+    }
+
+    .cta h2 {
+        font-size: 25px;
+    }
+
+    .cta .btn {
+        width: 100%;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
 </style>
+
 </head>
+
+
 <body>
-  <!-- LOADING SCREEN -->
-<div id="loader" style="position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center">
-  <img src="logo.jpg" style="width:120px;height:120px;object-fit:cover;border-radius:20px">
-  <div style="margin-top:15px;font-size:18px;font-weight:bold">Vend<span style="color:#16a34a">9</span>ja 🇳🇬</div>
-  <div style="margin-top:15px;width:50px;height:5px;background:#eee;border-radius:10px;overflow:hidden">
-    <div style="width:50%;height:100%;background:#16a34a;animation:load 1s infinite"></div>
-  </div>
-  <div style="margin-top:10px;font-size:12px;color:#888">Loading your store...</div>
-</div>
-<style>@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}</style>
-<div class="wrap">
 
-  <!-- TOP - LOGO LEFT, WHATSAPP TO WEBSITE RIGHT -->
-  <div class="top">
-    <div class="top-left">
-      <img src="logo.jpg" alt="Vend9ja">
-      <div><b>Vend<span>9</span>ja 🇳🇬</b><small>YOUR OWN ONLINE STORE</small></div>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <img src="logo.PNG"
+        alt="Vend9ja Logo">
+
+    </a>
+
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="#home">Home</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#how">How It Works</a>
+
+        <a href="#dashboard">Dashboard</a>
+
+        <a href="#contact">Contact</a>
+
     </div>
-    <div class="top-right">💬 WhatsApp ➡️ 🌐 Website<br><b>From WhatsApp to Website</b></div>
-    <div class="menu">☰</div>
-  </div>
 
-  <!-- HERO - EXACT LIKE PICTURE -->
-  <div class="hero">
-    <div class="hero-left">
-      <h1>Your Shop.<br>Now on the<br><span>Website.</span></h1>
-      <p>Stop Selling in the Shadows.<br>Open Your Own Store on Vend9ja.</p>
-      <a href="signup.html">Get Started →</a>
+
+    <div class="nav-buttons">
+
+        <a href="login.html" class="btn btn-outline">
+            Login
+        </a>
+
+        <a href="register.html" class="btn btn-orange">
+            Get Started Free
+
+            <i data-lucide="arrow-right"></i>
+        </a>
+
     </div>
-    <div class="hero-right">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Shopper">
+
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+
+        <i data-lucide="menu"></i>
+
+    </button>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="badge">
+
+            <i data-lucide="store"></i>
+
+            Built for Nigerian Vendors
+
+        </span>
+
+
+        <h1>
+
+            Turn Your Business Into a Professional Website with
+
+            <span>Vend9ja</span>
+
+        </h1>
+
+
+        <p>
+
+            Stop relying on WhatsApp Status alone!
+
+            Get your own online store, manage orders,
+            receive payments and grow your business easily.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="register.html" class="btn btn-orange">
+
+                Create Your Website Free
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+
+            <a href="#how" class="btn btn-outline">
+
+                <i data-lucide="play-circle"></i>
+
+                How It Works
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-checks">
+
+            <div>
+                <i data-lucide="check-circle"></i>
+                No Coding
+            </div>
+
+            <div>
+                <i data-lucide="check-circle"></i>
+                Easy Setup
+            </div>
+
+            <div>
+                <i data-lucide="check-circle"></i>
+                Secure & Reliable
+            </div>
+
+        </div>
+
     </div>
-  </div>
 
-  <div class="search">
-    <input type="text" placeholder="Search products, stores...">
-    <button>Search</button>
-  </div>
 
-  <div class="cats">
-    <div class="active">All</div><div>Fashion</div><div>Beauty</div><div>Food</div><div>Electronics</div>
-  </div>
 
-  <div class="head"><h2>Fresh Picks ✨</h2><a href="#">See all →</a></div>
+    <div class="hero-image">
 
-  <div class="grid">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
-      <h3>Smart Watch Series 5</h3>
-      <p>₦32,000</p>
-      <small>Lagos Store ⭐ 4.8</small>
-      <button>Add to Cart</button>
+        <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900"
+        alt="Online business owner">
+
     </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
-      <h3>Nike Air Shoe Red</h3>
-      <p>₦45,000</p>
-      <small>Ibadan Store ⭐ 4.7</small>
-      <button>Add to Cart</button>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400">
-      <h3>Luxury Perfume</h3>
-      <p>₦18,500</p>
-      <small>Lagos Store ⭐ 5.0</small>
-      <button>Add to Cart</button>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
-      <h3>Samsung A15 Phone</h3>
-      <p>₦185,000</p>
-      <small>Abuja Store ⭐ 4.9</small>
-      <button>Add to Cart</button>
-    </div>
-  </div>
 
-  <div class="seller">
-    <h2>Are you a Seller?</h2>
-    <p>From WhatsApp to Website. Create your own store in 2 minutes.</p>
-    <a href="signup.html">Create My Store →</a>
-  </div>
+</section>
 
-  <!-- BOTTOM NAV - EXACT LIKE PICTURE -->
-  <div class="nav">
-    <div class="active"><span>🏠</span>Home</div>
-    <div><span>🛍️</span>Shop</div>
-    <div><span>🛒</span>Cart</div>
-    <div><span>☰</span>Menu</div>
-  </div>
 
-</div>
+
+<!-- =========================
+     FEATURES BAR
+========================= -->
+
+<section class="features" id="features">
+
+    <div class="feature">
+
+        <i data-lucide="store" class="icon"></i>
+
+        <h3>
+            Create Your<br>
+            Online Store
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i data-lucide="shopping-cart" class="icon"></i>
+
+        <h3>
+            Manage Orders<br>
+            Effortlessly
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i data-lucide="credit-card" class="icon"></i>
+
+        <h3>
+            Accept Payments<br>
+            Online
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i data-lucide="chart-no-axes-combined" class="icon"></i>
+
+        <h3>
+            Track Your Sales<br>
+            with Analytics
+        </h3>
+
+    </div>
+
+
+    <div class="feature">
+
+        <i data-lucide="message-circle" class="icon"></i>
+
+        <h3>
+            Get Orders via<br>
+            WhatsApp
+        </h3>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     HOW IT WORKS
+========================= -->
+
+<section class="section" id="how">
+
+    <div class="section-heading">
+
+        <span class="badge">
+            Simple Steps
+        </span>
+
+
+        <h2>
+            How Vend9ja Works for You
+        </h2>
+
+
+        <p>
+            Get started in minutes and launch your own
+            professional online store.
+        </p>
+
+    </div>
+
+
+
+    <div class="steps-container">
+
+
+        <div class="step">
+
+            <div class="step-number">1</div>
+
+            <div class="step-icon">
+                <i data-lucide="user-plus"></i>
+            </div>
+
+            <h3>Register</h3>
+
+            <p>
+                Create your free account on Vend9ja.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">2</div>
+
+            <div class="step-icon">
+                <i data-lucide="store"></i>
+            </div>
+
+            <h3>Set Up Your Store</h3>
+
+            <p>
+                Choose your business name and customise your website.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">3</div>
+
+            <div class="step-icon">
+                <i data-lucide="package-plus"></i>
+            </div>
+
+            <h3>Add Products</h3>
+
+            <p>
+                Upload your products with pictures and prices.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-number">4</div>
+
+            <div class="step-icon">
+                <i data-lucide="shopping-bag"></i>
+            </div>
+
+            <h3>Start Selling</h3>
+
+            <p>
+                Share your website link and receive orders.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DASHBOARD SECTION
+========================= -->
+
+<section class="dashboard-section" id="dashboard">
+
+
+    <div class="dashboard-preview">
+
+
+        <div class="dashboard-top">
+
+            <div class="dashboard-brand">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                Vend9ja Dashboard
+
+            </div>
+
+
+            <div class="dashboard-welcome">
+
+                <h3>Welcome back, FashionHub!</h3>
+
+                <p>Here's an overview of your business.</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="dashboard-cards">
+
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <small>Total Orders</small>
+
+                    <i data-lucide="shopping-bag"></i>
+
+                </div>
+
+                <h3>248</h3>
+
+                <div class="growth">
+                    +12% this month
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <small>Total Revenue</small>
+
+                    <i data-lucide="wallet"></i>
+
+                </div>
+
+                <h3>₦850K</h3>
+
+                <div class="growth">
+                    +18% this month
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <small>Total Products</small>
+
+                    <i data-lucide="package"></i>
+
+                </div>
+
+                <h3>126</h3>
+
+                <div class="growth">
+                    Products listed
+                </div>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <small>Customers</small>
+
+                    <i data-lucide="users"></i>
+
+                </div>
+
+                <h3>340</h3>
+
+                <div class="growth">
+                    Customer accounts
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="dashboard-chart">
+
+            <h4>Sales Overview</h4>
+
+
+            <div class="chart-bars">
+
+                <span style="height:35%"></span>
+
+                <span style="height:55%"></span>
+
+                <span style="height:45%"></span>
+
+                <span style="height:75%"></span>
+
+                <span style="height:60%"></span>
+
+                <span style="height:90%"></span>
+
+                <span style="height:70%"></span>
+
+            </div>
+
+
+            <div class="chart-labels">
+
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="dashboard-info">
+
+        <span class="badge">
+            Your Business Control Centre
+        </span>
+
+
+        <h2>
+            Manage Your Entire Business From One Dashboard
+        </h2>
+
+
+        <p>
+
+            Vend9ja gives you the tools to manage your online
+            business without complicated technology.
+
+            Everything you need is organised in one place.
+
+        </p>
+
+
+
+        <ul>
+
+            <li>
+                <i data-lucide="check-circle"></i>
+                Manage your products and inventory
+            </li>
+
+
+            <li>
+                <i data-lucide="check-circle"></i>
+                Track orders and customers
+            </li>
+
+
+            <li>
+                <i data-lucide="check-circle"></i>
+                Monitor payments and sales
+            </li>
+
+
+            <li>
+                <i data-lucide="check-circle"></i>
+                View your business performance
+            </li>
+
+
+            <li>
+                <i data-lucide="check-circle"></i>
+                Manage your online storefront
+            </li>
+
+        </ul>
+
+
+        <a href="register.html" class="btn btn-orange">
+
+            Get Started Today
+
+            <i data-lucide="arrow-right"></i>
+
+        </a>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     BUSINESS BENEFITS
+========================= -->
+
+<section class="benefits">
+
+    <div class="section-heading">
+
+        <span class="badge">
+            Why Vend9ja?
+        </span>
+
+
+        <h2>
+            Everything Your Business Needs to Grow
+        </h2>
+
+
+        <p>
+            Give your business a professional online presence
+            and make selling easier.
+        </p>
+
+    </div>
+
+
+
+    <div class="benefits-grid">
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="globe"></i>
+            </div>
+
+            <h3>Your Own Website</h3>
+
+            <p>
+                Get an independent online store with your own
+                business name, products and identity.
+            </p>
+
+        </div>
+
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="credit-card"></i>
+            </div>
+
+            <h3>Online Payments</h3>
+
+            <p>
+                Give your customers convenient ways to pay
+                for their purchases online.
+            </p>
+
+        </div>
+
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="package-check"></i>
+            </div>
+
+            <h3>Order Management</h3>
+
+            <p>
+                Keep track of customer orders and organise
+                your daily business operations.
+            </p>
+
+        </div>
+
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="smartphone"></i>
+            </div>
+
+            <h3>Mobile Friendly</h3>
+
+            <p>
+                Your online store works across smartphones,
+                tablets and desktop devices.
+            </p>
+
+        </div>
+
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="message-circle"></i>
+            </div>
+
+            <h3>WhatsApp Integration</h3>
+
+            <p>
+                Connect with customers and make it easier
+                for them to reach your business.
+            </p>
+
+        </div>
+
+
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">
+                <i data-lucide="chart-no-axes-combined"></i>
+            </div>
+
+            <h3>Sales Analytics</h3>
+
+            <p>
+                Understand your business performance
+                with organised sales information.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     TESTIMONIALS
+========================= -->
+
+<section class="testimonials">
+
+    <div class="section-heading">
+
+        <span class="badge">
+            Built for Business Owners
+        </span>
+
+
+        <h2>
+            Your Business Deserves More
+        </h2>
+
+
+        <p>
+            Give customers a better way to discover your
+            products and shop from your business.
+        </p>
+
+    </div>
+
+
+
+    <div class="testimonial-grid">
+
+
+        <div class="testimonial">
+
+            <div class="stars">
+                <i data-lucide="store"></i>
+                Independent Storefront
+            </div>
+
+            <p>
+                Give your business its own website where
+                customers can explore your products
+                without seeing another vendor's products.
+            </p>
+
+            <h4>Your Brand. Your Identity.</h4>
+
+        </div>
+
+
+
+        <div class="testimonial">
+
+            <div class="stars">
+                <i data-lucide="shopping-cart"></i>
+                Easy Shopping
+            </div>
+
+            <p>
+                Let customers browse products, add items
+                to their cart and place orders through
+                your online store.
+            </p>
+
+            <h4>A Better Shopping Experience.</h4>
+
+        </div>
+
+
+
+        <div class="testimonial">
+
+            <div class="stars">
+                <i data-lucide="layout-dashboard"></i>
+                Business Management
+            </div>
+
+            <p>
+                Organise products, customers, orders
+                and business information from one
+                central dashboard.
+            </p>
+
+            <h4>Your Business Under Control.</h4>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CALL TO ACTION
+========================= -->
+
+<section class="cta" id="contact">
+
+
+    <div>
+
+        <h2>
+            Ready to Take Your Business Online?
+        </h2>
+
+
+        <p>
+            Create your professional online store with Vend9ja
+            and give your business the digital presence it deserves.
+        </p>
+
+    </div>
+
+
+
+    <a href="register.html" class="btn btn-orange">
+
+        Create Your Website
+
+        <i data-lucide="arrow-right"></i>
+
+    </a>
+
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    <div class="footer-grid">
+
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="footer-logo">
+
+                <img src="logo.PNG" alt="Vend9ja Logo">
+
+            </a>
+
+
+            <p>
+
+                Vend9ja helps Nigerian vendors create
+                professional online stores, manage their
+                businesses and sell online.
+
+                Your Business. Your Website. Your Vend9ja.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h3>Platform</h3>
+
+            <a href="#features">Features</a>
+
+            <a href="#how">How It Works</a>
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="register.html">Get Started</a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h3>Account</h3>
+
+            <a href="login.html">Login</a>
+
+            <a href="register.html">Register</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+
+
+        <div class="footer-column">
+
+            <h3>Support</h3>
+
+            <a href="#contact">Help Centre</a>
+
+            <a href="#contact">Contact Us</a>
+
+            <a href="#contact">Privacy Policy</a>
+
+            <a href="#contact">Terms of Service</a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> Vend9ja. All rights reserved.
+        </p>
+
+
+        <p>
+            Your Business. Your Website. Your Vend9ja.
+        </p>
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
-  // Show loading for 2.5 seconds when site opens
-  window.onload = function(){
-    setTimeout(function(){
-      document.getElementById('loader').style.display = 'none';
-    }, 2500);
-  }
 
-  // When Get Started is pressed, show loading again then go to signup
-  document.querySelectorAll('a[href="signup.html"]').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.preventDefault();
-      var loader = document.getElementById('loader');
-      loader.style.display = 'flex';
-      loader.querySelector('div').innerHTML = 'Opening your store...';
-      setTimeout(function(){ window.location.href = 'signup.html'; }, 1500);
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+        ? '<i data-lucide="x"></i>'
+        : '<i data-lucide="menu"></i>';
+
+    lucide.createIcons();
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+
+        lucide.createIcons();
+
     });
-  });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+// INITIALISE PROFESSIONAL ICONS
+
+lucide.createIcons();
+
 </script>
+
+
 </body>
 </html>
