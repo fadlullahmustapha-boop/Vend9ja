@@ -3,1143 +3,1069 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Product | Vend9ja</title>
+<title>Vend9ja | Add Product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root {
-    --navy: #102A43;
-    --dark-navy: #07192B;
-    --orange: #FF8A34;
-    --white: #FFFFFF;
-    --text: #243B53;
-    --muted: #8293A5;
-    --border: #E5EAF0;
+    --navy:#102A43;
+    --dark:#071D31;
+    --orange:#FF8A34;
+    --white:#fff;
+    --text:#263746;
+    --muted:#778797;
 }
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 html {
-    min-height: 100%;
+    min-height:100%;
+    background:#102A43;
+    scroll-behavior:smooth;
 }
 body {
-    font-family: 'Inter', sans-serif;
-    background: var(--navy);
-    color: white;
-    min-height: 100vh;
-    isolation: isolate;
-    position: relative;
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    color:white;
+    background:#102A43;
 }
-/* HUMAN BACKGROUND AND TRANSPARENT NAVY OVERLAY */
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
     background:
         linear-gradient(
-            90deg,
-            rgba(7, 25, 43, 0.96) 0%,
-            rgba(16, 42, 67, 0.84) 42%,
-            rgba(16, 42, 67, 0.58) 100%
+            120deg,
+            rgba(5,24,43,.38),
+            rgba(10,43,70,.30)
         ),
-        linear-gradient(
-            rgba(16, 42, 67, 0.25),
-            rgba(7, 25, 43, 0.60)
-        ),
-        url("https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg')
+        center center/cover no-repeat;
+    pointer-events:none;
 }
-/* APP LAYOUT */
-.app {
-    display: flex;
-    min-height: 100vh;
+button,input,select,textarea {
+    font-family:inherit;
+}
+button {
+    cursor:pointer;
+}
+a {
+    text-decoration:none;
+    color:inherit;
 }
 /* SIDEBAR */
 .sidebar {
-    width: 250px;
-    background: rgba(7, 25, 43, 0.93);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    padding: 24px 16px;
-    position: fixed;
-    inset: 0 auto 0 0;
-    overflow-y: auto;
-    z-index: 100;
-    border-right: 1px solid rgba(255,255,255,.09);
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:250px;
+    padding:20px 15px;
+    overflow-y:auto;
+    z-index:100;
+    background:rgba(7,29,49,.88);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-right:1px solid rgba(255,255,255,.12);
+    transition:transform .3s;
 }
 .logo-box {
-    background: white;
-    height: 65px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px 14px;
-    margin-bottom: 35px;
+    height:65px;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:27px;
 }
 .logo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:3px;
 }
-.menu-label {
-    color: #8293A5;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin: 24px 12px 12px;
+.sidebar-label {
+    color:rgba(255,255,255,.48);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.3px;
+    margin:20px 10px 10px;
 }
 .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 12px 13px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: #CBD5E1;
-    font-size: 13px;
-    font-weight: 500;
-    transition: .2s;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 13px;
+    border-radius:9px;
+    color:rgba(255,255,255,.75);
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:4px;
+    transition:.2s;
 }
 .nav-link i {
-    width: 19px;
-    font-size: 15px;
-    text-align: center;
+    width:18px;
+    height:18px;
 }
-.nav-link:hover {
-    background: rgba(255,255,255,.09);
-    color: white;
+.nav-link:hover,
+.nav-link.active {
+    background:rgba(255,138,52,.17);
+    color:#FFAA6B;
 }
 .nav-link.active {
-    background: var(--orange);
-    color: white;
-    font-weight: 700;
+    border-left:3px solid var(--orange);
 }
-.sidebar-bottom {
-    margin-top: 35px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(255,255,255,.1);
-}
-/* MAIN CONTENT */
+/* MAIN */
 .main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-height: 100vh;
+    margin-left:250px;
+    width:calc(100% - 250px);
+    min-height:100vh;
+    padding:22px 28px 45px;
 }
-/* TOPBAR */
 .topbar {
-    height: 76px;
-    padding: 0 35px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-    background: rgba(11, 31, 51, 0.55);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:25px;
 }
-.topbar-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: white;
+.top-left {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.mobile-menu {
+    display:none;
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:10px;
+    background:rgba(255,255,255,.16);
+    color:white;
+    place-items:center;
+}
+.page-title h1 {
+    font-size:23px;
+    font-weight:800;
+}
+.page-title p {
+    color:rgba(255,255,255,.78);
+    font-size:12px;
+    margin-top:5px;
 }
 .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
-.icon-button {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.15);
-    background: rgba(255,255,255,.08);
-    color: white;
-    display: grid;
-    place-items: center;
+.icon-btn {
+    width:40px;
+    height:40px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    color:white;
+    display:grid;
+    place-items:center;
 }
-.icon-button:hover {
-    background: rgba(255,255,255,.16);
+.top-profile {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:5px 10px 5px 5px;
+    background:rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.23);
+    border-radius:30px;
 }
-.profile-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--orange);
-    color: white;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
+.top-profile img {
+    width:32px;
+    height:32px;
+    border-radius:50%;
 }
-/* PAGE CONTENT */
-.content {
-    padding: 30px 35px 50px;
-    max-width: 1500px;
-    margin: auto;
+.top-profile span {
+    font-size:12px;
+    font-weight:600;
 }
-.page-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 27px;
+/* PAGE INTRO */
+.page-intro {
+    margin-bottom:22px;
 }
-.heading-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+.page-intro h2 {
+    font-size:19px;
+    font-weight:800;
 }
-.back-button {
-    width: 39px;
-    height: 39px;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 9px;
-    background: rgba(255,255,255,.08);
-    color: white;
-    display: grid;
-    place-items: center;
-    text-decoration: none;
-}
-.back-button:hover {
-    background: rgba(255,255,255,.15);
-}
-.page-heading h1 {
-    font-size: 23px;
-    font-weight: 800;
-    color: white;
-}
-.page-heading p {
-    font-size: 12px;
-    color: #D5E1EC;
-    margin-top: 5px;
+.page-intro p {
+    font-size:11px;
+    color:rgba(255,255,255,.75);
+    margin-top:5px;
 }
 /* FORM LAYOUT */
 .form-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 22px;
-    align-items: start;
+    display:grid;
+    grid-template-columns:minmax(0,1.7fr) minmax(250px,.85fr);
+    gap:17px;
+    align-items:start;
 }
 .form-column {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
 }
-/* GLASS WHITE CARDS */
-.card {
-    background: rgba(255,255,255,.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 13px;
-    padding: 25px;
-    color: var(--text);
-    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+.form-panel {
+    background:rgba(255,255,255,.94);
+    color:var(--text);
+    border-radius:14px;
+    padding:21px;
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 8px 22px rgba(0,0,0,.09);
+    min-width:0;
 }
-.card-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 18px;
-    margin-bottom: 21px;
-    border-bottom: 1px solid var(--border);
+.panel-heading {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding-bottom:15px;
+    border-bottom:1px solid #edf0f3;
+    margin-bottom:17px;
 }
-.card-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    background: #FFF1E6;
-    color: var(--orange);
-    display: grid;
-    place-items: center;
-    font-size: 16px;
+.panel-icon {
+    width:35px;
+    height:35px;
+    border-radius:10px;
+    background:#fff0e5;
+    color:var(--orange);
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
 }
-.card-header h2 {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--navy);
+.panel-heading h3 {
+    font-size:14px;
+    color:var(--navy);
+    font-weight:800;
 }
-.card-header p {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
+.panel-heading p {
+    color:#8795A3;
+    font-size:10px;
+    margin-top:4px;
 }
-/* FORM FIELDS */
+/* INPUTS */
 .form-group {
-    margin-bottom: 19px;
+    margin-bottom:16px;
 }
 .form-group:last-child {
-    margin-bottom: 0;
+    margin-bottom:0;
 }
 .form-group label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 8px;
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:#415365;
+    margin-bottom:8px;
 }
 .required {
-    color: #E45D4D;
+    color:#E85B5B;
 }
-.form-control {
-    width: 100%;
-    border: 1px solid #DCE3EA;
-    border-radius: 8px;
-    padding: 12px 13px;
-    outline: none;
-    color: var(--text);
-    background: rgba(255,255,255,.96);
-    transition: .2s;
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width:100%;
+    padding:13px;
+    border:1px solid #dfe6ec;
+    border-radius:8px;
+    outline:none;
+    background:white;
+    color:var(--navy);
+    font-size:13px;
+    transition:.2s;
 }
-.form-control:focus {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(255,138,52,.12);
+.form-group textarea {
+    min-height:110px;
+    resize:vertical;
+    line-height:1.6;
 }
-.form-control::placeholder {
-    color: #A7B3BF;
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,138,52,.1);
 }
-textarea.form-control {
-    min-height: 115px;
-    resize: vertical;
-    line-height: 1.6;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color:#AAB4BD;
 }
-.form-hint {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 7px;
+.field-hint {
+    color:#8A98A6;
+    font-size:10px;
+    margin-top:7px;
+    line-height:1.5;
 }
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+.two-columns {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
 }
 /* IMAGE UPLOAD */
 .upload-box {
-    border: 2px dashed #D8E1EA;
-    border-radius: 11px;
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    cursor: pointer;
-    background: #FAFBFC;
-    transition: .2s;
+    border:2px dashed #ccd7e0;
+    border-radius:12px;
+    padding:22px 15px;
+    text-align:center;
+    background:#f8fafc;
+    transition:.2s;
+    cursor:pointer;
 }
 .upload-box:hover {
-    border-color: var(--orange);
-    background: #FFF9F4;
+    border-color:var(--orange);
+    background:#fffaf6;
 }
-.upload-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #FFF0E5;
-    color: var(--orange);
-    font-size: 19px;
-    margin-bottom: 12px;
+.upload-box i {
+    width:34px;
+    height:34px;
+    color:var(--orange);
+    margin-bottom:9px;
+}
+.upload-box h4 {
+    font-size:12px;
+    color:var(--navy);
+    margin-bottom:6px;
+}
+.upload-box p {
+    font-size:10px;
+    color:#8795A3;
+    line-height:1.5;
 }
 .upload-box input {
-    display: none;
-}
-.upload-box strong {
-    color: var(--navy);
-    font-size: 12px;
-}
-.upload-box span {
-    color: var(--muted);
-    font-size: 10px;
-    margin-top: 7px;
+    display:none;
 }
 .image-preview {
-    width: 100%;
-    max-height: 220px;
-    object-fit: contain;
-    border-radius: 8px;
-    display: none;
-    margin-bottom: 10px;
+    display:none;
+    position:relative;
+    margin-top:13px;
+    width:100%;
+    max-width:180px;
+}
+.image-preview img {
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:9px;
+    border:1px solid #e0e6ec;
 }
 .remove-image {
-    display: none;
-    border: none;
-    background: none;
-    color: #D9534F;
-    font-size: 11px;
-    margin-top: 10px;
+    position:absolute;
+    top:6px;
+    right:6px;
+    border:none;
+    background:#e74c4c;
+    color:white;
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
 }
-/* SIDE COLUMN */
-.side-column {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-.preview-card {
-    background: rgba(255,255,255,.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: var(--text);
-    border: 1px solid rgba(255,255,255,.35);
-    border-radius: 13px;
-    padding: 20px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.15);
-}
-.preview-card h3 {
-    font-size: 13px;
-    color: var(--navy);
-    margin-bottom: 16px;
-}
-.product-preview-image {
-    width: 100%;
-    height: 180px;
-    border-radius: 9px;
-    background: #F0F3F6;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    color: #9AA9B8;
-    font-size: 35px;
-}
-.product-preview-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-}
-.preview-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    margin-top: 15px;
-    overflow-wrap: anywhere;
-}
-.preview-price {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--orange);
-    margin-top: 8px;
-}
-.preview-category {
-    display: inline-block;
-    padding: 6px 10px;
-    background: #FFF1E6;
-    color: #C66A20;
-    border-radius: 20px;
-    font-size: 10px;
-    margin-top: 10px;
-}
-/* TRANSPARENT INFORMATION CARDS */
-.info-card {
-    background: rgba(255,255,255,.10);
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 12px;
-    padding: 19px;
-    color: white;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-}
-.info-card h3 {
-    font-size: 12px;
-    margin-bottom: 10px;
-}
-.info-card p {
-    color: #D5E1EC;
-    font-size: 11px;
-    line-height: 1.7;
-}
-/* PRODUCT STATUS */
+/* STATUS */
 .status-options {
-    display: flex;
-    gap: 10px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 .status-option {
-    flex: 1;
-    position: relative;
+    border:1px solid #dfe6ec;
+    border-radius:9px;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    cursor:pointer;
+    font-size:11px;
+    color:#526474;
+}
+.status-option:has(input:checked) {
+    border-color:var(--orange);
+    background:#fff8f2;
+    color:var(--navy);
 }
 .status-option input {
-    position: absolute;
-    opacity: 0;
+    accent-color:var(--orange);
+    width:auto;
 }
-.status-option label {
-    display: block;
-    padding: 12px;
-    border: 1px solid #DCE3EA;
-    border-radius: 8px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 11px;
-    color: var(--text);
-    margin: 0;
+/* PREVIEW */
+.preview-panel {
+    position:sticky;
+    top:20px;
 }
-.status-option input:checked + label {
-    border-color: var(--orange);
-    background: #FFF4EB;
-    color: #C66A20;
-    font-weight: 800;
+.preview-card {
+    border:1px solid #e4eaf0;
+    border-radius:12px;
+    overflow:hidden;
+    background:white;
 }
-/* ACTION BUTTONS */
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 23px;
+.preview-image {
+    height:200px;
+    background:#edf1f5;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
 }
-.btn {
-    border: none;
-    border-radius: 8px;
-    padding: 13px 20px;
-    font-size: 12px;
-    font-weight: 800;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    transition: .2s;
+.preview-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
-.btn-primary {
-    background: var(--orange);
-    color: white;
+.preview-placeholder {
+    color:#aab5bf;
+    text-align:center;
 }
-.btn-primary:hover {
-    background: #F17820;
-    transform: translateY(-1px);
+.preview-placeholder i {
+    width:43px;
+    height:43px;
 }
-.btn-secondary {
-    background: #EEF2F6;
-    color: var(--navy);
+.preview-content {
+    padding:15px;
 }
-.btn-secondary:hover {
-    background: #E1E8EF;
+.preview-content small {
+    color:#8A98A6;
+    font-size:9px;
+    text-transform:uppercase;
+    font-weight:700;
 }
-/* MOBILE MENU */
-.mobile-menu {
-    display: none;
+.preview-content h3 {
+    color:var(--navy);
+    font-size:15px;
+    margin:8px 0;
+    overflow-wrap:anywhere;
 }
-/* TABLET */
-@media(max-width: 1100px) {
+.preview-content p {
+    color:#8795A3;
+    font-size:10px;
+    line-height:1.6;
+    min-height:32px;
+}
+.preview-price {
+    font-size:19px;
+    font-weight:800;
+    color:var(--navy);
+    margin-top:13px;
+}
+.preview-stock {
+    font-size:10px;
+    color:#8795A3;
+    margin-top:7px;
+}
+.preview-note {
+    background:#fff4e9;
+    color:#a96730;
+    padding:12px;
+    border-radius:9px;
+    margin-top:14px;
+    font-size:10px;
+    line-height:1.6;
+}
+/* FORM BUTTONS */
+.form-buttons {
+    display:flex;
+    gap:10px;
+    margin-top:19px;
+}
+.form-buttons button {
+    flex:1;
+    border:none;
+    border-radius:9px;
+    padding:13px;
+    font-size:11px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+}
+.publish-btn {
+    background:var(--orange);
+    color:white;
+}
+.publish-btn:hover {
+    background:#f47722;
+}
+.draft-btn {
+    background:#eaf0f5;
+    color:var(--navy);
+}
+/* OVERLAY */
+.sidebar-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.48);
+    z-index:90;
+}
+.sidebar-overlay.show {
+    display:block;
+}
+/* RESPONSIVE */
+@media(max-width:1050px) {
     .form-layout {
-        grid-template-columns: minmax(0, 1fr) 260px;
+        grid-template-columns:1fr;
     }
-    .content {
-        padding: 25px 22px 40px;
+    .preview-panel {
+        position:static;
     }
-    .topbar {
-        padding: 0 22px;
+    .preview-card {
+        display:grid;
+        grid-template-columns:180px 1fr;
+    }
+    .preview-image {
+        height:100%;
+        min-height:160px;
     }
 }
-/* SMALLER SCREENS */
-@media(max-width: 850px) {
+@media(max-width:800px) {
     .sidebar {
-        transform: translateX(-100%);
-        transition: .25s;
+        transform:translateX(-100%);
     }
     .sidebar.open {
-        transform: translateX(0);
+        transform:translateX(0);
     }
     .main {
-        margin-left: 0;
-        width: 100%;
+        margin-left:0;
+        width:100%;
+        padding:18px;
     }
     .mobile-menu {
-        display: grid;
+        display:grid;
     }
-    .form-layout {
-        grid-template-columns: 1fr;
-    }
-    .side-column {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    .top-left {
+        flex:1;
+        min-width:0;
     }
 }
-/* PHONE */
-@media(max-width: 600px) {
-    body::before {
-        background-image:
-            linear-gradient(
-                rgba(7,25,43,.91),
-                rgba(7,25,43,.94)
-            ),
-            url("https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg");
-        background-position: 65% center;
+@media(max-width:520px) {
+    .main {
+        padding:14px 12px 30px;
     }
-    .topbar {
-        height: 65px;
-        padding: 0 15px;
+    .page-title h1 {
+        font-size:17px;
+    }
+    .page-title p {
+        font-size:10px;
     }
     .top-actions {
-        gap: 10px;
+        gap:6px;
     }
-    .content {
-        padding: 22px 14px 35px;
+    .icon-btn {
+        width:35px;
+        height:35px;
     }
-    .page-heading {
-        align-items: flex-start;
+    .top-profile {
+        padding:3px;
     }
-    .page-heading h1 {
-        font-size: 19px;
+    .top-profile img {
+        width:29px;
+        height:29px;
     }
-    .page-heading p {
-        font-size: 11px;
+    .top-profile span {
+        display:none;
     }
-    .card {
-        padding: 18px;
+    .page-intro h2 {
+        font-size:16px;
     }
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
+    .form-panel {
+        padding:15px;
     }
-    .side-column {
-        grid-template-columns: 1fr;
+    .two-columns {
+        grid-template-columns:1fr;
+        gap:0;
     }
-    .form-actions {
-        flex-direction: column;
+    .preview-card {
+        grid-template-columns:1fr;
     }
-    .form-actions .btn {
-        width: 100%;
+    .preview-image {
+        height:180px;
     }
-    .status-options {
-        flex-direction: column;
+    .form-buttons {
+        flex-direction:column;
+    }
+    .form-buttons button {
+        min-height:45px;
     }
 }
 </style>
 </head>
 <body>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="app">
-<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-<div class="logo-box">
-    <img src="logo.PNG" alt="Vend9ja Logo">
-</div>
-<div class="menu-label">MAIN MENU</div>
-<a href="dashboard.html" class="nav-link">
-    <i class="fa-solid fa-house"></i> Dashboard
-</a>
-<a href="products.html" class="nav-link active">
-    <i class="fa-solid fa-box"></i> Products
-</a>
-<a href="categories.html" class="nav-link">
-    <i class="fa-solid fa-layer-group"></i> Categories
-</a>
-<a href="orders.html" class="nav-link">
-    <i class="fa-solid fa-bag-shopping"></i> Orders
-</a>
-<a href="customers.html" class="nav-link">
-    <i class="fa-solid fa-users"></i> Customers
-</a>
-<div class="menu-label">STORE MANAGEMENT</div>
-<a href="store-design.html" class="nav-link">
-    <i class="fa-solid fa-palette"></i> Store Design
-</a>
-<a href="store-link.html" class="nav-link">
-    <i class="fa-solid fa-link"></i> Store Link
-</a>
-<a href="marketing.html" class="nav-link">
-    <i class="fa-solid fa-bullhorn"></i> Marketing
-</a>
-<a href="discounts.html" class="nav-link">
-    <i class="fa-solid fa-tag"></i> Discounts
-</a>
-<div class="menu-label">BUSINESS</div>
-<a href="analytics.html" class="nav-link">
-    <i class="fa-solid fa-chart-line"></i> Analytics
-</a>
-<a href="payments.html" class="nav-link">
-    <i class="fa-solid fa-wallet"></i> Payments
-</a>
-<a href="settings.html" class="nav-link">
-    <i class="fa-solid fa-gear"></i> Settings
-</a>
-<div class="sidebar-bottom">
+    <div class="logo-box">
+        <img src="logo.PNG" alt="Vend9ja Logo">
+    </div>
+    <div class="sidebar-label">Main Menu</div>
+    <a href="dashboard.html" class="nav-link">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+    </a>
+    <a href="products.html" class="nav-link">
+        <i data-lucide="package"></i> Products
+    </a>
+    <a href="add-product.html" class="nav-link active">
+        <i data-lucide="plus-circle"></i> Add Product
+    </a>
+    <a href="categories.html" class="nav-link">
+        <i data-lucide="layers"></i> Categories
+    </a>
+    <a href="orders.html" class="nav-link">
+        <i data-lucide="shopping-bag"></i> Orders
+    </a>
+    <a href="customers.html" class="nav-link">
+        <i data-lucide="users"></i> Customers
+    </a>
+    <div class="sidebar-label">Store Management</div>
+    <a href="store-design.html" class="nav-link">
+        <i data-lucide="palette"></i> Store Design
+    </a>
+    <a href="store-link.html" class="nav-link">
+        <i data-lucide="link"></i> Store Link & Domain
+    </a>
+    <a href="marketing.html" class="nav-link">
+        <i data-lucide="megaphone"></i> Marketing
+    </a>
+    <a href="discounts.html" class="nav-link">
+        <i data-lucide="badge-percent"></i> Discounts
+    </a>
+    <div class="sidebar-label">Business</div>
+    <a href="analytics.html" class="nav-link">
+        <i data-lucide="chart-no-axes-combined"></i> Analytics
+    </a>
+    <a href="payments.html" class="nav-link">
+        <i data-lucide="wallet"></i> Payments
+    </a>
+    <a href="settings.html" class="nav-link">
+        <i data-lucide="settings"></i> Settings
+    </a>
     <a href="help.html" class="nav-link">
-        <i class="fa-solid fa-circle-question"></i> Help & Support
+        <i data-lucide="circle-help"></i> Help & Support
     </a>
     <a href="login.html" class="nav-link">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout
+        <i data-lucide="log-out"></i> Logout
     </a>
-</div>
 </aside>
-<!-- MAIN -->
 <main class="main">
-<!-- TOPBAR -->
-<header class="topbar">
-    <div style="display:flex;align-items:center;gap:14px;">
-        <button class="icon-button mobile-menu" onclick="toggleSidebar()">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-        <span class="topbar-title">Product Management</span>
-    </div>
-    <div class="top-actions">
-        <button class="icon-button" aria-label="Notifications">
-            <i class="fa-regular fa-bell"></i>
-        </button>
-        <div class="profile-avatar">V</div>
-    </div>
-</header>
-<!-- PAGE -->
-<section class="content">
-    <div class="page-heading">
-        <div class="heading-left">
-            <a href="products.html" class="back-button">
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-            <div>
-                <h1>Add New Product</h1>
-                <p>Add a product to your online store.</p>
+    <header class="topbar">
+        <div class="top-left">
+            <button class="mobile-menu" onclick="toggleSidebar()" aria-label="Open menu">
+                <i data-lucide="menu"></i>
+            </button>
+            <div class="page-title">
+                <h1>Add Product</h1>
+                <p>Add a new item to your online store.</p>
             </div>
         </div>
-    </div>
+        <div class="top-actions">
+            <button class="icon-btn" onclick="alert('Notifications will be available when the backend is connected.')" aria-label="Notifications">
+                <i data-lucide="bell"></i>
+            </button>
+            <div class="top-profile">
+                <img src="https://ui-avatars.com/api/?name=My+Store&background=FF8A34&color=fff" alt="Profile">
+                <span>My Store</span>
+            </div>
+        </div>
+    </header>
+    <section class="page-intro">
+        <h2 id="pageHeading">Create a New Product</h2>
+        <p>Fill in the product details below. You can preview your product before publishing.</p>
+    </section>
     <form id="productForm">
-    <div class="form-layout">
-        <!-- LEFT COLUMN -->
-        <div class="form-column">
-            <!-- BASIC INFORMATION -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
-                    <div>
-                        <h2>Basic Information</h2>
-                        <p>Enter the main details of your product.</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="productName">
-                        Product Name <span class="required">*</span>
-                    </label>
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="productName"
-                        placeholder="e.g. Premium Leather Handbag"
-                        required
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="description">Product Description</label>
-                    <textarea
-                        class="form-control"
-                        id="description"
-                        placeholder="Describe your product, its features and benefits..."
-                    ></textarea>
-                    <div class="form-hint">
-                        Give customers enough information to understand your product.
-                    </div>
-                </div>
-            </section>
-            <!-- PRODUCT IMAGE -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-image"></i>
-                    </div>
-                    <div>
-                        <h2>Product Images</h2>
-                        <p>Upload a clear image of your product.</p>
-                    </div>
-                </div>
-                <label class="upload-box" for="productImage" id="uploadBox">
-                    <img
-                        class="image-preview"
-                        id="imagePreview"
-                        alt="Product preview"
-                    >
-                    <div class="upload-icon" id="uploadIcon">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <strong id="uploadTitle">
-                        Click to upload product image
-                    </strong>
-                    <span id="uploadText">
-                        JPG, PNG or WEBP · Maximum 5MB
-                    </span>
-                    <input
-                        type="file"
-                        id="productImage"
-                        accept="image/jpeg,image/png,image/webp"
-                    >
-                </label>
-                <button
-                    type="button"
-                    class="remove-image"
-                    id="removeImage"
-                >
-                    <i class="fa-solid fa-trash"></i> Remove image
-                </button>
-            </section>
-            <!-- PRICING -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-naira-sign"></i>
-                    </div>
-                    <div>
-                        <h2>Pricing</h2>
-                        <p>Set the selling price of your product.</p>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="sellingPrice">
-                            Selling Price (₦) <span class="required">*</span>
-                        </label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="sellingPrice"
-                            placeholder="15000"
-                            min="0"
-                            step="0.01"
-                            required
-                        >
-                    </div>
-                    <div class="form-group">
-                        <label for="comparePrice">
-                            Compare-at Price (₦)
-                        </label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="comparePrice"
-                            placeholder="20000"
-                            min="0"
-                            step="0.01"
-                        >
-                        <div class="form-hint">
-                            Optional original price before discount.
+        <div class="form-layout">
+            <div class="form-column">
+                <!-- BASIC INFORMATION -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div>
+                            <h3>Basic Information</h3>
+                            <p>Tell customers about your product.</p>
                         </div>
                     </div>
-                </div>
-            </section>
-            <!-- INVENTORY -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-warehouse"></i>
-                    </div>
-                    <div>
-                        <h2>Inventory</h2>
-                        <p>Manage your available product stock.</p>
-                    </div>
-                </div>
-                <div class="form-row">
                     <div class="form-group">
-                        <label for="stockQuantity">
-                            Stock Quantity <span class="required">*</span>
-                        </label>
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="stockQuantity"
-                            placeholder="50"
-                            min="0"
-                            step="1"
-                            required
-                        >
+                        <label for="productName">Product Name <span class="required">*</span></label>
+                        <input type="text" id="productName" placeholder="e.g. Premium Leather Handbag" required maxlength="100">
                     </div>
                     <div class="form-group">
-                        <label for="sku">SKU / Product Code</label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="sku"
-                            placeholder="e.g. BAG-001"
-                        >
+                        <label for="description">Product Description <span class="required">*</span></label>
+                        <textarea id="description" placeholder="Describe your product, its features, benefits and what makes it special..." required maxlength="2000"></textarea>
+                        <div class="field-hint">Give customers enough information to understand your product.</div>
                     </div>
-                </div>
-            </section>
-            <!-- ORGANISATION -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-folder-open"></i>
+                </section>
+                <!-- PRODUCT IMAGE -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <div>
+                            <h3>Product Image</h3>
+                            <p>Upload a clear picture of your product.</p>
+                        </div>
                     </div>
-                    <div>
-                        <h2>Product Organisation</h2>
-                        <p>Organise your product in your store.</p>
+                    <label class="upload-box" for="productImage">
+                        <i data-lucide="cloud-upload"></i>
+                        <h4>Click to upload product image</h4>
+                        <p>JPG, PNG or WEBP. Maximum size: 5MB.</p>
+                        <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp">
+                    </label>
+                    <div class="image-preview" id="imagePreview">
+                        <img id="uploadedImage" src="" alt="Product preview">
+                        <button type="button" class="remove-image" onclick="removeImage()" aria-label="Remove image">
+                            <i data-lucide="x"></i>
+                        </button>
                     </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="category">
-                            Product Category <span class="required">*</span>
+                </section>
+                <!-- PRICING -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="wallet"></i>
+                        </div>
+                        <div>
+                            <h3>Pricing</h3>
+                            <p>Set how much customers will pay.</p>
+                        </div>
+                    </div>
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="price">Selling Price (₦) <span class="required">*</span></label>
+                            <input type="number" id="price" placeholder="0.00" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="comparePrice">Compare-at Price (₦)</label>
+                            <input type="number" id="comparePrice" placeholder="Optional" min="0" step="0.01">
+                            <div class="field-hint">Optional original price for showing a discount.</div>
+                        </div>
+                    </div>
+                </section>
+                <!-- INVENTORY -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="boxes"></i>
+                        </div>
+                        <div>
+                            <h3>Inventory</h3>
+                            <p>Manage your product stock.</p>
+                        </div>
+                    </div>
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="stock">Stock Quantity <span class="required">*</span></label>
+                            <input type="number" id="stock" placeholder="e.g. 50" min="0" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sku">SKU / Product Code</label>
+                            <input type="text" id="sku" placeholder="e.g. BAG-001" maxlength="50">
+                        </div>
+                    </div>
+                </section>
+                <!-- ORGANISATION -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <div>
+                            <h3>Product Organisation</h3>
+                            <p>Help customers find your products easily.</p>
+                        </div>
+                    </div>
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="category">Product Category <span class="required">*</span></label>
+                            <select id="category" required>
+                                <option value="">Choose a category</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Shoes">Shoes</option>
+                                <option value="Bags">Bags</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Beauty">Beauty & Personal Care</option>
+                                <option value="Food">Food & Drinks</option>
+                                <option value="Home">Home & Living</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productType">Product Type</label>
+                            <select id="productType">
+                                <option value="Physical">Physical Product</option>
+                                <option value="Digital">Digital Product</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+                <!-- STATUS -->
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="toggle-right"></i>
+                        </div>
+                        <div>
+                            <h3>Product Status</h3>
+                            <p>Choose how your product should appear.</p>
+                        </div>
+                    </div>
+                    <div class="status-options">
+                        <label class="status-option">
+                            <input type="radio" name="status" value="active" checked>
+                            <span>Publish Product</span>
                         </label>
-                        <select class="form-control" id="category" required>
-                            <option value="">Select category</option>
-                            <option>Fashion</option>
-                            <option>Clothing</option>
-                            <option>Shoes</option>
-                            <option>Bags</option>
-                            <option>Electronics</option>
-                            <option>Phones & Accessories</option>
-                            <option>Beauty & Personal Care</option>
-                            <option>Food & Drinks</option>
-                            <option>Home & Living</option>
-                            <option>Jewellery</option>
-                            <option>Sports</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="productType">Product Type</label>
-                        <select class="form-control" id="productType">
-                            <option value="Physical">Physical Product</option>
-                            <option value="Digital">Digital Product</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
-            <!-- STATUS -->
-            <section class="card">
-                <div class="card-header">
-                    <div class="card-icon">
-                        <i class="fa-solid fa-toggle-on"></i>
-                    </div>
-                    <div>
-                        <h2>Product Status</h2>
-                        <p>Choose how this product should appear in your store.</p>
-                    </div>
-                </div>
-                <div class="status-options">
-                    <div class="status-option">
-                        <input
-                            type="radio"
-                            name="status"
-                            id="active"
-                            value="Active"
-                            checked
-                        >
-                        <label for="active">
-                            <i class="fa-solid fa-circle-check"></i> Active
+                        <label class="status-option">
+                            <input type="radio" name="status" value="draft">
+                            <span>Save as Draft</span>
                         </label>
                     </div>
-                    <div class="status-option">
-                        <input
-                            type="radio"
-                            name="status"
-                            id="draft"
-                            value="Draft"
-                        >
-                        <label for="draft">
-                            <i class="fa-solid fa-file"></i> Save as Draft
-                        </label>
-                    </div>
+                </section>
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+                    <button type="button" class="draft-btn" onclick="saveProduct('draft')">
+                        <i data-lucide="save"></i>
+                        Save as Draft
+                    </button>
+                    <button type="submit" class="publish-btn">
+                        <i data-lucide="check-circle"></i>
+                        <span id="publishText">Publish Product</span>
+                    </button>
                 </div>
-            </section>
-            <!-- ACTIONS -->
-            <div class="form-actions">
-                <button
-                    type="button"
-                    class="btn btn-secondary"
-                    onclick="saveProduct('Draft')"
-                >
-                    <i class="fa-regular fa-floppy-disk"></i>
-                    Save as Draft
-                </button>
-                <button
-                    type="button"
-                    class="btn btn-primary"
-                    onclick="saveProduct('Active')"
-                >
-                    <i class="fa-solid fa-plus"></i>
-                    Publish Product
-                </button>
             </div>
+            <!-- LIVE PREVIEW -->
+            <aside class="preview-panel">
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <div class="panel-icon">
+                            <i data-lucide="eye"></i>
+                        </div>
+                        <div>
+                            <h3>Product Preview</h3>
+                            <p>This is how your product will look.</p>
+                        </div>
+                    </div>
+                    <div class="preview-card">
+                        <div class="preview-image">
+                            <div class="preview-placeholder" id="previewPlaceholder">
+                                <i data-lucide="image"></i>
+                            </div>
+                            <img id="previewImage" src="" alt="Product preview" style="display:none;">
+                        </div>
+                        <div class="preview-content">
+                            <small id="previewCategory">PRODUCT CATEGORY</small>
+                            <h3 id="previewName">Your Product Name</h3>
+                            <p id="previewDescription">Your product description will appear here when you start typing.</p>
+                            <div class="preview-price" id="previewPrice">₦0.00</div>
+                            <div class="preview-stock" id="previewStock">Stock quantity: 0</div>
+                        </div>
+                    </div>
+                    <div class="preview-note">
+                        <strong>Tip:</strong> Use clear product images and detailed descriptions to help customers make confident buying decisions.
+                    </div>
+                </section>
+            </aside>
         </div>
-        <!-- RIGHT COLUMN -->
-        <aside class="side-column">
-            <div class="preview-card">
-                <h3>
-                    <i class="fa-regular fa-eye"></i>
-                    Product Preview
-                </h3>
-                <div class="product-preview-image" id="previewContainer">
-                    <i
-                        class="fa-solid fa-image"
-                        id="previewPlaceholder"
-                    ></i>
-                    <img id="sidePreviewImage" alt="Product">
-                </div>
-                <div class="preview-name" id="previewName">
-                    Your product name
-                </div>
-                <div class="preview-price" id="previewPrice">
-                    ₦0.00
-                </div>
-                <span class="preview-category" id="previewCategory">
-                    Product Category
-                </span>
-            </div>
-            <div class="info-card">
-                <h3>
-                    <i class="fa-solid fa-lightbulb" style="color:#FF8A34;"></i>
-                    Product Tips
-                </h3>
-                <p>
-                    Use clear, high-quality product images. Write honest and
-                    detailed descriptions, and make sure your prices and
-                    stock quantities are correct.
-                </p>
-            </div>
-            <div class="info-card">
-                <h3>
-                    <i class="fa-solid fa-shield-halved" style="color:#FF8A34;"></i>
-                    Your Store
-                </h3>
-                <p>
-                    Products you publish will be intended to appear on your
-                    online storefront once your store backend is connected.
-                </p>
-            </div>
-        </aside>
-    </div>
     </form>
-</section>
 </main>
 </div>
 <script>
-/* MOBILE SIDEBAR */
+lucide.createIcons();
+/* SIDEBAR */
 function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
 }
 /* ELEMENTS */
-const productName = document.getElementById('productName');
-const sellingPrice = document.getElementById('sellingPrice');
-const category = document.getElementById('category');
-const productImage = document.getElementById('productImage');
-const previewName = document.getElementById('previewName');
-const previewPrice = document.getElementById('previewPrice');
-const previewCategory = document.getElementById('previewCategory');
-const imagePreview = document.getElementById('imagePreview');
-const sidePreviewImage = document.getElementById('sidePreviewImage');
-const previewPlaceholder = document.getElementById('previewPlaceholder');
-let selectedImageData = '';
-/* LIVE PRODUCT PREVIEW */
-productName.addEventListener('input', function() {
-    previewName.textContent = this.value.trim() || 'Your product name';
-});
-sellingPrice.addEventListener('input', function() {
-    const amount = Number(this.value) || 0;
-    previewPrice.textContent = '₦' + amount.toLocaleString('en-NG', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+const nameInput = document.getElementById('productName');
+const descriptionInput = document.getElementById('description');
+const priceInput = document.getElementById('price');
+const stockInput = document.getElementById('stock');
+const categoryInput = document.getElementById('category');
+const imageInput = document.getElementById('productImage');
+let imageData = '';
+let editingId = null;
+/* PRICE FORMAT */
+function formatPrice(value) {
+    const number = Number(value) || 0;
+    return '₦' + number.toLocaleString('en-NG', {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
     });
-});
-category.addEventListener('change', function() {
-    previewCategory.textContent = this.value || 'Product Category';
-});
+}
+/* LIVE PREVIEW */
+function updatePreview() {
+    document.getElementById('previewName').textContent =
+        nameInput.value.trim() || 'Your Product Name';
+    document.getElementById('previewDescription').textContent =
+        descriptionInput.value.trim() ||
+        'Your product description will appear here when you start typing.';
+    document.getElementById('previewPrice').textContent =
+        formatPrice(priceInput.value);
+    document.getElementById('previewStock').textContent =
+        'Stock quantity: ' + (stockInput.value || '0');
+    document.getElementById('previewCategory').textContent =
+        categoryInput.value || 'PRODUCT CATEGORY';
+}
+[nameInput,descriptionInput,priceInput,stockInput,categoryInput]
+.forEach(input => input.addEventListener('input', updatePreview));
 /* IMAGE UPLOAD */
-productImage.addEventListener('change', function() {
+imageInput.addEventListener('change', function() {
     const file = this.files[0];
     if (!file) return;
-    const allowedTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/webp'
-    ];
-    if (!allowedTypes.includes(file.type)) {
+    const allowed = ['image/jpeg','image/png','image/webp'];
+    if (!allowed.includes(file.type)) {
         alert('Please upload a JPG, PNG or WEBP image.');
         this.value = '';
         return;
     }
     if (file.size > 5 * 1024 * 1024) {
-        alert('Image size must not exceed 5MB.');
+        alert('Image is too large. Maximum size is 5MB.');
         this.value = '';
         return;
     }
     const reader = new FileReader();
     reader.onload = function(event) {
-        selectedImageData = event.target.result;
-        imagePreview.src = selectedImageData;
-        sidePreviewImage.src = selectedImageData;
-        imagePreview.style.display = 'block';
-        sidePreviewImage.style.display = 'block';
-        previewPlaceholder.style.display = 'none';
-        document.getElementById('uploadIcon').style.display = 'none';
-        document.getElementById('uploadTitle').textContent =
-            'Image uploaded successfully';
-        document.getElementById('uploadText').textContent = file.name;
-        document.getElementById('removeImage').style.display = 'block';
+        imageData = event.target.result;
+        document.getElementById('uploadedImage').src = imageData;
+        document.getElementById('imagePreview').style.display = 'block';
+        document.getElementById('previewImage').src = imageData;
+        document.getElementById('previewImage').style.display = 'block';
+        document.getElementById('previewPlaceholder').style.display = 'none';
     };
     reader.readAsDataURL(file);
 });
 /* REMOVE IMAGE */
-document.getElementById('removeImage').addEventListener('click', function() {
-    productImage.value = '';
-    selectedImageData = '';
-    imagePreview.src = '';
-    sidePreviewImage.src = '';
-    imagePreview.style.display = 'none';
-    sidePreviewImage.style.display = 'none';
-    previewPlaceholder.style.display = 'block';
-    document.getElementById('uploadIcon').style.display = 'grid';
-    document.getElementById('uploadTitle').textContent =
-        'Click to upload product image';
-    document.getElementById('uploadText').textContent =
-        'JPG, PNG or WEBP · Maximum 5MB';
-    this.style.display = 'none';
-});
+function removeImage() {
+    imageData = '';
+    imageInput.value = '';
+    document.getElementById('imagePreview').style.display = 'none';
+    document.getElementById('previewImage').style.display = 'none';
+    document.getElementById('previewImage').src = '';
+    document.getElementById('previewPlaceholder').style.display = 'block';
+}
+/* LOAD EDIT DATA */
+function loadEditProduct() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('edit')) return;
+    try {
+        const saved = sessionStorage.getItem('vend9ja_edit_product');
+        if (!saved) return;
+        const product = JSON.parse(saved);
+        editingId = product.id;
+        nameInput.value = product.name || '';
+        descriptionInput.value = product.description || '';
+        priceInput.value = product.price || '';
+        document.getElementById('comparePrice').value = product.comparePrice || '';
+        stockInput.value = product.stock ?? 0;
+        document.getElementById('sku').value = product.sku || '';
+        categoryInput.value = product.category || '';
+        document.getElementById('productType').value = product.type || 'Physical';
+        document.querySelector(
+            `input[name="status"][value="${product.status || 'active'}"]`
+        ).checked = true;
+        if (product.image) {
+            imageData = product.image;
+            document.getElementById('uploadedImage').src = imageData;
+            document.getElementById('imagePreview').style.display = 'block';
+            document.getElementById('previewImage').src = imageData;
+            document.getElementById('previewImage').style.display = 'block';
+            document.getElementById('previewPlaceholder').style.display = 'none';
+        }
+        document.getElementById('pageHeading').textContent = 'Edit Product';
+        document.getElementById('publishText').textContent = 'Update Product';
+        updatePreview();
+    } catch(error) {
+        console.log('Unable to load product for editing.');
+    }
+}
 /* SAVE PRODUCT */
 function saveProduct(status) {
-    const form = document.getElementById('productForm');
-    if (!form.reportValidity()) {
+    const name = nameInput.value.trim();
+    const description = descriptionInput.value.trim();
+    const price = Number(priceInput.value);
+    const stock = Number(stockInput.value);
+    const category = categoryInput.value;
+    if (!name || !description || !category ||
+        priceInput.value === '' || stockInput.value === '' ||
+        !Number.isFinite(price) || price <= 0 ||
+        !Number.isInteger(stock) || stock < 0) {
+        alert('Please complete all required fields and enter valid price and stock values.');
         return;
     }
-    const name = productName.value.trim();
-    const price = Number(sellingPrice.value);
-    const comparePrice = document.getElementById('comparePrice').value;
-    const stock = Number(document.getElementById('stockQuantity').value);
-    if (
-        price < 0 ||
-        stock < 0 ||
-        (comparePrice !== '' && Number(comparePrice) < 0)
-    ) {
-        alert('Please enter valid product prices and stock quantities.');
+    const comparePriceInput = document.getElementById('comparePrice');
+    const comparePrice = comparePriceInput.value === ''
+        ? null
+        : Number(comparePriceInput.value);
+    if (comparePrice !== null &&
+        (!Number.isFinite(comparePrice) || comparePrice < 0)) {
+        alert('Please enter a valid compare-at price.');
         return;
     }
     const product = {
-        id: 'VEN-' + Date.now(),
-        name: name,
-        description: document.getElementById('description').value.trim(),
-        price: price,
-        comparePrice: comparePrice === '' ? '' : Number(comparePrice),
-        stock: stock,
-        sku: document.getElementById('sku').value.trim(),
-        category: category.value,
-        type: document.getElementById('productType').value,
-        status: status,
-        image: selectedImageData,
-        createdAt: new Date().toISOString()
+        id: editingId || Date.now(),
+        name:name,
+        description:description,
+        price:price,
+        comparePrice:comparePrice,
+        stock:stock,
+        sku:document.getElementById('sku').value.trim(),
+        category:category,
+        type:document.getElementById('productType').value,
+        status:status,
+        image:imageData
     };
-    /*
-       FRONTEND PREVIEW ONLY.
-       Product data is temporarily passed to products.html.
-       A backend and database will be required for permanent storage.
-    */
     try {
-        sessionStorage.setItem(
-            'vend9ja_new_product',
-            JSON.stringify(product)
-        );
-        window.location.href = 'products.html?newProduct=1';
-    } catch (error) {
+        let products = [];
+        const saved = sessionStorage.getItem('vend9ja_products');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) products = parsed;
+        }
+        if (editingId) {
+            const index = products.findIndex(
+                item => String(item.id) === String(editingId)
+            );
+            if (index >= 0) {
+                products[index] = product;
+            } else {
+                products.push(product);
+            }
+        } else {
+            products.push(product);
+        }
+        sessionStorage.setItem('vend9ja_products', JSON.stringify(products));
+        sessionStorage.removeItem('vend9ja_edit_product');
         alert(
-            'The product image may be too large for temporary browser storage. ' +
-            'Please use a smaller image and try again.'
+            status === 'draft'
+                ? 'Your product has been saved as a draft!'
+                : 'Your product has been published!'
         );
+        window.location.href = 'products.html';
+    } catch(error) {
+        alert('Unable to save this product. The image may be too large for temporary browser storage. Try a smaller image.');
     }
 }
+/* BUTTONS */
+document.getElementById('productForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    saveProduct('active');
+});
+loadEditProduct();
+updatePreview();
 </script>
 </body>
 </html>
