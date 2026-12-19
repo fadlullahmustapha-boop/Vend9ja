@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102A43">
+<title>Store Settings | Vend9ja</title>
+<style>
+:root {
+  --navy: #102A43;
+  --orange: #FF8A34;
+  --white: #FFFFFF;
+  --light: #F4F6F8;
+  --text: #243B53;
+  --muted: #627D98;
+  --border: #E5EAF0;
+  --green: #16865B;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+  Roboto, Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  padding: 30px 18px;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 22px;
+}
+.header h1 {
+  color: var(--navy);
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+.header p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.progress-card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.progress-top span:last-child {
+  color: var(--orange);
+}
+.progress-track {
+  height: 7px;
+  background: #E8EDF2;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--orange);
+  border-radius: 20px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+.section-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #FFF1E7;
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.field {
+  margin-bottom: 19px;
+}
+label {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,138,52,.10);
+}
+textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+.help {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+.option {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: .2s;
+}
+.option:has(input:checked) {
+  border-color: var(--orange);
+  background: #FFF9F4;
+}
+.option input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--orange);
+  flex-shrink: 0;
+}
+.option strong {
+  display: block;
+  font-size: 13px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.option small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.delivery-fields {
+  margin-top: 19px;
+  padding: 18px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  display: none;
+}
+.delivery-fields.show {
+  display: block;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr 75px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 11px;
+}
+.day-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.day-row input {
+  min-width: 0;
+  padding: 10px;
+}
+.day-row label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  margin: 0;
+}
+.day-row label input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--orange);
+}
+.notice {
+  background: #F0F7FF;
+  border: 1px solid #D8E9FA;
+  padding: 14px;
+  border-radius: 10px;
+  color: #355B7D;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 17px;
+}
+.button-row {
+  display: flex;
+  gap: 13px;
+  margin-top: 25px;
+}
+.btn {
+  flex: 1;
+  min-height: 52px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.btn-back {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--border);
+}
+.btn-submit {
+  background: var(--orange);
+  color: white;
+}
+.btn-submit:hover {
+  background: #F47720;
+}
+.footer {
+  text-align: center;
+  color: #829AB1;
+  font-size: 12px;
+  margin-top: 25px;
+}
+.message {
+  display: none;
+  background: #FFF4E9;
+  color: #995019;
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media(max-width:600px) {
+  body {
+    padding: 22px 12px;
+  }
+  .card {
+    padding: 21px 16px;
+  }
+  .header h1 {
+    font-size: 23px;
+  }
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .day-row {
+    grid-template-columns: 75px 1fr 1fr;
+    gap: 7px;
+  }
+  .day-row label {
+    grid-column: 2 / 4;
+    margin-top: 3px;
+  }
+  .button-row {
+    flex-direction: column-reverse;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+@media(min-width:601px) and (max-width:900px) {
+  .container {
+    max-width: 720px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <img src="logo.PNG" alt="Vend9ja" class="logo">
+    <h1>Set Up Your Store</h1>
+    <p>Let's configure how customers will receive their orders and when your store operates.</p>
+  </header>
+  <div class="progress-card">
+    <div class="progress-top">
+      <span>Store setup</span>
+      <span>Step 2 of 2</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+  <form id="settingsForm">
+    <!-- DELIVERY -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon">01</div>
+        <div>
+          <h2>Delivery Options</h2>
+          <p>How will customers receive their orders?</p>
+        </div>
+      </div>
+      <div class="option-grid">
+        <label class="option">
+          <input type="checkbox" id="delivery" name="fulfilment" value="delivery">
+          <span>
+            <strong>Home Delivery</strong>
+            <small>Deliver orders directly to customers.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="pickup" name="fulfilment" value="pickup">
+          <span>
+            <strong>Store Pickup</strong>
+            <small>Customers collect orders themselves.</small>
+          </span>
+        </label>
+      </div>
+      <div class="delivery-fields" id="deliveryFields">
+        <div class="field">
+          <label for="deliveryArea">Delivery Locations</label>
+          <textarea id="deliveryArea" placeholder="Example: Lagos Island, Ikeja, Lekki, Surulere..."></textarea>
+          <p class="help">Enter the areas where you can deliver orders.</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="deliveryFee">Standard Delivery Fee (₦)</label>
+            <input type="number" id="deliveryFee" min="0" placeholder="Example: 2000">
+          </div>
+          <div class="field">
+            <label for="freeDelivery">Free Delivery From (₦)</label>
+            <input type="number" id="freeDelivery" min="0" placeholder="Optional">
+          </div>
+        </div>
+        <div class="field">
+          <label for="deliveryTime">Estimated Delivery Time</label>
+          <select id="deliveryTime">
+            <option value="">Select delivery time</option>
+            <option>Same day</option>
+            <option>1 - 2 days</option>
+            <option>2 - 3 days</option>
+            <option>3 - 5 days</option>
+            <option>5 - 7 days</option>
+            <option>More than 7 days</option>
+            <option>To be confirmed with customer</option>
+          </select>
+        </div>
+      </div>
+      <div class="delivery-fields" id="pickupFields">
+        <div class="field">
+          <label for="pickupAddress">Pickup Address</label>
+          <textarea id="pickupAddress" placeholder="Enter the address where customers can collect their orders..."></textarea>
+        </div>
+        <div class="field">
+          <label for="pickupInstructions">Pickup Instructions (Optional)</label>
+          <textarea id="pickupInstructions" placeholder="Example: Call before coming to collect your order."></textarea>
+        </div>
+      </div>
+    </section>
+    <!-- PAYMENT PREFERENCE -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon">02</div>
+        <div>
+          <h2>Order Payment Preference</h2>
+          <p>Choose the payment methods you intend to accept.</p>
+        </div>
+      </div>
+      <div class="option-grid">
+        <label class="option">
+          <input type="checkbox" name="payment" value="online">
+          <span>
+            <strong>Online Payment</strong>
+            <small>Customers pay online through supported payment providers.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="payment" value="transfer">
+          <span>
+            <strong>Bank Transfer</strong>
+            <small>Customers pay directly into your business account.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="payment" value="cash">
+          <span>
+            <strong>Cash on Delivery</strong>
+            <small>Customers pay when their order arrives.</small>
+          </span>
+        </label>
+        <label class="option">
+          <input type="checkbox" name="payment" value="pickup">
+          <span>
+            <strong>Pay on Pickup</strong>
+            <small>Customers pay when collecting their orders.</small>
+          </span>
+        </label>
+      </div>
+      <div class="notice">
+        You can configure your actual payment provider and bank details later in your Vend9ja dashboard. Selecting a payment method here does not activate payment processing.
+      </div>
+    </section>
+    <!-- OPERATING HOURS -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon">03</div>
+        <div>
+          <h2>Store Operating Hours</h2>
+          <p>Let customers know when your business is available.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="timezone">Store Time Zone</label>
+        <select id="timezone">
+          <option value="Africa/Lagos" selected>West Africa Time (WAT) — Nigeria</option>
+        </select>
+      </div>
+      <div id="hoursContainer">
+        <div class="day-row">
+          <span class="day-name">Monday</span>
+          <input type="time" name="mondayOpen" value="09:00">
+          <input type="time" name="mondayClose" value="18:00">
+          <label><input type="checkbox" name="mondayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Tuesday</span>
+          <input type="time" name="tuesdayOpen" value="09:00">
+          <input type="time" name="tuesdayClose" value="18:00">
+          <label><input type="checkbox" name="tuesdayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Wednesday</span>
+          <input type="time" name="wednesdayOpen" value="09:00">
+          <input type="time" name="wednesdayClose" value="18:00">
+          <label><input type="checkbox" name="wednesdayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Thursday</span>
+          <input type="time" name="thursdayOpen" value="09:00">
+          <input type="time" name="thursdayClose" value="18:00">
+          <label><input type="checkbox" name="thursdayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Friday</span>
+          <input type="time" name="fridayOpen" value="09:00">
+          <input type="time" name="fridayClose" value="18:00">
+          <label><input type="checkbox" name="fridayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Saturday</span>
+          <input type="time" name="saturdayOpen" value="10:00">
+          <input type="time" name="saturdayClose" value="16:00">
+          <label><input type="checkbox" name="saturdayClosed"> Closed</label>
+        </div>
+        <div class="day-row">
+          <span class="day-name">Sunday</span>
+          <input type="time" name="sundayOpen" value="10:00">
+          <input type="time" name="sundayClose" value="16:00">
+          <label><input type="checkbox" name="sundayClosed" checked> Closed</label>
+        </div>
+      </div>
+      <p class="help">These are suggested opening hours. Change them to match your business.</p>
+    </section>
+    <!-- ORDER PREFERENCES -->
+    <section class="card">
+      <div class="section-heading">
+        <div class="section-icon">04</div>
+        <div>
+          <h2>Order Preferences</h2>
+          <p>Set some basic rules for customer orders.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="minimumOrder">Minimum Order Amount (₦)</label>
+        <input type="number" id="minimumOrder" min="0" placeholder="Leave empty if there is no minimum">
+      </div>
+      <div class="field">
+        <label for="processingTime">Order Processing Time</label>
+        <select id="processingTime">
+          <option value="">Select processing time</option>
+          <option>Immediately</option>
+          <option>Within 24 hours</option>
+          <option>1 - 2 days</option>
+          <option>2 - 3 days</option>
+          <option>3 - 5 days</option>
+          <option>To be confirmed with customer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="orderNote">Additional Information for Customers (Optional)</label>
+        <textarea id="orderNote" placeholder="Add any important information customers should know before ordering..."></textarea>
+      </div>
+    </section>
+    <div class="button-row">
+      <a href="setup-store.html" class="btn btn-back">
+        Back to Step 1
+      </a>
+      <button type="submit" class="btn btn-submit">
+        Complete Store Setup →
+      </button>
+    </div>
+    <div class="message" id="message"></div>
+  </form>
+  <footer class="footer">
+    Your Business. Your Website. Your Vend9ja.
+    <br><br>
+    © <span id="year"></span> Vend9ja. All rights reserved.
+  </footer>
+</div>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+const delivery = document.getElementById("delivery");
+const pickup = document.getElementById("pickup");
+const deliveryFields = document.getElementById("deliveryFields");
+const pickupFields = document.getElementById("pickupFields");
+function updateFulfilmentFields() {
+  deliveryFields.classList.toggle("show", delivery.checked);
+  pickupFields.classList.toggle("show", pickup.checked);
+}
+delivery.addEventListener("change", updateFulfilmentFields);
+pickup.addEventListener("change", updateFulfilmentFields);
+updateFulfilmentFields();
+document.getElementById("settingsForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const message = document.getElementById("message");
+  const fulfilment = document.querySelectorAll('input[name="fulfilment"]:checked');
+  const payments = document.querySelectorAll('input[name="payment"]:checked');
+  if (fulfilment.length === 0) {
+    message.style.display = "block";
+    message.textContent = "Please select at least one order fulfilment option: Home Delivery or Store Pickup.";
+    message.scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  if (payments.length === 0) {
+    message.style.display = "block";
+    message.textContent = "Please select at least one payment preference.";
+    message.scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  if (delivery.checked && !document.getElementById("deliveryArea").value.trim()) {
+    message.style.display = "block";
+    message.textContent = "Please enter the delivery locations for your store.";
+    message.scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  if (pickup.checked && !document.getElementById("pickupAddress").value.trim()) {
+    message.style.display = "block";
+    message.textContent = "Please enter your pickup address.";
+    message.scrollIntoView({behavior: "smooth", block: "center"});
+    return;
+  }
+  message.style.display = "block";
+  message.textContent = "Your settings have passed the frontend checks. Connect your backend to securely save these settings before redirecting vendors to store-link.html.";
+  message.scrollIntoView({behavior: "smooth", block: "center"});
+});
+</script>
+</body>
+</html>
