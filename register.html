@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Vend9ja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --navy:#102A43;
+    --orange:#FF8A34;
+    --white:#FFFFFF;
+    --grey:#F4F6F8;
+    --text:#243B53;
+    --muted:#829AB1;
+    --border:#D9E2EC;
+}
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--grey);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px 15px;
+    color:var(--text);
+}
+.container{
+    width:100%;
+    max-width:1050px;
+    min-height:680px;
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(16,42,67,.10);
+}
+/* LEFT PANEL */
+.left{
+    background:var(--navy);
+    color:white;
+    padding:50px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+}
+.left:before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50%;
+    right:-170px;
+    top:180px;
+}
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    position:relative;
+    z-index:1;
+}
+.brand img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+.brand h2{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+.brand h2 span{color:var(--orange)}
+.left-content{
+    position:relative;
+    z-index:1;
+    margin-top:50px;
+}
+.left-content h1{
+    font-size:36px;
+    line-height:1.3;
+    margin-bottom:18px;
+    font-weight:800;
+}
+.left-content h1 span{color:var(--orange)}
+.left-content p{
+    color:#BCCCDC;
+    font-size:14px;
+    line-height:1.8;
+}
+.benefits{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin-top:35px;
+}
+.benefit{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-size:13px;
+    color:#F0F4F8;
+}
+.benefit-icon{
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,138,52,.15);
+    color:var(--orange);
+    border-radius:10px;
+    flex-shrink:0;
+}
+.left-footer{
+    color:#829AB1;
+    font-size:11px;
+    position:relative;
+    z-index:1;
+    margin-top:45px;
+}
+/* RIGHT PANEL */
+.right{
+    padding:45px 55px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.heading{margin-bottom:27px}
+.heading h1{
+    color:var(--navy);
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:9px;
+}
+.heading p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+.form-group{margin-bottom:16px}
+.form-group label{
+    display:block;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+.input-box{position:relative}
+.input-box>i{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    width:17px;
+    height:17px;
+    color:#9FB3C8;
+}
+.input-box input{
+    width:100%;
+    height:48px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:0 43px;
+    font-family:inherit;
+    font-size:12px;
+    outline:none;
+    color:var(--navy);
+    transition:.2s;
+}
+.input-box input:focus{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,138,52,.10);
+}
+.input-box input::placeholder{color:#BCCCDC}
+.toggle{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#829AB1;
+}
+.toggle i{width:17px;height:17px}
+.terms{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    font-size:11px;
+    line-height:1.7;
+    color:#627D98;
+    margin:19px 0;
+}
+.terms input{
+    margin-top:3px;
+    accent-color:var(--orange);
+}
+.terms a{
+    color:var(--orange);
+    text-decoration:none;
+    font-weight:600;
+}
+.signup-btn{
+    width:100%;
+    height:50px;
+    background:var(--orange);
+    border:0;
+    border-radius:8px;
+    color:white;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+.signup-btn:hover{
+    background:#F07820;
+    transform:translateY(-1px);
+}
+.message{
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:7px;
+    font-size:12px;
+    line-height:1.6;
+}
+.message.error{
+    display:block;
+    background:#FFF1F0;
+    color:#C0392B;
+}
+.message.success{
+    display:block;
+    background:#E8F8EF;
+    color:#18794E;
+}
+.login-link{
+    text-align:center;
+    margin-top:22px;
+    color:#829AB1;
+    font-size:12px;
+}
+.login-link a{
+    color:var(--orange);
+    text-decoration:none;
+    font-weight:700;
+}
+@media(max-width:800px){
+    .container{
+        max-width:500px;
+        grid-template-columns:1fr;
+    }
+    .left{display:none}
+    .right{padding:40px 25px}
+}
+@media(max-width:400px){
+    .right{padding:35px 18px}
+    .heading h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<section class="left">
+    <div class="brand">
+        <img src="logo.png" alt="Vend9ja Logo">
+        <h2>Vend<span>9ja</span></h2>
+    </div>
+    <div class="left-content">
+        <h1>Your Business.<br>Your Website.<br><span>Your Vend9ja.</span></h1>
+        <p>
+            Create your own online store, showcase your products
+            and grow your business with a professional website
+            built for your brand.
+        </p>
+        <div class="benefits">
+            <div class="benefit">
+                <div class="benefit-icon"><i data-lucide="store"></i></div>
+                <span>Your own professional online store</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon"><i data-lucide="shopping-bag"></i></div>
+                <span>Manage products and customer orders</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon"><i data-lucide="chart-no-axes-combined"></i></div>
+                <span>Grow your business online</span>
+            </div>
+        </div>
+    </div>
+    <div class="left-footer">
+        © 2026 Vend9ja. All rights reserved.
+    </div>
+</section>
+<section class="right">
+    <div class="heading">
+        <h1>Create your account</h1>
+        <p>Join Vend9ja and start building your online business today.</p>
+    </div>
+    <form id="signupForm">
+        <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <div class="input-box">
+                <i data-lucide="user"></i>
+                <input type="text" id="fullname" placeholder="Enter your full name" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="business">Business Name</label>
+            <div class="input-box">
+                <i data-lucide="store"></i>
+                <input type="text" id="business" placeholder="Enter your business name" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-box">
+                <i data-lucide="mail"></i>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <div class="input-box">
+                <i data-lucide="phone"></i>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-box">
+                <i data-lucide="lock"></i>
+                <input type="password" id="password" placeholder="Create a password" required>
+                <span class="toggle" onclick="togglePassword('password','eye1')">
+                    <i data-lucide="eye" id="eye1"></i>
+                </span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-box">
+                <i data-lucide="shield-check"></i>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                <span class="toggle" onclick="togglePassword('confirmPassword','eye2')">
+                    <i data-lucide="eye" id="eye2"></i>
+                </span>
+            </div>
+        </div>
+        <div class="terms">
+            <input type="checkbox" id="agree">
+            <label for="agree">
+                I agree to the <a href="terms.html">Terms of Service</a>
+                and <a href="privacy.html">Privacy Policy</a>.
+            </label>
+        </div>
+        <button type="submit" class="signup-btn">
+            Create My Account
+        </button>
+        <div id="message" class="message"></div>
+    </form>
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+    </div>
+</section>
+</div>
+<script>
+lucide.createIcons();
+function togglePassword(inputId, iconId){
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if(input.type === "password"){
+        input.type = "text";
+        icon.setAttribute("data-lucide","eye-off");
+    }else{
+        input.type = "password";
+        icon.setAttribute("data-lucide","eye");
+    }
+    lucide.createIcons();
+}
+document.getElementById("signupForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    const fullname = document.getElementById("fullname").value.trim();
+    const business = document.getElementById("business").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const agree = document.getElementById("agree").checked;
+    const message = document.getElementById("message");
+    message.className = "message";
+    message.textContent = "";
+    if(!fullname || !business || !email || !phone || !password || !confirmPassword){
+        message.textContent = "Please complete all fields.";
+        message.classList.add("error");
+        return;
+    }
+    if(password.length < 8){
+        message.textContent = "Password must contain at least 8 characters.";
+        message.classList.add("error");
+        return;
+    }
+    if(password !== confirmPassword){
+        message.textContent = "Your passwords do not match.";
+        message.classList.add("error");
+        return;
+    }
+    if(!agree){
+        message.textContent = "Please accept the Terms of Service and Privacy Policy.";
+        message.classList.add("error");
+        return;
+    }
+    message.textContent = "Your form is valid! Account creation will work once the backend is connected.";
+    message.classList.add("success");
+});
+</script>
+</body>
+</html>
