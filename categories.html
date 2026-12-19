@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vend9ja | Product Categories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+    --navy: #102A43;
+    --dark: #071D31;
+    --orange: #FF8A34;
+    --white: #FFFFFF;
+    --grey: #F4F6F8;
+    --muted: #A9B8C6;
+    --border: rgba(255,255,255,.13);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    min-height: 100%;
+    background: #102A43;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: white;
+    background-image:
+        linear-gradient(
+            120deg,
+            rgba(5,24,43,.38),
+            rgba(10,43,70,.30)
+        ),
+        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+button, input, select {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(7,29,49,.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    transition: transform .3s ease;
+}
+.logo-box {
+    height: 65px;
+    margin: 18px 18px 25px;
+    background: white;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.nav-section {
+    padding: 0 15px;
+    margin-bottom: 24px;
+}
+.nav-heading {
+    font-size: 10px;
+    font-weight: 800;
+    color: #8296A8;
+    letter-spacing: 1.4px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #C4D0DA;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s;
+    border-left: 3px solid transparent;
+}
+.nav-link i {
+    width: 17px;
+    height: 17px;
+}
+.nav-link:hover {
+    background: rgba(255,255,255,.08);
+    color: white;
+}
+.nav-link.active {
+    background: rgba(255,138,52,.14);
+    color: var(--orange);
+    border-left-color: var(--orange);
+}
+.main {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 22px 28px 45px;
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.menu-btn {
+    display: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.09);
+    color: white;
+    padding: 9px;
+    border-radius: 8px;
+}
+.page-title {
+    font-size: 23px;
+    font-weight: 800;
+}
+.page-subtitle {
+    color: #D1DCE5;
+    font-size: 12px;
+    margin-top: 5px;
+}
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.icon-btn {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.09);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #172B3C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+}
+.content {
+    max-width: 1250px;
+    margin: auto;
+}
+.welcome-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+.welcome-row h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+.welcome-row p {
+    color: #D2DCE5;
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+.primary-btn {
+    background: var(--orange);
+    color: #142B3F;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: .2s;
+}
+.primary-btn:hover {
+    background: #FFA15B;
+    transform: translateY(-1px);
+}
+.primary-btn i {
+    width: 16px;
+    height: 16px;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+.stat-card {
+    background: rgba(7,29,49,.76);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+    backdrop-filter: blur(12px);
+}
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #D0DCE5;
+    font-size: 12px;
+    font-weight: 600;
+}
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,138,52,.15);
+    color: var(--orange);
+}
+.stat-icon i {
+    width: 17px;
+    height: 17px;
+}
+.stat-number {
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 13px;
+}
+.stat-note {
+    font-size: 10px;
+    color: #AFC0CE;
+    margin-top: 5px;
+}
+.panel {
+    background: rgba(7,29,49,.80);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+.panel-header h3 {
+    font-size: 15px;
+    font-weight: 800;
+}
+.panel-header p {
+    font-size: 11px;
+    color: #B7C6D2;
+    margin-top: 5px;
+}
+.search-box {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+}
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #9FB0BE;
+}
+.search-box input {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.08);
+    color: white;
+    padding: 0 12px 0 37px;
+    outline: none;
+    font-size: 12px;
+}
+.search-box input::placeholder {
+    color: #A9B8C6;
+}
+.search-box input:focus {
+    border-color: var(--orange);
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.category-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 16px;
+    transition: .2s;
+    min-width: 0;
+}
+.category-card:hover {
+    border-color: rgba(255,138,52,.55);
+    transform: translateY(-2px);
+    background: rgba(255,255,255,.10);
+}
+.category-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+.category-symbol {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,138,52,.15);
+    color: var(--orange);
+    flex-shrink: 0;
+}
+.category-symbol i {
+    width: 21px;
+    height: 21px;
+}
+.category-menu {
+    position: relative;
+}
+.more-btn {
+    background: transparent;
+    border: none;
+    color: #C6D2DC;
+    padding: 5px;
+}
+.more-btn i {
+    width: 18px;
+    height: 18px;
+}
+.category-name {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+.category-description {
+    color: #B9C7D2;
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.5;
+    min-height: 32px;
+}
+.category-bottom {
+    border-top: 1px solid rgba(255,255,255,.10);
+    margin-top: 14px;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.product-count {
+    font-size: 11px;
+    color: #D2DCE5;
+}
+.product-count strong {
+    color: white;
+    font-size: 14px;
+}
+.status {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+.status.active {
+    color: #8BE4B2;
+    background: rgba(42,190,110,.14);
+}
+.status.inactive {
+    color: #FFC18D;
+    background: rgba(255,138,52,.14);
+}
+.card-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 13px;
+}
+.small-btn {
+    flex: 1;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.07);
+    color: white;
+    padding: 8px 6px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+.small-btn i {
+    width: 13px;
+    height: 13px;
+}
+.small-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+.small-btn.delete:hover {
+    color: #FF8D8D;
+    border-color: #FF8D8D;
+}
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: #C6D2DC;
+    grid-column: 1 / -1;
+}
+.empty-state i {
+    width: 35px;
+    height: 35px;
+    color: var(--orange);
+    margin-bottom: 12px;
+}
+.empty-state h3 {
+    font-size: 14px;
+    color: white;
+    margin-bottom: 7px;
+}
+.empty-state p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 900;
+}
+.overlay.show {
+    display: block;
+}
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,.68);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+.modal-overlay.show {
+    display: flex;
+}
+.modal {
+    width: 100%;
+    max-width: 440px;
+    background: #102A43;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.modal-header h3 {
+    font-size: 17px;
+}
+.close-btn {
+    background: rgba(255,255,255,.08);
+    border: none;
+    color: white;
+    border-radius: 7px;
+    padding: 7px;
+}
+.close-btn i {
+    width: 17px;
+    height: 17px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #D7E0E8;
+}
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 8px;
+    padding: 0 12px;
+    outline: none;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 13px;
+}
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--orange);
+}
+.form-group input::placeholder {
+    color: #A9B8C6;
+}
+.form-group select option {
+    background: #102A43;
+    color: white;
+}
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+.cancel-btn {
+    flex: 1;
+    border: 1px solid rgba(255,255,255,.2);
+    background: transparent;
+    color: white;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 12px;
+}
+.save-btn {
+    flex: 1;
+    border: none;
+    background: var(--orange);
+    color: #142B3F;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 12px;
+}
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 3000;
+    background: #FFFFFF;
+    color: #102A43;
+    padding: 13px 18px;
+    border-radius: 9px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    max-width: calc(100% - 30px);
+}
+.toast.show {
+    display: block;
+}
+@media(max-width: 1050px) {
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media(max-width: 800px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    .main {
+        margin-left: 0;
+        padding: 18px 18px 35px;
+    }
+    .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+@media(max-width: 520px) {
+    .main {
+        padding: 15px 13px 30px;
+    }
+    .topbar {
+        margin-bottom: 23px;
+    }
+    .page-title {
+        font-size: 19px;
+    }
+    .page-subtitle {
+        font-size: 10px;
+    }
+    .top-right {
+        gap: 8px;
+    }
+    .icon-btn,
+    .avatar {
+        width: 35px;
+        height: 35px;
+    }
+    .welcome-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .welcome-row .primary-btn {
+        width: 100%;
+    }
+    .stats-grid {
+        gap: 9px;
+    }
+    .stat-card {
+        padding: 12px;
+    }
+    .stat-top {
+        font-size: 10px;
+        gap: 5px;
+    }
+    .stat-icon {
+        width: 29px;
+        height: 29px;
+    }
+    .stat-number {
+        font-size: 21px;
+    }
+    .panel {
+        padding: 14px;
+    }
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .search-box {
+        width: 100%;
+    }
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    .toast {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+<div class="overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="logo-box">
+        <img src="logo.PNG" alt="Vend9ja Logo">
+    </div>
+<div class="nav-section">
+    <div class="nav-heading">MAIN MENU</div>
+    <a href="dashboard.html" class="nav-link">
+        <i data-lucide="layout-dashboard"></i>
+        Dashboard
+    </a>
+    <a href="orders.html" class="nav-link">
+        <i data-lucide="shopping-bag"></i>
+        Orders
+    </a>
+    <a href="customers.html" class="nav-link">
+        <i data-lucide="users"></i>
+        Customers
+    </a>
+</div>
+<div class="nav-section">
+    <div class="nav-heading">STORE MANAGEMENT</div>
+    <a href="products.html" class="nav-link">
+        <i data-lucide="package"></i>
+        Products
+    </a>
+    <a href="add-product.html" class="nav-link">
+        <i data-lucide="plus-circle"></i>
+        Add Product
+    </a>
+    <a href="categories.html" class="nav-link active">
+        <i data-lucide="layers"></i>
+        Categories
+    </a>
+    <a href="store-link.html" class="nav-link">
+        <i data-lucide="globe"></i>
+        My Store
+    </a>
+</div>
+<div class="nav-section">
+    <div class="nav-heading">BUSINESS</div>
+    <a href="analytics.html" class="nav-link">
+        <i data-lucide="chart-no-axes-combined"></i>
+        Analytics
+    </a>
+    <a href="payments.html" class="nav-link">
+        <i data-lucide="wallet"></i>
+        Payments
+    </a>
+    <a href="discounts.html" class="nav-link">
+        <i data-lucide="tag"></i>
+        Discounts
+    </a>
+    <a href="settings.html" class="nav-link">
+        <i data-lucide="settings"></i>
+        Settings
+    </a>
+</div>
+</aside>
+<main class="main">
+<header class="topbar">
+    <div class="top-left">
+        <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+        </button>
+        <div>
+            <div class="page-title">Categories</div>
+            <div class="page-subtitle">Organise your products into collections.</div>
+        </div>
+    </div>
+    <div class="top-right">
+        <button class="icon-btn" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+        </button>
+        <div class="avatar">V</div>
+    </div>
+</header>
+<div class="content">
+    <section class="welcome-row">
+        <div>
+            <h2>Product Categories</h2>
+            <p>Create and manage the categories your customers will use to explore your store.</p>
+        </div>
+        <button class="primary-btn" onclick="openAddModal()">
+            <i data-lucide="plus"></i>
+            Add Category
+        </button>
+    </section>
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top">
+                Total Categories
+                <div class="stat-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+            </div>
+            <div class="stat-number" id="totalCategories">0</div>
+            <div class="stat-note">All your store categories</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                Active Categories
+                <div class="stat-icon">
+                    <i data-lucide="check-circle"></i>
+                </div>
+            </div>
+            <div class="stat-number" id="activeCategories">0</div>
+            <div class="stat-note">Categories currently active</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                Products Categorised
+                <div class="stat-icon">
+                    <i data-lucide="package"></i>
+                </div>
+            </div>
+            <div class="stat-number" id="categorisedProducts">0</div>
+            <div class="stat-note">Products assigned to categories</div>
+        </div>
+    </section>
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>All Categories</h3>
+                <p>Manage the categories available in your online store.</p>
+            </div>
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search categories..."
+                    oninput="renderCategories()"
+                >
+            </div>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+    </section>
+</div>
+</main>
+<!-- ADD / EDIT CATEGORY MODAL -->
+<div class="modal-overlay" id="categoryModal">
+    <div class="modal">
+    <div class="modal-header">
+        <h3 id="modalTitle">Add New Category</h3>
+        <button class="close-btn" onclick="closeModal()" aria-label="Close">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+    <form id="categoryForm">
+        <div class="form-group">
+            <label for="categoryName">Category Name *</label>
+            <input
+                type="text"
+                id="categoryName"
+                placeholder="e.g. Men's Fashion"
+                maxlength="40"
+                required
+            >
+        </div>
+        <div class="form-group">
+            <label for="categoryDescription">Short Description</label>
+            <input
+                type="text"
+                id="categoryDescription"
+                placeholder="Describe this category"
+                maxlength="100"
+            >
+        </div>
+        <div class="form-group">
+            <label for="categoryIcon">Category Icon</label>
+            <select id="categoryIcon">
+                <option value="shirt">Fashion / Clothing</option>
+                <option value="footprints">Shoes</option>
+                <option value="shopping-bag">Bags</option>
+                <option value="smartphone">Electronics</option>
+                <option value="sparkles">Beauty</option>
+                <option value="utensils">Food</option>
+                <option value="house">Home</option>
+                <option value="watch">Accessories</option>
+                <option value="package">General Products</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="categoryStatus">Category Status</label>
+            <select id="categoryStatus">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" onclick="closeModal()">
+                Cancel
+            </button>
+            <button type="submit" class="save-btn" id="saveButton">
+                Save Category
+            </button>
+        </div>
+    </form>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const STORAGE_KEY = "vend9ja_categories";
+const PRODUCTS_KEY = "vend9ja_products";
+const defaultCategories = [
+    {
+        id: "cat-fashion",
+        name: "Fashion",
+        description: "Clothing and fashion items.",
+        icon: "shirt",
+        status: "active"
+    },
+    {
+        id: "cat-clothing",
+        name: "Clothing",
+        description: "Everyday wear and outfits.",
+        icon: "shirt",
+        status: "active"
+    },
+    {
+        id: "cat-shoes",
+        name: "Shoes",
+        description: "Footwear for every occasion.",
+        icon: "footprints",
+        status: "active"
+    },
+    {
+        id: "cat-bags",
+        name: "Bags",
+        description: "Handbags, backpacks and more.",
+        icon: "shopping-bag",
+        status: "active"
+    },
+    {
+        id: "cat-electronics",
+        name: "Electronics",
+        description: "Gadgets and electronic devices.",
+        icon: "smartphone",
+        status: "active"
+    },
+    {
+        id: "cat-beauty",
+        name: "Beauty",
+        description: "Beauty and personal care products.",
+        icon: "sparkles",
+        status: "active"
+    },
+    {
+        id: "cat-food",
+        name: "Food",
+        description: "Food, snacks and groceries.",
+        icon: "utensils",
+        status: "active"
+    },
+    {
+        id: "cat-home",
+        name: "Home",
+        description: "Home and household products.",
+        icon: "house",
+        status: "active"
+    },
+    {
+        id: "cat-accessories",
+        name: "Accessories",
+        description: "Accessories and everyday essentials.",
+        icon: "watch",
+        status: "active"
+    }
+];
+let categories = [];
+let editingId = null;
+function loadCategories() {
+    try {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved === null) {
+            categories = defaultCategories.map(item => ({...item}));
+            saveCategories();
+        } else {
+            const parsed = JSON.parse(saved);
+            categories = Array.isArray(parsed) ? parsed : defaultCategories.map(item => ({...item}));
+        }
+    } catch (error) {
+        categories = defaultCategories.map(item => ({...item}));
+    }
+}
+function saveCategories() {
+    try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+        return true;
+    } catch (error) {
+        showToast("Unable to save categories in this browser.");
+        return false;
+    }
+}
+function getProducts() {
+    try {
+        const products = JSON.parse(sessionStorage.getItem(PRODUCTS_KEY) || "[]");
+        return Array.isArray(products) ? products : [];
+    } catch (error) {
+        return [];
+    }
+}
+function getProductCount(categoryName) {
+    const products = getProducts();
+    return products.filter(product =>
+        String(product.category || "").trim().toLowerCase() ===
+        String(categoryName).trim().toLowerCase()
+    ).length;
+}
+function renderCategories() {
+    const grid = document.getElementById("categoryGrid");
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const filtered = categories.filter(category =>
+        category.name.toLowerCase().includes(search) ||
+        (category.description || "").toLowerCase().includes(search)
+    );
+    const products = getProducts();
+    const totalAssigned = products.filter(product =>
+        categories.some(category =>
+            category.name.toLowerCase() === String(product.category || "").toLowerCase()
+        )
+    ).length;
+    document.getElementById("totalCategories").textContent = categories.length;
+    document.getElementById("activeCategories").textContent =
+        categories.filter(category => category.status === "active").length;
+    document.getElementById("categorisedProducts").textContent = totalAssigned;
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i data-lucide="folder-search"></i>
+                <h3>No categories found</h3>
+                <p>Try another search or create a new category.</p>
+            </div>
+        `;
+        lucide.createIcons();
+        return;
+    }
+    grid.innerHTML = filtered.map(category => {
+        const count = getProductCount(category.name);
+        return `
+            <article class="category-card">
+                <div class="category-top">
+                    <div class="category-symbol">
+                        <i data-lucide="${escapeHTML(category.icon || "package")}"></i>
+                    </div>
+                    <button
+                        class="more-btn"
+                        onclick="editCategory('${escapeJS(category.id)}')"
+                        aria-label="Edit category"
+                    >
+                        <i data-lucide="more-vertical"></i>
+                    </button>
+                </div>
+                <div class="category-name">${escapeHTML(category.name)}</div>
+                <div class="category-description">
+                    ${escapeHTML(category.description || "No description added.")}
+                </div>
+                <div class="category-bottom">
+                    <div class="product-count">
+                        <strong>${count}</strong>
+                        ${count === 1 ? "Product" : "Products"}
+                    </div>
+                    <span class="status ${category.status === "active" ? "active" : "inactive"}">
+                        ${category.status === "active" ? "ACTIVE" : "INACTIVE"}
+                    </span>
+                </div>
+                <div class="card-actions">
+                    <button
+                        class="small-btn"
+                        onclick="editCategory('${escapeJS(category.id)}')"
+                    >
+                        <i data-lucide="pencil"></i>
+                        Edit
+                    </button>
+                    <button
+                        class="small-btn"
+                        onclick="toggleCategoryStatus('${escapeJS(category.id)}')"
+                    >
+                        <i data-lucide="${category.status === "active" ? "pause" : "play"}"></i>
+                        ${category.status === "active" ? "Deactivate" : "Activate"}
+                    </button>
+                    <button
+                        class="small-btn delete"
+                        onclick="deleteCategory('${escapeJS(category.id)}')"
+                        aria-label="Delete category"
+                    >
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
+    lucide.createIcons();
+}
+function openAddModal() {
+    editingId = null;
+    document.getElementById("modalTitle").textContent = "Add New Category";
+    document.getElementById("saveButton").textContent = "Save Category";
+    document.getElementById("categoryForm").reset();
+    document.getElementById("categoryStatus").value = "active";
+    document.getElementById("categoryIcon").value = "package";
+    document.getElementById("categoryModal").classList.add("show");
+    document.getElementById("categoryName").focus();
+}
+function editCategory(id) {
+    const category = categories.find(item => item.id === id);
+    if (!category) return;
+    editingId = id;
+    document.getElementById("modalTitle").textContent = "Edit Category";
+    document.getElementById("saveButton").textContent = "Update Category";
+    document.getElementById("categoryName").value = category.name;
+    document.getElementById("categoryDescription").value = category.description || "";
+    document.getElementById("categoryIcon").value = category.icon || "package";
+    document.getElementById("categoryStatus").value = category.status || "active";
+    document.getElementById("categoryModal").classList.add("show");
+}
+function closeModal() {
+    document.getElementById("categoryModal").classList.remove("show");
+    editingId = null;
+}
+document.getElementById("categoryForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const name = document.getElementById("categoryName").value.trim();
+    const description = document.getElementById("categoryDescription").value.trim();
+    const icon = document.getElementById("categoryIcon").value;
+    const status = document.getElementById("categoryStatus").value;
+    if (!name) {
+        showToast("Please enter a category name.");
+        return;
+    }
+    const duplicate = categories.some(category =>
+        category.name.toLowerCase() === name.toLowerCase() &&
+        category.id !== editingId
+    );
+    if (duplicate) {
+        showToast("This category already exists.");
+        return;
+    }
+    if (editingId) {
+        const index = categories.findIndex(category => category.id === editingId);
+        if (index === -1) return;
+        const oldName = categories[index].name;
+        // Keep existing product assignments consistent when a category is renamed.
+        if (oldName.toLowerCase() !== name.toLowerCase()) {
+            const products = getProducts();
+            products.forEach(product => {
+                if (String(product.category || "").toLowerCase() === oldName.toLowerCase()) {
+                    product.category = name;
+                }
+            });
+            try {
+                sessionStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+            } catch (error) {
+                showToast("Could not update product category assignments.");
+                return;
+            }
+        }
+        categories[index] = {
+            ...categories[index],
+            name,
+            description,
+            icon,
+            status
+        };
+        if (!saveCategories()) return;
+        showToast("Category updated successfully.");
+    } else {
+        const newCategory = {
+            id: "cat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            name,
+            description,
+            icon,
+            status
+        };
+        categories.push(newCategory);
+        if (!saveCategories()) {
+            categories.pop();
+            return;
+        }
+        showToast("New category added successfully.");
+    }
+    closeModal();
+    renderCategories();
+});
+function toggleCategoryStatus(id) {
+    const category = categories.find(item => item.id === id);
+    if (!category) return;
+    category.status = category.status === "active" ? "inactive" : "active";
+    if (!saveCategories()) return;
+    renderCategories();
+    showToast(
+        category.status === "active"
+            ? "Category activated."
+            : "Category deactivated."
+    );
+}
+function deleteCategory(id) {
+    const category = categories.find(item => item.id === id);
+    if (!category) return;
+    const productCount = getProductCount(category.name);
+    let message = `Delete "${category.name}"?`;
+    if (productCount > 0) {
+        message += ` ${productCount} product(s) currently use this category. Their category assignment will not be changed automatically.`;
+    }
+    if (!confirm(message)) return;
+    const previousCategories = [...categories];
+    categories = categories.filter(item => item.id !== id);
+    if (!saveCategories()) {
+        categories = previousCategories;
+        return;
+    }
+    renderCategories();
+    showToast("Category deleted.");
+}
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
+}
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+function escapeJS(value) {
+    return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("sidebarOverlay").classList.toggle("show");
+}
+document.getElementById("categoryModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeModal();
+    }
+});
+loadCategories();
+renderCategories();
+lucide.createIcons();
+// Refresh product counts if product data changes in another open tab.
+window.addEventListener("storage", renderCategories);
+</script>
+</body>
+</html>
