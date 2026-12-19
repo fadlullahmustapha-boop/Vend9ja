@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - Lagos Fashion Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f6f7f6;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#f6f7f6;min-height:100vh;padding-bottom:140px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff}
+.back{width:36px;height:36px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.back svg{width:20px;height:20px}
+.top-center{font-size:17px;font-weight:700;color:#111;flex:1}
+.mark{color:#16a34a;font-size:13px;font-weight:700;cursor:pointer;border:0;background:none}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 16px 0;display:flex;gap:12px;border:1px solid #f1f5f9;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer;position:relative}
+.card.unread{background:#f0fdf4;border-color:#dcfce7}
+.icon{width:44px;height:44px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon svg{width:21px;height:21px}
+.info{flex:1;min-width:0}
+.info-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.info-top b{font-size:14px;color:#111}
+.time{font-size:11.5px;color:#9ca3af;white-space:nowrap}
+.info p{font-size:13px;color:#6b7280;line-height:1.5;margin-top:3px}
+.price{font-size:13px;font-weight:800;color:#16a34a;margin-top:5px}
+.dot{width:9px;height:9px;background:#16a34a;border-radius:50%;flex-shrink:0;margin-top:6px}
+.empty{text-align:center;padding:60px 20px;color:#6b7280;display:none}
+.empty b{color:#111;font-size:16px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid #f1f1f1;display:flex;justify-content:space-around;padding:10px 0 12px;z-index:10}
+.nav a{text-decoration:none;color:#9ca3af;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.nav a.active{color:#16a34a}
+.nav svg{width:22px;height:22px}
+.nav-badge{position:absolute;top:-7px;right:2px;background:#16a34a;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <button class="back" onclick="history.back()"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+    <div class="top-center">Notifications</div>
+    <button class="mark" onclick="markAll()">Mark all read</button>
+  </div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty"><b>No notifications yet</b><br><br><span style="font-size:13px">Order updates and offers go show here.</span><br><br><button class="btn" style="width:200px;height:42px;background:#16a34a;color:#fff;border:0;border-radius:21px;font-weight:800" onclick="location.href='customer-shop.html'">Go to Shop</button></div>
+</div>
+
+<nav class="nav">
+  <a href="customer-shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Shop</a>
+  <a href="customer-cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Cart<span class="nav-badge">2</span></a>
+  <a href="customer-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M9 2v4h6V2"/><path d="M9 12h6M9 16h6"/></svg>Orders</a>
+  <a href="customer-account.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>Account</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+let notifs=[
+ {id:1,title:"Order Shipped",time:"2m ago",msg:"Your order #VJ-28471 - Amara Ankara Dress has been shipped. E dey road now.",price:"₦90,500 • Track Order",icon:"truck",unread:true},
+ {id:2,title:"Order Delivered",time:"1h ago",msg:"Your order #VJ-28316 - Milano Tote Bag don deliver. Enjoy am!",price:"",icon:"box",unread:true},
+ {id:3,title:"New Offer",time:"3h ago",msg:"Get 20% off on all Ankara Dresses today. Use code ANKARA20 for checkout.",price:"Save up to ₦7,700",icon:"tag",unread:false},
+ {id:4,title:"Payment Successful",time:"Yesterday",msg:"Your Paystack payment of ₦68,000 for order #VJ-28403 don confirm. Thank you!",price:"₦68,000 • Paystack",icon:"card",unread:true},
+ {id:5,title:"Price Drop Alert",time:"Yesterday",msg:"Elena Satin Heel Sandals don drop from ₦35,000 to ₦29,500. Grab am now!",price:"₦29,500 • Was ₦35,000",icon:"bell",unread:false},
+ {id:6,title:"Back in Stock",time:"2 days ago",msg:"Ankara Wrap Dress wey you save for Wishlist don come back. Only few left.",price:"₦38,500 • Wishlist",icon:"gift",unread:false},
+];
+let icons={
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a2 2 0 0 0-2 2v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l5.59-5.59a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><rect x="1" y="4" width="20" height="16" rx="2"/><path d="M1 10h22"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+ gift:'<svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'
+};
+function render(){
+  document.getElementById('empty').style.display = notifs.length?'none':'block';
+  document.getElementById('list').innerHTML = notifs.map(n=>`
+  <div class="card ${n.unread?'unread':''}" onclick="openNotif(${n.id})">
+    <span class="icon">${icons[n.icon]}</span>
+    <div class="info">
+      <div class="info-top"><b>${n.title}</b><span class="time">${n.time}</span></div>
+      <p>${n.msg}</p>
+      ${n.price?`<div class="price">${n.price}</div>`:''}
+    </div>
+    ${n.unread?'<span class="dot"></span>':''}
+  </div>`).join('');
+}
+function openNotif(id){
+  let n = notifs.find(x=>x.id===id);
+  if(n){ n.unread=false; render(); }
+  if(n.title.includes('Order')) location.href='customer-orders.html';
+  else if(n.title.includes('Offer')||n.title.includes('Price')||n.title.includes('Stock')) location.href='customer-shop.html';
+  else showToast(n.title);
+}
+function markAll(){ notifs.forEach(n=>n.unread=false); render(); showToast('All notifications marked as read'); }
+function showToast(m){let e=document.getElementById('toast');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200);}
+render();
+</script>
+</body>
+</html>
